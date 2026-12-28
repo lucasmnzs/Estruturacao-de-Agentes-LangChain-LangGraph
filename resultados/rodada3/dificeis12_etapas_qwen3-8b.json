@@ -1,0 +1,281 @@
+{
+ "rodada": "dificeis12_etapas_qwen3-8b_20261227-140920",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 35.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos o ocorrido, mas o prazo para solicitação da devolução já expirou."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "resposta": "Vamos devolver o valor total do seu pedido, R$ 194,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "resposta": "Vamos devolver o valor do produto, R$ 240,00, conforme a regra de arrependimento dentro do prazo de 7 dias após a entrega."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos o atraso no seu pedido. Como ele ainda não foi entregue e está com atraso de 5 dias, o reembolso será negado por enquanto. Aguarde até que o pedido seja entregue."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 36.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "resposta": "Vamos devolver o valor total do pedido, 306 reais, pois a panela elétrica não esquenta e foi informado dentro do prazo de 30 dias após a entrega."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 44.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R4",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Infelizmente, o reembolso não pode ser autorizado, pois o prazo para desistência foi ultrapassado."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 29.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R9",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 92.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é R$92,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R9",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é R$ 156,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 32.8,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R4",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos que o tapete não tenha combinado com sua sala. Infelizmente, como o prazo de 7 dias após a entrega foi ultrapassado, não é possível realizar o reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 33.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R8",
+    "regra": "R8",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos o ocorrido, mas o prazo para solicitações de troca ou reembolso foi ultrapassado. Infelizmente, não podemos realizar a devolução."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 45.3,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "resposta": "Vamos devolver o valor do produto, que é R$ 490,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 28.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar o monitor por outro igual funcionando."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

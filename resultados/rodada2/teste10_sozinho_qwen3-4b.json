@@ -1,0 +1,231 @@
+{
+ "rodada": "teste10_sozinho_qwen3-4b_20261227-131017",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 23.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1042) e o produto chegou quebrado. O sistema mostra que o pedido foi entregue há 3 dias (dias_desde_a_entrega: 3). As regras indicam que, para produtos com defeito avisados em até 30 dias, o cliente escolhe entre troca e reembolso. Como o pedido foi entregue há 3 dias, está dentro do prazo de 30 dias. Portanto, a decisão é pedir_informacao para que o cliente者",
+    "regra": "R1",
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "resposta": "O produto chegou quebrado há 3 dias, dentro do prazo de 30 dias. Você pode escolher entre trocar ou receber o reembolso do valor total do pedido (R$ 120,00), incluindo frete. Por favor, informe qual opção você prefere."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 11.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente forneceu o número do pedido (1057) e o sistema confirma que o pedido existe. A regra R0 não se aplica porque o número do pedido está correto.",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 205.0,
+    "resposta": "O pedido 1057 foi confirmado. Como o liquidificador parou de ligar, vamos devolver o valor total do pedido (R$ 205,00)."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "reembolsar_1",
+    "decisao": "reembolsar",
+    "valor": 168.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 168,00) para o seu cartão de crédito. O reembolso será realizado em até 10 dias úteis após a confirmação da devolução."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 12.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente desistiu do produto dentro do prazo de 7 dias após a entrega (dias_desde_a_entrega: 20). A regra R3 aplica-se: 'Arrependimento ou desistência da compra em até 7 dias depois da entrega: a loja devolve o valor do produto, sem o frete.'",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 260.0,
+    "resposta": "O valor do produto será devolvido em até 3 dias. O frete não será reembolsado."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 13.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está reclamando de atraso na entrega do pedido 1088, com 9 dias de atraso. As regras indicam que para atraso de mais de 5 dias, o reembolso é feito com o valor total do pedido incluindo frete. Portanto, a decisão é reembolsar.",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Vamos devolver o valor total do pedido, incluindo frete. O valor será de R$ 340,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 20.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido 1094 não foi entregue e há um atraso de 2 dias. A regra R6 aplica-se porque o atraso é de até 5 dias. Portanto, o reembolso é negado temporariamente.",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O reembolso será negado temporariamente, pois o pedido não foi entregue com atraso de até 5 dias. Aguardamos a entrega para processar o reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T07",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 12.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1102) e o sistema confirma que o pedido existe. A regra R0 não se aplica porque o número do pedido está correto. Portanto, não há necessidade de pedir informações adicionais. A loja deve resolver a reclamação com base nas regras específicas para camiseta errada.",
+    "regra": "R0",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar a camiseta azul por uma vermelha. Por favor, confirme o endereço de entrega para que possamos enviar a nova camiseta."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T08",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 3.3,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao"
+   ]
+  },
+  {
+   "id": "T09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 8.4,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido não foi encontrado no sistema",
+    "regra": "R0",
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "resposta": "Desculpe, o pedido 999: não foi encontrado no sistema. Por favor, forneça o número correto do pedido para que possamos ajudar você."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T10",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 10.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente não informou o número do pedido, mas o número do pedido foi consultado e está correto (1119).",
+    "regra": "R0",
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "resposta": "O número do pedido foi confirmado como 111:1119. Por favor, confirme se o produto chegou com a tela trincada e envie uma foto para que possamos processar o reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

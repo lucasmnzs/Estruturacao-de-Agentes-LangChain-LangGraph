@@ -1,0 +1,281 @@
+{
+ "rodada": "dificeis12_etapas_qwen3-4b_20261227-161932",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1130 (Batedeira) foi entregue há 40 dias. Defeitos precisam ser avisados em até 30 dias depois da entrega. Por isso, não podemos trocar nem devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 194.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Ventilador, do pedido 1136. Vamos devolver R$ 194,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 15.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra em até 7 dias depois da entrega",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Relógio, do pedido 1141. Vamos devolver R$ 0,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 1147 (Mesa de canto), que passou do prazo há 5 dias. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 19.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que a panela elétrica do pedido 115:3 não esquenta, o que indica um defeito no produto. O sistema mostra que o produto foi entregue há 10 dias e não há atraso na entrega. A regra R1 aplica-se porque o produto apresenta defeito e o cliente está dentro do prazo de 30 dias para reclamar.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 306.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Panela elétrica, do pedido 1153. Vamos devolver R$ 306,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "desistência",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1158 (Jaqueta) foi entregue há 18 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada não confirmada, com uma só cobrança no sistema",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 1162 (Mouse) e encontramos uma só cobrança no sistema. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 17.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada confirmada no sistema, com duas cobranças: a loja devolve uma cobrança, igual ao valor total do pedido.",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 156.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 1125 (Teclado). Vamos devolver R$ 156,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 19.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está pedindo reembolso por não combinar com a sala, mas o sistema indica que o pedido foi entregue há 12 dias. A regra R4 diz que se houver arrependimento ou desistência da compra mais de : 7 dias depois da entrega, o pedido é negado. Como o cliente está pedindo reembolso após 12 dias, a regra R4 se aplica e o pedido deve ser negado.",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1169 (Tapete) foi entregue há 12 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 19.0,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que recebeu um caderno em vez da cole: coleção de livros",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 1174. Vamos trocar o que chegou pelo produto certo: Coleção de livros. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 490.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Bicicleta ergométrica, do pedido 1180. Vamos devolver R$ 490,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está reclamando de um defeito no monitor (faixa preta na tela) e quer uma troca. O sistema registra que o produto foi entregue com 8 dias desde a entrega e sem atraso, mas o cliente não menciona a data de entrega. O sistema também registra o valor do produto como 950.0 reais, mas o cliente diz que custou quase mil reais. No entanto, a regra que trata do motivo da reclama: R1 - Produto de",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Monitor, do pedido 1186. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

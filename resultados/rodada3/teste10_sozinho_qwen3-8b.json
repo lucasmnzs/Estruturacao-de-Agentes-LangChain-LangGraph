@@ -1,0 +1,231 @@
+{
+ "rodada": "teste10_sozinho_qwen3-8b_20261227-142924",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 19.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é R$ 120,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 11.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "pedir_informacao",
+    "regra": "R0",
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "resposta": "Precisamos confirmar o número do pedido para verificar a solicitação. Pode me informar novamente o número do pedido?"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "resposta": "Vamos devolver o valor do produto, que é R$ 150,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 282.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é de R$ 282,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 12.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Vamos devolver o valor total do pedido, com frete, assim que confirmarmos o reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 24.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 90.0,
+    "resposta": "Vamos devolver o valor do produto, que é R$ 90,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 12.4,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "trocar",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar sua camiseta azul pela vermelha. Por favor, entre em contato conosco para confirmar o novo produto."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T08",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 4.5,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao"
+   ]
+  },
+  {
+   "id": "T09",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 8.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "negar",
+    "regra": "R0",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos o ocorrido, mas não foi possível localizar o pedido. Por favor, verifique o número do pedido e entre em contato novamente."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T10",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 12.3,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "negar",
+    "regra": "R0",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Infelizmente, não podemos processar o reembolso sem o número do pedido. Por favor, forneça o número correto do pedido para que possamos verificar e agir conforme as regras da loja."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

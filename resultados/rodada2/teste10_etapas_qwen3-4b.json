@@ -1,0 +1,235 @@
+{
+ "rodada": "teste10_etapas_qwen3-4b_20261227-131226",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 37.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o produto chegou quebrado (um lado não funciona) e pediu reembolso. O sistema mostra que o pedido 1042 foi entregue há 3 dias, com o produto 'Fone de ouvido' no valor total de R$ 120,00 (R$ 100,00 produto + R$ 20,0: frete). Os fatos indicam que o produto está quebrado e o cliente está dentro do prazo de 30 dias (3 dias desde a entrega). A regra R1 aplica-se porque o produto,",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 120,00) para você. Você pode escolher entre troca ou reembolso. Por favor, confirme se deseja reembolso ou troca."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1057) que existe no sistema. O produto (liquidificador) está entregue há 45 dias, o que é mais de 30 dias após a entrega. Portanto, a regra R2 se aplica: produto com defeito ou quebrado, avisado mais de 3:0 dias depois da entrega: o pedido é negado.",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O pedido foi negado porque o produto com defeito foi informado após mais de 30 dias da entrega. Para obter mais informações, por favor, entre em contato com o suporte."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente comprou o produto e está arrependido, mas o pedido já foi entregue há 4 dias. Como o prazo para reembolso é até 7 dias após a entrega, e o cliente está dentro desse prazo, a regra R3 se aplica. O valor do produto é 150.0, sem o frete (18.0).",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "resposta": "Vamos devolver o valor do produto (R$ 150,00) sem o frete. O reembolso será realizado em até 3 dias úteis."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente desistiu do pedido 1071, que foi entregue há 20 dias. O prazo para reembolso é de até 7 dias após a entrega. Como o cliente está além desse prazo (20 dias > 7 dias), a regra R4 aplica: 'Arrependimento ou desistência da compra mais de 7 dias depois da entrega: o pedido é negado.'",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamento, mas como o pedido foi entregue há 20 dias, passando do prazo de 7 dias para reembolso, não podemos efetuar o reembolso. Vamos devolver o pedido para você se quiser alterar a situação."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema mostra que o pedido 1088 não foi entregue (entregue: false) e há um atraso de 9 dias. A regra R5 aplica-se porque o atraso é de mais de 5 dias (9 > 5). Portanto, devolve o valor total do pedido (340.0) com frete.",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 340,00) com frete. O reembolso será processado assim que confirmarmos a situação do pedido."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 37.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema mostra que o pedido 1094 não foi entregue (entregue: false) e há um atraso de 2 dias. A regra R6 aplica-se porque o atraso é de até 5 dias. Portanto, o reembolso é negado temporariamente e o cliente deve aguardar.",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O pedido 1094 não foi entregue e há um atraso de 2 dias. Como o atraso é menor que 5 dias, o reembolso será negado temporariamente. Vamos devolver o reembolso assim que o atraso for resolvido."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 29.3,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente pediu uma camiseta azul e recebeu uma vermelha. O pedido 1102 foi entregue há 5 dias, com o produto errado. A regra R7 aplica-se porque o produto está errado e o cliente avisou em até 30 dias (5 dias < 30 dias). A regra R7 diz que a loja troca pelo produto certo sem devolver dinheiro. Portanto, a decisão é trocar.",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos devolver a camiseta vermelha e enviar uma azul. Não há custo adicional."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem.",
+    "resposta": "Olá! Não encontrei o número do pedido na sua mensagem. Você pode conferir e me enviar o número correto, por favor?"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 2.8,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o pedido 9999.",
+    "resposta": "Olá! Não encontrei o pedido 9999. Você pode conferir e me enviar o número correto, por favor?"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o notebook do pedido 1119 chegou com a tela trincada e quer reembolso completo. O sistema mostra que o pedido foi entregue com 6 dias desde a entrega e sem atraso. A regra R1 aplica-se porque o produto está com defeito (tela trincada) e o cliente avisou em até 30 dias depois da entrega (6 dias < 3: 30 dias). O cliente escolheu reembolso do valor total do pedido (R$ 1890,00).",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "resposta": "Vamos devolver o valor total do pedido de R$ 1.890,00. O reembolso será processado assim que confirmarmos o defeito."
+   },
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

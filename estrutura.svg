@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 740" width="1150" height="740" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Estrutura técnica da equipe de agentes</title>
+<desc>O Python lê os casos e aciona o LangGraph, que organiza os cinco agentes. Eles consultam a loja e usam o modelo qwen3 pelo Ollama. Cada passo vira um registro, que alimenta a loja animada o Elasticsearch e o Kibana.</desc>
+<defs>
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
+<marker id="volta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="seta2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0L0 5L10 10Z" fill="#475569"/></marker>
+</defs>
+<style>
+.faixa{fill:#F8FAFC;stroke:#E2E8F0}
+.rot{font-size:14px;font-weight:600;fill:#64748B}
+.tit{font-size:17px;font-weight:600;text-anchor:middle}
+.sub{font-size:14px;text-anchor:middle}
+.nota{font-size:14px;fill:#475569}
+.dev{fill:#C2410C}
+.linha{fill:none;stroke:#475569;stroke-width:1.75;stroke-linejoin:round}
+.ret{fill:none;stroke:#C2410C;stroke-width:1.75;stroke-dasharray:6 5;stroke-linejoin:round}
+.gestor{fill:#EDE9FE;stroke:#6D28D9;stroke-width:1.5}
+.exec{fill:#D9F5EC;stroke:#0F766E;stroke-width:1.5}
+.neutro{fill:#FFFFFF;stroke:#64748B;stroke-width:1.5}
+.tg{fill:#4C1D95}.te{fill:#134E4A}.tn{fill:#1E293B}
+.grafo{fill:#FFFFFF;stroke:#1E293B;stroke-width:1.75}
+</style>
+<rect width="1150" height="740" fill="#FFFFFF"/>
+<rect class="faixa" x="40" y="30" width="1070" height="130" rx="10"/>
+<rect class="faixa" x="40" y="176" width="1070" height="306" rx="10"/>
+<rect class="faixa" x="40" y="498" width="1070" height="160" rx="10"/>
+<text class="rot" x="60" y="56">Começo</text><text class="rot" x="60" y="202">Trabalho</text><text class="rot" x="60" y="524">Acompanhamento</text>
+<path class="linha" d="M270 106H474" marker-end="url(#seta)"/>
+<path class="linha" d="M575 138V211" marker-end="url(#seta)"/>
+<path class="linha" d="M286 330H323" marker-end="url(#seta)"/>
+<path class="linha" d="M827 330H863" marker-end="url(#seta)" marker-start="url(#seta2)"/>
+<path class="linha" d="M575 454V516H230V549" marker-end="url(#seta)"/>
+<path class="linha" d="M270 594H339" marker-end="url(#seta)"/>
+<path class="linha" d="M170 626V644H710V627" marker-end="url(#seta)"/>
+<path class="linha" d="M810 594H879" marker-end="url(#seta)"/>
+<rect class="grafo" x="324" y="212" width="502" height="242" rx="10"/>
+<text class="tit tn" x="575" y="240">LangGraph: organiza a equipe</text>
+<rect class="neutro" x="70" y="74" width="200" height="64" rx="8"/><text class="tit tn" x="170.0" y="102.0">Casos fictícios</text><text class="sub tn" x="170.0" y="123.0">22 reclamações</text>
+<rect class="neutro" x="475" y="74" width="200" height="64" rx="8"/><text class="tit tn" x="575.0" y="102.0">rodar.py</text><text class="sub tn" x="575.0" y="123.0">Python: roda e dá a nota</text>
+<rect class="neutro" x="64" y="276" width="222" height="108" rx="8"/><text class="tit tn" x="175.0" y="306.0">Loja, em Python</text><text class="sub tn" x="175.0" y="327.0">Pedidos e regras</text><text class="sub tn" x="175.0" y="347.0">Busca com SQLite</text><text class="sub tn" x="175.0" y="367.0">Cartas fixas</text>
+<rect class="neutro" x="864" y="276" width="222" height="108" rx="8"/><text class="tit tn" x="975.0" y="306.0">Ollama</text><text class="sub tn" x="975.0" y="327.0">Modelo qwen3:4b</text><text class="sub tn" x="975.0" y="347.0">Ligado pelo LangChain</text><text class="sub tn" x="975.0" y="367.0">Roda no computador</text>
+<rect class="gestor" x="344" y="260" width="148" height="42" rx="8"/><text class="tit tg" x="418.0" y="287.0">Coordenador</text>
+<rect class="exec" x="501" y="260" width="148" height="42" rx="8"/><text class="tit te" x="575.0" y="287.0">Pedidos</text>
+<rect class="exec" x="658" y="260" width="148" height="42" rx="8"/><text class="tit te" x="732.0" y="287.0">Políticas</text>
+<rect class="exec" x="422" y="314" width="148" height="42" rx="8"/><text class="tit te" x="496.0" y="341.0">Atendente</text>
+<rect class="gestor" x="579" y="314" width="148" height="42" rx="8"/><text class="tit tg" x="653.0" y="341.0">Supervisor</text>
+<rect class="neutro" x="344" y="374" width="462" height="60" rx="8"/><text class="tit tn" x="575.0" y="400.0">Limites por código</text><text class="sub tn" x="575.0" y="421.0">Formato (Pydantic), prazos, valores e no máximo 2 devoluções</text>
+<rect class="neutro" x="70" y="550" width="200" height="76" rx="8"/><text class="tit tn" x="170.0" y="574.0">Registros</text><text class="sub tn" x="170.0" y="595.0">Uma linha por passo</text><text class="sub tn" x="170.0" y="615.0">dos agentes</text>
+<rect class="neutro" x="340" y="550" width="200" height="76" rx="8"/><text class="tit tn" x="440.0" y="584.0">Loja animada</text><text class="sub tn" x="440.0" y="605.0">Página em pixel art</text>
+<rect class="neutro" x="610" y="550" width="200" height="76" rx="8"/><text class="tit tn" x="710.0" y="584.0">Elasticsearch</text><text class="sub tn" x="710.0" y="605.0">Pesquisa os registros</text>
+<rect class="neutro" x="880" y="550" width="200" height="76" rx="8"/><text class="tit tn" x="980.0" y="584.0">Kibana</text><text class="sub tn" x="980.0" y="605.0">Painel dos gestores</text>
+<rect class="gestor" x="40" y="682" width="18" height="18" rx="4"/><text class="nota" x="66" y="696">Agente gestor</text>
+<rect class="exec" x="190" y="682" width="18" height="18" rx="4"/><text class="nota" x="216" y="696">Agente executor</text>
+<rect class="neutro" x="354" y="682" width="18" height="18" rx="4"/><text class="nota" x="380" y="696">Programa ou dado</text>
+</svg>

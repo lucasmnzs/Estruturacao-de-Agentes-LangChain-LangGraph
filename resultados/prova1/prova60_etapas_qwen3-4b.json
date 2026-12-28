@@ -1,0 +1,1385 @@
+{
+ "rodada": "prova60_etapas_qwen3-4b_20261227-173707",
+ "casos": [
+  {
+   "id": "P01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada não confirmada, com uma só cobrança no sistema",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 2785 (Cafeteira de cápsulas) e encontramos uma só cobrança no sistema. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 75.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada confirmada no sistema, com duas cobranças: a loja devolve uma cobrança, igual ao valor total do pedido.",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 75.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 2853 (Guarda-chuva). Vamos devolver R$ 75,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 17.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 286.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada confirmada no sistema, com duas cobranças: a loja devolve uma cobrança, igual ao valor total do pedido.",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 286.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 2802 (Headset). Vamos devolver R$ 286,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 17.8,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que recebeu um microfone em vez de teclado musical, mas o sistema registra que o produto foi entregue corretamente (teclado musical).",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2649. Vamos trocar o que chegou pelo produto certo: Teclado musical. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.8,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2530 (Roteador), que passou do prazo há 3 dias. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.1,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2666. Vamos trocar o que chegou pelo produto certo: Capa de celular. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 2.8,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 12.9,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Chaleira elétrica, do pedido 2020. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.6,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.9,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Mala de viagem, do pedido 2224. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P12",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 14.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2343. Vamos trocar o que chegou pelo produto certo: Livro de receitas. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P13",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 19.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 162.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 162.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Mixer, do pedido 2207. Vamos devolver R$ 162,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P14",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 18.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 857.0,
+    "regra": "R9",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada confirmada no sistema, com duas cobranças: a loja devolve uma cobrança, igual ao valor total do pedido.",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 857.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P15",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2479 (Cortina), que passou do prazo há 5 dias. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P16",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 125.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 125.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2564 (Mochila escolar), que passou do prazo há 7 dias. Vamos devolver R$ 125,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P17",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 13.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 175.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 175.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Luminária de chão, do pedido 2394. Vamos devolver R$ 175,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P18",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 20.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que o filtro de água está com atraso de 10 dias, mas o sistema indica que o pedido não foi entregue (entregue: false) e o prazo de entrega não foi especificado. A regra R6 diz que se houver atraso de até 5 dias, o reembolso é negado. No entanto, o cliente menciona um atraso de 10 dias, o que excede o limite de 5 dias da regra R6. Portanto, a decisão correta é negar o reembolso, já",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2581 (Filtro de água), que passou do prazo há 4 dias. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P19",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra mais de 7 dias depois da entrega",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2377 (Tablet) foi entregue há 15 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P20",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 170.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R9",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 170.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 2887 (Cobertor). Vamos devolver R$ 170,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P21",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2751. Vamos trocar o que chegou pelo produto certo: Vinho tinto. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P22",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Produto errado, diferente do comprado, avisado em até 30 dias depois da entrega",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2734. Vamos trocar o que chegou pelo produto certo: Boneca. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P23",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.2,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2632. Vamos trocar o que chegou pelo produto certo: Tinta branca. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P24",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 890.0,
+    "regra": "R3",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 890.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P25",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 455.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 455.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2462 (Bicicleta infantil), que passou do prazo há 6 dias. Vamos devolver R$ 455,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P26",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 21.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 88.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2428. Vamos trocar o que chegou pelo produto certo: Almofadas. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P27",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 490.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2598 (Colchão), que passou do prazo há 21 dias. Vamos devolver R$ 490,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P28",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2122 (Caixa de som) foi entregue há 44 dias. Defeitos precisam ser avisados em até 30 dias depois da entrega. Por isso, não podemos trocar nem devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P29",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o pedido 20555."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P30",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R8",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Produto errado, diferente do comprado, avisado mais de 30 dias depois da entrega",
+    "regra": "R8",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2700 (Quebra-cabeça) foi entregue há 60 dias. Produto errado precisa ser avisado em até 30 dias depois da entrega. Por isso, não podemos fazer a troca.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P31",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Cadeira de escritório, do pedido 2071. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P32",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.3,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o pedido 8812."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P33",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O secador do pedido 2105 começou a soltar faísca",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2105 (Secador de cabelo) foi entregue há 52 dias. Defeitos precisam ser avisados em até 30 dias depois da entrega. Por isso, não podemos trocar nem devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P34",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.2,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2054 (Impressora) foi entregue há 31 dias. Defeitos precisam ser avisados em até 30 dias depois da entrega. Por isso, não podemos trocar nem devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P35",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 18.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 535.0,
+    "regra": "R5",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido não foi entregue e há um atraso de 8 dias, que é maior que 5 dias. Portanto, a regra R5 se aplica.",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 535.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P36",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 33.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 399.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada confirmada no sistema, com duas cobranças: a loja devolve uma cobrança, igual ao valor total do pedido.",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 399.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 2768 (Fritadeira). Vamos devolver R$ 399,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P37",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.6,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o pedido 7."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P38",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 87.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 87.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Batedor de leite, do pedido 2139. Vamos devolver R$ 87,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P39",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 500.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O forno elétrico do pedido 2173 não passa de morno. Quero ser reembolsado.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 500.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Forno elétrico, do pedido 2173. Vamos devolver R$ 500,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P40",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1100.0,
+    "regra": "R5",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 1100.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P41",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 21.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 135.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 135.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Ferro de passar, do pedido 2003. Vamos devolver R$ 135,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P42",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.2,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R8",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R8",
+    "regra": "R8",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2683 (Lençol de casal) foi entregue há 31 dias. Produto errado precisa ser avisado em até 30 dias depois da entrega. Por isso, não podemos fazer a troca.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P43",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 99.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 99.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Quadro decorativo, do pedido 2258. Vamos devolver R$ 99,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P44",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada não confirmada, com uma só cobrança no sistema: o reembolso é negado.",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 2836 (Kit de ferramentas) e encontramos uma só cobrança no sistema. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P45",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 22.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente desistiu do produto em 15 dias após a entrega, mas o sistema indica que o pedido foi entregue há 12 dias e não há atraso. A regra R4 afirma que se houver arrependimento ou desistência da compra mais de 7 dias depois da entrega, o pedido é negado. Como o cliente desistiu em 12 dias (menos de 15 dias), a regra R4 não se aplica. Portanto, o cliente tem direito ao reembolso.",
+    "regra": "R4",
+    "decisao": "reembolsar",
+    "valor": 367.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "não existe carta para reembolsar com a regra R4",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P46",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 10.7,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem."
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P47",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 18.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 565.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que o braço do violão veio empenado, impossível tocar. Isso indica um defeito no produto.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 565.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P48",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.8,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Produto errado, diferente do comprado, avisado em até 30 dias depois da entrega",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2717. Vamos trocar o que chegou pelo produto certo: Panela de pressão. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P49",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1280.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está reclamando que a geladeira do pedido 2088 não gela de jeito nenhum, o que indica um defeito no produto.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 1280.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P50",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 425.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 425.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Aspirador de pó, do pedido 2037. Vamos devolver R$ 425,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P51",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra em até 7 dias depois da entrega",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 120.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Bola de basquete, do pedido 2360. Vamos devolver R$ 120,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P52",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido não foi entregue e há um atraso de 1 dia",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2496 (Jogo de cama), que passou do prazo há 1 dia. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P53",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 16.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 167.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 167.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 2513 (Ração para cães), que passou do prazo há 13 dias. Vamos devolver R$ 167,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P54",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada não confirmada, com uma só cobrança no sistema",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 2870 (Assento de carro) e encontramos uma só cobrança no sistema. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P55",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.3,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 189.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 189.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Vestido, do pedido 2241. Vamos devolver R$ 189,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P56",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra mais de : 7 dias depois da entrega",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2275 (Patins) foi entregue há 8 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P57",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 15.0,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2156. Vamos trocar o que chegou pelo produto certo: Smartwatch. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P58",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Produto errado, diferente do comprado, avisado em até 30 dias depois da entrega",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 2615. Vamos trocar o que chegou pelo produto certo: Chuteira tamanho 42. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P59",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 485.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R3",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 485.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Kit de panelas, do pedido 2309. Vamos devolver R$ 485,00, o valor do produto. O frete não é devolvido em caso de desistência.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "P60",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "regra_4",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 2326 (Perfume) foi entregue há 19 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "rodada": "teste10_etapas_qwen3-4b_20261227-153920",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 120,00) para você. Por favor, confirme se deseja reembolsar ou trocar o produto."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.8,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O produto foi entregue há 45 dias, mas a reclamação foi feita após 30 dias. Segundo a regra R2, o pedido será negado."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "resposta": "Vamos devolver o valor do produto (R$ 150,00) sem o frete. O dinheiro será creditado em até 7 dias úteis após a confirmação do reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 25.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R4",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamento que você tenha desistido do tênis. Como o pedido foi entregue há 20 dias, que é mais de 7 dias após a entrega, não podemos reembolsar. Para mais informações, entre em contato com nosso suporte."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 25.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R5",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 340,00) para você. Aguardamos seu retorno para confirmar a devolução."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 32.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O pedido 1094 não foi entregue dentro do prazo. Para evitar reembolsos desnecessários, precisamos aguardar até que o produto seja entregue. Vamos verificar a entrega assim que possível."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R7",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar a camiseta vermelha pela azul. O valor total do pedido será reajustado para R$ 72,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.0,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o número do pedido na sua mensagem.",
+    "resposta": "Olá! Não encontrei o número do pedido na sua mensagem. Você pode conferir e me enviar o número correto, por favor?"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 2.7,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "Não encontrei o pedido 9999.",
+    "resposta": "Olá! Não encontrei o pedido 9999. Você pode conferir e me enviar o número correto, por favor?"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 25.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 1.890,00) para o seu cartão. O reembolso será realizado após a confirmação do defeito."
+   },
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

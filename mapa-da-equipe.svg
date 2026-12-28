@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 650" width="1150" height="650" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Mapa da equipe de agentes da loja fictícia</title>
+<desc>A mensagem vai ao coordenador, que aciona pedidos e políticas. O atendente propõe a decisão, o código checa e o supervisor aprova, devolve ao coordenador ou passa para uma pessoa.</desc>
+<defs>
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
+<marker id="volta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+</defs>
+<style>
+.faixa{fill:#F8FAFC;stroke:#E2E8F0}
+.rot{font-size:14px;font-weight:600;fill:#64748B}
+.tit{font-size:17px;font-weight:600;text-anchor:middle}
+.sub{font-size:14px;text-anchor:middle}
+.nota{font-size:14px;fill:#475569}
+.dev{fill:#C2410C}
+.linha{fill:none;stroke:#475569;stroke-width:1.75;stroke-linejoin:round}
+.ret{fill:none;stroke:#C2410C;stroke-width:1.75;stroke-dasharray:6 5;stroke-linejoin:round}
+.gestor{fill:#EDE9FE;stroke:#6D28D9;stroke-width:1.5}
+.exec{fill:#D9F5EC;stroke:#0F766E;stroke-width:1.5}
+.neutro{fill:#FFFFFF;stroke:#64748B;stroke-width:1.5}
+.tg{fill:#4C1D95}.te{fill:#134E4A}.tn{fill:#1E293B}
+</style>
+<rect width="1150" height="650" fill="#FFFFFF"/>
+<rect class="faixa" x="40" y="30" width="1070" height="130" rx="10"/>
+<rect class="faixa" x="40" y="176" width="1070" height="130" rx="10"/>
+<rect class="faixa" x="40" y="322" width="1070" height="240" rx="10"/>
+<text class="rot" x="60" y="56">Entrada e saída</text>
+<text class="rot" x="60" y="202">Gestão</text>
+<text class="rot" x="60" y="348">Execução</text>
+
+<path class="linha" d="M170 138V219" marker-end="url(#seta)"/>
+<path class="linha" d="M170 284V494H339" marker-end="url(#seta)"/>
+<path class="linha" d="M170 398H339" marker-end="url(#seta)"/>
+<path class="linha" d="M540 398H575V494H540"/>
+<path class="linha" d="M575 446H609" marker-end="url(#seta)"/>
+<path class="linha" d="M810 446H879" marker-end="url(#seta)"/>
+<path class="linha" d="M980 414V285" marker-end="url(#seta)"/>
+<path class="linha" d="M1020 220V139" marker-end="url(#seta)"/>
+<path class="linha" d="M940 220V168H710V139" marker-end="url(#seta)"/>
+<path class="linha" d="M810 106H879" marker-end="url(#seta)"/>
+<path class="ret" d="M880 252H271" marker-end="url(#volta)"/>
+<path class="ret" d="M980 478V526H710V479" marker-end="url(#volta)"/>
+
+<rect class="neutro" x="70" y="74" width="200" height="64" rx="8"/>
+<text class="tit tn" x="170" y="102">Mensagem</text><text class="sub tn" x="170" y="123">Reclamação do cliente</text>
+<rect class="neutro" x="610" y="74" width="200" height="64" rx="8"/>
+<text class="tit tn" x="710" y="102">Pessoa</text><text class="sub tn" x="710" y="123">Decide os casos difíceis</text>
+<rect class="neutro" x="880" y="74" width="200" height="64" rx="8"/>
+<text class="tit tn" x="980" y="102">Resposta</text><text class="sub tn" x="980" y="123">Pronta para o cliente</text>
+<rect class="gestor" x="70" y="220" width="200" height="64" rx="8"/>
+<text class="tit tg" x="170" y="248">Coordenador</text><text class="sub tg" x="170" y="269">Entende e distribui</text>
+<rect class="gestor" x="880" y="220" width="200" height="64" rx="8"/>
+<text class="tit tg" x="980" y="248">Supervisor</text><text class="sub tg" x="980" y="269">Relê e confere o motivo</text>
+<rect class="exec" x="340" y="366" width="200" height="64" rx="8"/>
+<text class="tit te" x="440" y="394">Pedidos</text><text class="sub te" x="440" y="415">Busca valor e entrega</text>
+<rect class="exec" x="340" y="462" width="200" height="64" rx="8"/>
+<text class="tit te" x="440" y="490">Políticas</text><text class="sub te" x="440" y="511">Acha a regra certa</text>
+<rect class="exec" x="610" y="414" width="200" height="64" rx="8"/>
+<text class="tit te" x="710" y="442">Atendente</text><text class="sub te" x="710" y="463">Propõe a decisão</text>
+<rect class="neutro" x="880" y="414" width="200" height="64" rx="8"/>
+<text class="tit tn" x="980" y="442">Checagem</text><text class="sub tn" x="980" y="463">Código, sem IA</text>
+
+<text class="nota" x="1032" y="196">Aprova</text>
+<text class="nota" x="825" y="194" text-anchor="middle">Valor alto ou dúvida</text>
+<text class="nota dev" x="575" y="242" text-anchor="middle">Entendeu outro motivo: devolve ao coordenador</text>
+<text class="nota dev" x="845" y="516" text-anchor="middle">Achou erro: devolve</text>
+
+<rect class="gestor" x="40" y="586" width="18" height="18" rx="4"/><text class="nota" x="66" y="600">Gestor</text>
+<rect class="exec" x="140" y="586" width="18" height="18" rx="4"/><text class="nota" x="166" y="600">Executor</text>
+<rect class="neutro" x="254" y="586" width="18" height="18" rx="4"/><text class="nota" x="280" y="600">Sem agente de IA</text>
+<path class="linha" d="M420 595H460" marker-end="url(#seta)"/><text class="nota" x="470" y="600">Caminho normal</text>
+<path class="ret" d="M604 595H644" marker-end="url(#volta)"/><text class="nota" x="654" y="600">Devolução: no máximo 2 por caso; depois, uma pessoa decide</text>
+</svg>

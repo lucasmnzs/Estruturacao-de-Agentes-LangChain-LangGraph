@@ -1,0 +1,32 @@
+# Elasticsearch e Kibana só neste computador. Plano básico gratuito.
+# Sem senha: as portas só aceitam conexões daqui (127.0.0.1) e os dados são fictícios. Não use assim em um servidor.
+name: loja-elastic
+services:
+  elasticsearch:
+    image: elasticsearch:9.6.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.license.self_generated.type: basic
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: [dados:/usr/share/elasticsearch/data]
+    mem_limit: 1200m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"]
+      interval: 5s
+      timeout: 10s
+      retries: 40
+  kibana:
+    image: kibana:9.6.0
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      I18N_LOCALE: en
+      TELEMETRY_OPTIN: "false"
+      TELEMETRY_ALLOWCHANGINGOPTINSTATUS: "false"
+    ports: ["127.0.0.1:5601:5601"]
+    mem_limit: 1536m
+    depends_on: {elasticsearch: {condition: service_healthy}}
+volumes:
+  dados:

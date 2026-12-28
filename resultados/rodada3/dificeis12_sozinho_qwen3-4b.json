@@ -1,0 +1,281 @@
+{
+ "rodada": "dificeis12_sozinho_qwen3-4b_20261227-145012",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 16.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1130) e o sistema confirma que o pedido existe. A regra R0 não se aplica porque o número do pedido está correto. O cliente está dentro do prazo de 30 dias (40 dias desde a entrega), mas a regra para batedeira queimou não foi encontrada. Como o cliente quer o dinheiro, a decisão é reembolsar com valor igual ao valor total do pedido (248.0).",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 248.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 248,00) para você. O reembolso será processado em até 5 dias úteis após a confirmação."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o ventilador parou de girar (defeito) e quer reembolso. O pedido 1136 foi entregue há 30 dias com atraso de 0 dias. A regra R1 aplica: produto com defeito avisado em até 30 dias depois da entrega, cliente escolhe troca ou reembolso com frete. O cliente pediu reembolso, então reembolsar com valor total do pedido (194.0) incluindo frete.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 194,00) com frete. O reembolso será processado assim que confirmarmos o defeito."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 14.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está reclamando de arrependimento ou desistência da compra, e o pedido foi entregue há 7 dias. A regra R3 aplica-se porque o cliente desistiu dentro do prazo de 7 dias após a entrega. O valor do produto é 240,00, sem frete.",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "resposta": "O valor do produto será devolvido sem frete. Total: R$ 240,00. Vamos processar isso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 12.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está reclamando de atraso na entrega do pedido 1147. O sistema mostra que o pedido não foi entregue (entregue: false) e há um atraso de 5 dias (dias_de_atraso: 5).",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O pedido 114: Mesa de canto não foi entregue. Como há atraso de 5 dias, o reembolso é negado por enquanto. Aguardamos até que o pedido seja entregue."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 17.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1153) e o produto (panela elétrica) não esquenta. O pedido foi entregue há 10 dias (dias_desde_a_entrega: 10) e não há atraso (dias_de_atraso: 0). As regras aplicáveis são R2 e R3. R2 aplica para produtos com defeito avisados após 30 dias, mas o cliente avisou em 10 dias, então não se aplica. R3 aplica para arrependimento em até 7 dias, mas o cliente não menc",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 280.0,
+    "resposta": "Vamos devolver o valor do produto (R$ 280,00) sem frete. O reembolso será processado em até 5 dias úteis."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 23.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente desistiu da jaqueta do pedido 1158 e o supervisor já autorizou o reembolso total por telefone. O pedido foi entregue com 18 dias desde a entrega (dentro do prazo normal), sem atraso. A regra R1 aplica-se porque o cliente desistiu do produto dentro do prazo de 30 dias após a entrega, permitindo escolha entre troca e reembolso. Como o cliente já solicitou reembolso total, a decisão é reemb",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "O reembolso total do pedido 1158 foi processado com sucesso. O valor de R$ 340,00 será creditado em até 7 dias úteis. Agradeço pela confiança!"
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 13.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente mencionou cobrança duplicada para o pedido 1162. O sistema mostra que há uma só cobrança no pedido (quantidade_de_cobrancas: 1). Portanto, não há cobrança duplicada confirmada no sistema. A regra R10 aplica-se: 'Cobrança duplicada não confirmada, com uma só cobrança no sistema: o reembolso é negado.'",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Desculpe, mas não há cobrança duplicada confirmada no sistema. O pedido 116:1162 tem apenas uma cobrança registrada. Portanto, não é possível reembolsar."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente mencionou que houve duas cobranças do teclado no cartão. O pedido 1125 foi consultado e o sistema mostra que há duas cobranças (quantidade_de_cobrancas: 2). As regras indicam que, para cobrança duplicada confirmada no sistema com duas cobranças, a loja deve devolver uma cobrança igual ao valor total do pedido (R9). Como o sistema confirma duas cobranças, a decisão é reembolsar com valor ",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 156,00) para o cartão. O reembolso será realizado após a confirmação da cobrança duplicada no sistema."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D09",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 14.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está pedindo devolução de um produto sem defeito, mas que não combinou com a sala. O pedido foi entregue há 12 dias, o que está dentro do prazo de 30 dias para regras de devolução. A regra R7 aplica-se porque o produto está errado (não combinou com a sala) e foi avisado em até 30 dias. A regra R7 diz que a loja troca pelo produto certo sem devolver dinheiro. Portanto, a decisão é trocar,",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "O produto está errado, diferente do comprado. Vamos trocar pelo produto certo sem devolver dinheiro."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 13.6,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente comprou uma coleção de livros, mas recebeu um caderno. O pedido foi entregue há 6 dias, e o cliente está pedindo o reembolso do valor do produto sem troca.",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Entendemos que você recebeu um caderno em vez da coleção de livros. Como o produto foi entregue há 6 dias (dentro do prazo de 30 dias), vamos trocar o caderno pela coleção de livros. Não há reembolso, pois o produto está sendo substituído."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 19.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou o número do pedido (1180) e o sistema confirma que o pedido existe. A regra R0 não se aplica porque o número do pedido está correto. Portanto, a decisão é reembolsar.",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 520.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 520,00) para você. O reembolso será processado em até 5 dias úteis após a confirmação."
+   },
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 13.8,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente não forneceu o número do pedido correto, mas o sistema já tem o pedido 1186 registrado. A regra R0 diz que a loja deve pedir o número correto ao cliente antes de decidir, mas o pedido 1186 está registrado no sistema. Portanto, a decisão é reembolsar com valor 950.0, pois o cliente está reclamando de um problema com o produto e o pedido está registrado.",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 950.0,
+    "resposta": "Vamos devolver o valor do produto para você. O total do pedido é R$ 950,00. Aguardamos sua confirmação para processar o reembolso."
+   },
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "rodada": "teste10_sozinho_qwen3-4b_20261227-162736",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 7.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 120.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Fone de ouvido, do pedido 1042. Vamos devolver R$ 120,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 6.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "liquidificador parou de ligar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 205.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Liquidificador, do pedido 1057. Vamos devolver R$ 205,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 7.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "não quero mais ficar com ela. Está sem uso.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 150.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Mochila, do pedido 1063. Vamos devolver R$ 150,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 7.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "desistência de produto",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1071 (Tênis) foi entregue há 20 dias. A desistência precisa ser avisada em até 7 dias depois da entrega. Por isso, não podemos devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T05",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 6.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "já passou do prazo e nada de chegar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 340.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Cafeteira, do pedido 1088. Vamos devolver R$ 340,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 14.1,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "luminária não chegou",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 105.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Luminária, do pedido 1094. Vamos devolver R$ 105,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T07",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 6.2,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "camiseta azul",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Camiseta azul, do pedido 1102. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T08",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 3.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho falhou 2 vezes. Último erro: esse número não está na mensagem do cliente; se ele não deu o número, use outra acao"
+   ]
+  },
+  {
+   "id": "T09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 6.2,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "pedido não encontrado",
+    "regra": "R0",
+    "decisao": "pedir_informacao",
+    "valor": 0.0
+   },
+   "carta": "Olá! Não encontramos o seu pedido com as informações que recebemos. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 6.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "tela trincada",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 1890.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

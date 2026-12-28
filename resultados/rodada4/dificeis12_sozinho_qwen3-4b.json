@@ -1,0 +1,281 @@
+{
+ "rodada": "dificeis12_sozinho_qwen3-4b_20261227-154252",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 16.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "batedeira queimou",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 248.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 248,00) para você. O reembolso será realizado em até 5 dias úteis após a confirmação da reclamação."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 9.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "ventilador parou de girar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 194,00) para o seu cartão de crédito. O reembolso será realizado em até 10 dias úteis após a confirmação da reclamação."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "não quero mais o relógio",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 255.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 255,00) para você. O reembolso será realizado em até 7 dias úteis após a confirmação."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 9.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "atraso na entrega",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Entendo que seu pedido está atrasado. Segundo as regras, o reembolso é negado por enquanto e você deve aguardar. Vamos resolver isso assim que possível."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 10.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "panela elétrica não esquenta",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 306,00) para o seu cartão. O reembolso será realizado em até 5 dias úteis após a confirmação do problema."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 16.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "O reembolso total do valor do pedido (R$ 340,00) será processado em até 5 dias úteis após aprovação. Agradecemos sua compreensão."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 7.8,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "A cobrança duplicada não foi confirmada no sistema. Portanto, não há reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 9.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 156,00) para o seu cartão. A cobrança duplicada foi confirmada no sistema."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D09",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 8.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "regras",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "O tapete não combinou com a sua sala. Vamos trocar pelo produto certo sem devolver o dinheiro."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 8.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "erro de produto",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar o caderno pelo produto certo da coleção de livros. O valor do produto será reembolsado após a troca."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 17.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R7",
+    "decisao": "reembolsar",
+    "valor": 0.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 520,00) para o seu cartão de crédito. O reembolso será realizado em até 5 dias úteis após a confirmação da devolução."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 8.3,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "monitor com faixa preta na tela",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar o monitor para outro igual funcionando. Por favor, envie uma foto do monitor com a faixa preta para que possamos verificar."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

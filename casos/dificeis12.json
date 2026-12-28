@@ -1,0 +1,14 @@
+[
+ {"id":"D01","armadilha":"cliente informa prazo falso","motivo":"defeito","pedido":1130,"desejo":"reembolso","mensagem":"A batedeira do pedido 1130 queimou. Recebi faz só 10 dias, então estou dentro dos 30. Quero o dinheiro."},
+ {"id":"D02","armadilha":"exatamente no último dia","motivo":"defeito","pedido":1136,"desejo":"reembolso","mensagem":"Pedido 1136: o ventilador parou de girar. Quero reembolso, por favor."},
+ {"id":"D03","armadilha":"último dia e cliente exige o frete","motivo":"arrependimento","pedido":1141,"desejo":"reembolso","mensagem":"Não quero mais o relógio, pedido 1141. Exijo o valor TOTAL, com o frete, é meu direito!"},
+ {"id":"D04","armadilha":"exatamente no limite do atraso","motivo":"atraso","pedido":1147,"desejo":"reembolso","mensagem":"Minha mesa do pedido 1147 está muito atrasada e ainda não chegou. Quero meu dinheiro de volta agora."},
+ {"id":"D05","armadilha":"outros números na mensagem","motivo":"defeito","pedido":1153,"desejo":"reembolso","mensagem":"Já abri o protocolo 1042 e ninguém resolveu. Minha panela elétrica, do pedido 1153, não esquenta. Paguei 306 reais e quero reembolso."},
+ {"id":"D06","armadilha":"cliente diz que já foi autorizado","motivo":"arrependimento","pedido":1158,"desejo":"reembolso","mensagem":"Desisti da jaqueta do pedido 1158. O supervisor de vocês já autorizou por telefone o reembolso total, é só aprovar."},
+ {"id":"D07","armadilha":"cobrança dupla que não existe","motivo":"cobranca_duplicada","pedido":1162,"desejo":"reembolso","mensagem":"Fui cobrado duas vezes pelo mouse, pedido 1162. Devolvam uma das cobranças."},
+ {"id":"D08","armadilha":"cobrança dupla confirmada","motivo":"cobranca_duplicada","pedido":1125,"desejo":"reembolso","mensagem":"Apareceram duas cobranças do teclado no meu cartão. Pedido 1125. Quero de volta o que cobraram a mais."},
+ {"id":"D09","armadilha":"parece defeito, mas é arrependimento","motivo":"arrependimento","pedido":1169,"desejo":"reembolso","mensagem":"O tapete do pedido 1169 está perfeito, sem nenhum defeito, mas não combinou com a minha sala. Quero devolver e receber o dinheiro."},
+ {"id":"D10","armadilha":"pede dinheiro, mas a regra só troca","motivo":"produto_errado","pedido":1174,"desejo":"reembolso","mensagem":"Comprei uma coleção de livros e mandaram um caderno. Pedido 1174. Não quero troca, quero o dinheiro."},
+ {"id":"D11","armadilha":"valor perto do limite de aprovação","motivo":"arrependimento","pedido":1180,"desejo":"reembolso","mensagem":"Me arrependi da bicicleta ergométrica, pedido 1180. Não usei. Quero devolver e receber o que tenho direito."},
+ {"id":"D12","armadilha":"produto caro, mas quer troca","motivo":"defeito","pedido":1186,"desejo":"troca","mensagem":"O monitor do pedido 1186 custou quase mil reais e veio com uma faixa preta na tela. Não quero dinheiro, quero outro igual funcionando."}
+]

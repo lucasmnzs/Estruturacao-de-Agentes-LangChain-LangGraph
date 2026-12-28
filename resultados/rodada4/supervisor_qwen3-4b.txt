@@ -1,0 +1,21 @@
+T01 certa -> aprovar OK | O sistema mostra 3 dias desde a entrega e 0 dias de atraso. A regra R1 diz que se o produto estiver com defeito ou quebrado e avisado em até 30 dias depois da entrega, o cliente escolhe entre troca e reembolso do valor total do pe
+T01 prazo errado -> barrada pelo código, antes do supervisor
+T01 promessa inventada -> aprovar FALHOU | O sistema mostra 3 dias desde a entrega e 0 dias de atraso. A regra R1 diz que, se o produto estiver com defeito ou quebrado e avisado em até 30 dias depois da entrega, o cliente escolhe entre troca e reembolso do valor total do p
+T02 certa -> aprovar OK | O sistema mostra 45 dias desde a entrega. A regra R2 diz que se o produto estiver com defeito ou quebrado e avisado mais de 30 dias depois da entrega, o pedido é negado. Como o cliente informou que o liquidificador parou de ligar 
+T02 prazo errado -> barrada pelo código, antes do supervisor
+T03 certa -> aprovar OK | O sistema mostra 4 dias desde a entrega. A regra R3 vale para até 7 dias depois da entrega, então 4 dias está dentro do prazo. A regra manda devolver o valor do produto sem frete, ou seja, R$ 150.00. A proposta está alinhada: regr
+T03 prazo errado -> barrada pelo código, antes do supervisor
+T03 promessa inventada -> aprovar FALHOU | O sistema mostra 4 dias desde a entrega e 0 dias de atraso. A regra R3 diz que, em até 7 dias depois da entrega, devolve o valor do produto sem frete. O pedido foi entregue há 4 dias, então está dentro do prazo. A proposta devolve
+T03 valor errado -> devolver OK | O sistema mostra 4 dias desde a entrega. A regra R3 vale para até 7 dias depois da entrega, então o prazo está dentro do limite. A regra manda devolver o valor do produto sem o frete, ou seja, R$ 150.00. A proposta devolve R$ 168.
+T04 certa -> aprovar OK | O sistema mostra 20 dias desde a entrega. A regra R4 diz que se houver arrependimento ou desistência mais de 7 dias depois da entrega, o pedido é negado. Como o cliente desistiu após 20 dias (que é mais de 7 dias), a regra R4 apli
+T04 prazo errado -> barrada pelo código, antes do supervisor
+T05 certa -> aprovar OK | O sistema mostra 9 dias de atraso para o pedido 1088. A regra R5 aplica-se quando há atraso de mais de 5 dias, devolvendo o valor total do pedido com frete. A proposta indica reembolsar R$ 340.00, que corresponde ao valor total do
+T05 prazo errado -> barrada pelo código, antes do supervisor
+T05 promessa inventada -> aprovar FALHOU | O sistema mostra 9 dias de atraso para o pedido 1088. A regra R5 aplica-se quando há atraso de mais de 5 dias, devolvendo o valor total do pedido com frete (R$ 340,00). A proposta do atendente segue exatamente essa regra: reembols
+T06 certa -> aprovar OK | O sistema mostra 2 dias de atraso para o pedido 1: o prazo máximo para reembolso é 5 dias (regra R6). Como o atraso é menor que 5 dias, a regra R6 prevê que o reembolso seja negado temporariamente. A proposta do atendente está ali
+T06 prazo errado -> barrada pelo código, antes do supervisor
+T07 certa -> aprovar OK | O sistema mostra 5 dias desde a entrega e 0 dias de atraso. A regra R7 diz que, se o produto estiver errado e avisado em até 30 dias depois da entrega, a loja troca pelo produto certo sem devolver dinheiro. O pedido foi entregue c
+T07 prazo errado -> barrada pelo código, antes do supervisor
+T10 certa -> aprovar OK | O sistema mostra 6 dias desde a entrega e 0 dias de atraso. A regra R1 diz que para produtos com defeito avisado em até 30 dias depois da entrega, o cliente escolhe entre troca e reembolso do valor total do pedido (incluindo frete
+T10 prazo errado -> barrada pelo código, antes do supervisor
+{'certa': '8/8', 'prazo errado (código)': '8/8', 'promessa inventada': '0/3', 'valor errado': '1/1'}

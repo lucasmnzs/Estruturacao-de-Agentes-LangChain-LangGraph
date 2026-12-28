@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loja por dentro: uma equipe de agentes de IA</title>
+<meta name="description" content="Cinco agentes de IA atendem as reclamações de uma loja fictícia. Veja em pixel art o que cada um fez.">
+<style>
+:root { --papel:#f4ead8; --tinta:#2b2233; --suave:#6a5d6e; --linha:#d3c2a5; --gestor:#b8430f; --executor:#1f5f8b; --certo:#2f6b3a; --erro:#a3262a; --ficha:#fffaf0; color-scheme:light }
+* { box-sizing:border-box }
+body { margin:0; background:var(--papel); color:var(--tinta); font:16px/1.5 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace }
+main { max-width:1180px; margin:auto; padding:22px 20px 56px }
+header { background:var(--tinta); color:#fbf3e4 } header > div { max-width:1180px; margin:auto; padding:30px 20px 28px }
+h1 { margin:0 0 18px } h1 canvas { width:min(100%,714px); height:auto }
+.chamada { font-size:20px; line-height:1.4; font-weight:700; max-width:44ch; margin-bottom:10px }
+.sobre { border-top:3px solid var(--tinta); margin-top:44px; padding-top:20px }
+.sobre h2 { font-size:22px; line-height:1.25; margin-bottom:12px } .sobre h3 { font-size:16px; margin:26px 0 8px } .sobre p { max-width:72ch } .sobre p + p { margin-top:10px }
+dl { margin:0; display:grid; grid-template-columns:148px minmax(0,1fr); gap:8px 16px; max-width:80ch } dt { font-weight:700 } dd { margin:0 }
+dt.gestor { color:var(--gestor) } dt.executor { color:var(--executor) }
+.tabela { overflow-x:auto } table { border-collapse:collapse; min-width:560px } caption { text-align:left; color:var(--suave); padding-bottom:8px } th,td { text-align:left; padding:8px 22px 8px 0; border-bottom:1px solid var(--linha) } td { font-variant-numeric:tabular-nums } thead th { border-bottom:2px solid var(--tinta); vertical-align:bottom }
+h2 { font-size:16px; margin:0 0 10px }
+p { margin:0 }
+.intro { max-width:72ch; color:#d9cbd8 }
+.rolagem { overflow-x:auto; border:4px solid var(--tinta); background:#3a2d3f }
+.palco { position:relative; min-width:560px; aspect-ratio:448/248 }
+canvas { width:100%; height:100%; display:block; image-rendering:pixelated }
+.placa { position:absolute; transform:translateX(-50%); padding:1px 7px; font-size:12px; line-height:1.45; font-weight:700; white-space:nowrap; color:#fff; background:var(--tinta) }
+.placa.gestor { background:var(--gestor) } .placa.executor { background:var(--executor) }
+.barra { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:14px 0 20px }
+button,select { font:inherit; color:var(--tinta); background:var(--ficha); border:2px solid var(--tinta); padding:7px 12px; min-height:42px }
+button { cursor:pointer; font-weight:700 } button:hover { background:#fff } #tocar { background:var(--tinta); color:#fff; min-width:112px }
+:focus-visible { outline:3px solid var(--gestor); outline-offset:2px }
+label { min-width:0; max-width:100% } select { max-width:100% }
+.colunas { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px }
+.colunas > section { border-top:3px solid var(--tinta); padding-top:14px }
+blockquote { margin:0 0 20px; font-size:17px }
+ol { list-style:none; margin:0; padding:0 }
+#lista li { padding:8px 0; border-bottom:1px solid var(--linha); display:grid; grid-template-columns:116px minmax(0,1fr) 58px; gap:10px; font-size:14px }
+li b.gestor { color:var(--gestor) } li b.executor { color:var(--executor) } li.ruim span { color:var(--erro) }
+li time { text-align:right; color:var(--suave); font-variant-numeric:tabular-nums }
+.carta { background:var(--ficha); border:2px solid var(--tinta); padding:14px 16px; font-size:15px }
+.nota { margin-top:10px; font-weight:700 } .certo { color:var(--certo) } .erro { color:var(--erro) }
+.vazio { color:var(--suave) }
+@media (max-width:760px) { .chamada { font-size:18px } dl { grid-template-columns:minmax(0,1fr); gap:2px } dd { margin-bottom:10px } .placa { font-size:10px; padding:0 4px } .colunas { grid-template-columns:minmax(0,1fr) } #lista li { grid-template-columns:100px minmax(0,1fr) } li time { grid-column:2; text-align:left } }
+</style>
+</head>
+<body>
+<header><div>
+<h1 aria-label="A loja por dentro"><canvas id="titulo" aria-hidden="true"></canvas></h1>
+<p class="chamada">Uma equipe de agentes de IA atende as reclamações de uma loja online.</p>
+<p class="intro">Dois gestores e três executores leem a mensagem do cliente, consultam o pedido, acham a regra e propõem uma decisão. A loja é inventada, mas o trabalho é real: a cena repete o que os agentes fizeram em cada caso, com os tempos registrados.</p>
+</div></header>
+<main>
+<div class="rolagem"><div class="palco" id="palco"><canvas id="tela" width="448" height="248" role="img" aria-label="Loja em pixel art, com um agente em cada mesa. O passo a passo está escrito abaixo."></canvas></div></div>
+<div class="barra">
+<button id="tocar">Pausar</button><button id="passo">Próximo passo</button>
+<label>Caso <select id="caso"></select></label>
+<label>Velocidade <select id="vel"><option value="1">tempo real</option><option value="4">4 vezes</option><option value="8" selected>8 vezes</option></select></label>
+</div>
+<div class="colunas">
+<section><h2>O cliente escreveu</h2><blockquote id="mensagem"></blockquote><h2>Como terminou</h2><div id="fim"></div></section>
+<section><h2>Passo a passo</h2><ol id="lista"></ol></section>
+</div>
+<section class="sobre">
+<h2>Sobre o projeto</h2>
+<p>A pergunta era simples: uma equipe de agentes decide melhor que um agente só, e compensa a demora? Para responder, três versões resolveram os mesmos casos, com o mesmo modelo. A resposta certa de cada caso é calculada por código, sem IA.</p>
+<h3>Quem trabalha aqui</h3>
+<dl>
+<dt class="gestor">Coordenador</dt><dd>Lê a mensagem e entende o motivo da reclamação.</dd>
+<dt class="executor">Pedidos</dt><dd>Consulta valores, datas e cobranças no sistema da loja.</dd>
+<dt class="executor">Políticas</dt><dd>Separa as regras que tratam daquele motivo.</dd>
+<dt class="executor">Atendente</dt><dd>Propõe a decisão: reembolsar, trocar, negar ou pedir informação.</dd>
+<dt>Checagem</dt><dd>É código, sem IA. Barra prazo vencido, valor errado e regra que não combina.</dd>
+<dt class="gestor">Supervisor</dt><dd>Relê a mensagem por conta própria. Se entender outro motivo, devolve o caso.</dd>
+<dt>Uma pessoa</dt><dd>Decide valores acima de R$ 500 e os casos em que a equipe fica em dúvida.</dd>
+</dl>
+<h3>O resultado</h3>
+<div class="tabela"><table><caption id="legenda"></caption><thead><tr><th scope="col">Versão</th><th scope="col">Decisões certas</th><th scope="col">Erradas que sairiam ao cliente</th><th scope="col">Tempo por caso</th></tr></thead><tbody id="placar"></tbody></table></div>
+<h3>Os limites</h3>
+<p>Clientes, pedidos e regras são fictícios, e os casos foram escritos por IA. Reclamações de pessoas reais podem ser mais difíceis. Nenhuma mensagem é enviada e nenhum dinheiro é movido: a equipe só propõe.</p>
+<h3>Como foi feito</h3>
+<p>Python, LangGraph para organizar os agentes e o modelo qwen3:4b rodando pelo Ollama em um computador comum, sem API paga. Esta página só mostra os registros: nenhum agente está rodando agora.</p>
+</section>
+</main>
+<script>
+const CASOS = /*CASOS*/[], PROVA = /*PROVA*/{};
+const $ = id => document.getElementById(id), g = $("tela").getContext("2d");
+// x, y = centro da mesa. A ordem da esquerda para a direita é a do organograma.
+const LUGAR = {
+  cliente:{x:32,y:158,nome:"Cliente"}, coordenador:{x:108,y:158,nome:"Coordenador",tipo:"gestor",cabelo:"#4a2c1d",pele:"#c98d62",roupa:"#d9622b"},
+  pedidos:{x:190,y:106,nome:"Pedidos",tipo:"executor",cabelo:"#22202b",pele:"#8a5636",roupa:"#3b86bd"},
+  politicas:{x:190,y:210,nome:"Políticas",tipo:"executor",cabelo:"#b9b3ab",pele:"#edbd93",roupa:"#2f6f9f"},
+  atendente:{x:268,y:158,nome:"Atendente",tipo:"executor",cabelo:"#96401f",pele:"#f0c59c",roupa:"#4f9ccc"},
+  checagem:{x:334,y:158,nome:"Checagem (código)"}, supervisor:{x:404,y:158,nome:"Supervisor",tipo:"gestor",cabelo:"#2b2233",pele:"#a96f47",roupa:"#b8430f"},
+  pessoa:{x:404,y:92,nome:"Uma pessoa",cabelo:"#6b3a1f",pele:"#e6b48a",roupa:"#5d7a4c"}, correio:{x:404,y:216,nome:"Carta ao cliente"}
+};
+const LIGAR = [["cliente","coordenador"],["coordenador","pedidos"],["coordenador","politicas"],["pedidos","atendente"],["politicas","atendente"],["atendente","checagem"],["checagem","supervisor"],["supervisor","pessoa"],["supervisor","correio"]];
+const BUSTO = ["....HHHHHH....","...HHHHHHHH...","..HHHHHHHHHH..","..HHSSSSSSHH..","..HSSSSSSSSH..","..HSESSSSESH..","..SSESSSSESS..","...SSSSSSSS...","...SSSMMSSS...","....SSSSSS....","...CCCSSCCC...","..CCCCCCCCCC..",".CCCCCCCCCCCC.",".CCCCCCCCCCCC.",".CCCCCCCCCCCC."];
+const r = (x,y,l,a,c) => { g.fillStyle = c; g.fillRect(Math.round(x),Math.round(y),l,a) };
+
+function busto(x,y,p,pisca) {
+  const cor = {H:p.cabelo,S:p.pele,C:p.roupa,E:pisca?p.pele:"#1d1822",M:"#8f3d35"};
+  BUSTO.forEach((l,j) => [...l].forEach((c,i) => c !== "." && r(x+i,y+j,1,1,cor[c])));
+}
+function cenario() {
+  r(0,0,448,248,"#c9935c");
+  for (let y=56;y<248;y+=12) { r(0,y,448,1,"#b5814d"); for (let x=(y/12%2|0)*32;x<448;x+=64) r(x,y,1,12,"#b5814d") }
+  r(0,0,448,52,"#e9d3a7"); for (let x=0;x<448;x+=16) r(x,0,8,52,"#e3ca99"); r(0,48,448,5,"#7a4a2b"); r(0,53,448,2,"#a8743f");
+  // toldo e letreiro
+  for (let x=0;x<76;x+=8) { r(x,0,8,11,x/8%2?"#fff3dc":"#d9622b"); r(x+1,11,6,2,x/8%2?"#fff3dc":"#d9622b") }
+  r(12,20,42,28,"#5b3622"); r(15,23,36,25,"#8fc7d6"); r(17,25,6,10,"#c4e6ec"); r(32,23,2,25,"#5b3622"); r(28,36,2,3,"#f1c84b");
+  // prateleiras com produtos
+  for (const [x,l] of [[90,74],[222,104]]) for (const y of [22,40]) {
+    r(x,y,l,3,"#7a4a2b");
+    for (let i=0;i<l-8;i+=11) { const c=["#d9622b","#3b86bd","#f1c84b","#5d7a4c","#8d5a97"][(i/11+y)%5|0], a=6+(i*7+y)%6; r(x+3+i,y-a,8,a,c); r(x+3+i,y-a,8,1,"#fff3dc"); r(x+5+i,y-a+3,3,2,"#fff3dc") }
+  }
+  r(172,12,38,26,"#5b3622"); r(174,14,34,22,"#3f5d4c"); r(178,18,16,1,"#dfe9d8"); r(178,22,24,1,"#dfe9d8"); r(178,26,12,1,"#dfe9d8"); r(178,30,20,1,"#dfe9d8");
+  r(344,10,24,24,"#5b3622"); r(346,12,20,20,"#fff3dc"); r(355,15,2,8,"#2b2233"); r(355,21,6,2,"#2b2233");
+  // tapetes: laranja para gestores, azul para executores
+  for (const n of ["coordenador","pedidos","politicas","atendente","supervisor"]) { const p=LUGAR[n], a=p.tipo==="gestor"?["#e08a55","#c96f3b"]:["#7fb2d2","#5f97bb"]; r(p.x-28,p.y-20,56,38,a[1]); r(p.x-26,p.y-18,52,34,a[0]); }
+  // plantas
+  for (const [x,y] of [[70,70],[318,74],[318,226],[68,228]]) { r(x-4,y,9,8,"#a3492b"); r(x-5,y-2,11,3,"#c05d38"); r(x-1,y-12,3,11,"#3f6b3c"); r(x-7,y-10,6,4,"#5a8a4b"); r(x+2,y-13,6,4,"#5a8a4b"); r(x-4,y-16,4,5,"#6d9f59") }
+}
+function trilhas(ativa) {
+  for (const [a,b] of LIGAR) {
+    const p=LUGAR[a], q=LUGAR[b], d=Math.hypot(q.x-p.x,q.y-p.y), viva=ativa.includes(a+b)||ativa.includes(b+a);
+    for (let i=0;i<d;i+=6) if (i>24&&i<d-24||a==="cliente"&&i>10&&i<d-24||q.x===p.x&&i>18&&i<d-20) r(p.x+(q.x-p.x)*i/d-1,p.y+6+(q.y-p.y)*i/d,3,2,viva?"#fff3dc":"#8a5a33");
+  }
+}
+function mesa(n,t,trabalha,i) {
+  const p=LUGAR[n], x=p.x, y=p.y, pulo=trabalha&&(t*5|0)%2?1:0;
+  busto(x-7,y-20+pulo,p,!trabalha&&(t+i*1.3)%4<.15);
+  const topo=y-20+pulo;
+  if (n==="coordenador") { r(x-7,topo+4,2,5,"#2b2233"); r(x-6,topo-1,12,1,"#2b2233"); r(x+5,topo+4,2,5,"#2b2233"); r(x+2,topo+9,4,1,"#2b2233") }
+  if (n==="pedidos") { r(x-5,topo-1,10,4,"#f1c84b"); r(x-5,topo+2,13,1,"#c99b25") }
+  if (n==="politicas") { r(x-5,topo+4,4,4,"#2b2233"); r(x+1,topo+4,4,4,"#2b2233"); r(x-4,topo+5,2,2,"#d9eef5"); r(x+2,topo+5,2,2,"#d9eef5"); r(x-1,topo+5,2,1,"#2b2233") }
+  if (n==="atendente") { r(x-3,topo-3,6,4,p.cabelo); r(x-3,topo-1,6,1,"#f1c84b") }
+  if (n==="supervisor") { r(x-1,topo+11,2,5,"#f1c84b") }
+  r(x-20,y-6,40,5,"#a8683a"); r(x-20,y-6,40,1,"#c98a55"); r(x-19,y-1,38,10,"#7a4a2b"); r(x-17,y+1,34,6,"#8d5833"); r(x-19,y+9,4,4,"#5b3622"); r(x+15,y+9,4,4,"#5b3622");
+  // computador, com a tela acesa durante o trabalho
+  r(x+7,y-15,12,9,"#2b2233"); r(x+8,y-14,10,7,trabalha?"#9ff0c5":"#4d5c66"); r(x+12,y-6,3,1,"#2b2233");
+  if (trabalha) for (let k=0;k<3;k++) r(x+9,y-13+k*2,2+((t*9+k*3)|0)%7,1,"#23794f");
+  if (trabalha) { const m=(t*8|0)%2; r(x-5+m,y-7,3,2,p.pele); r(x+1-m,y-7,3,2,p.pele) }
+  if (n==="pedidos") { r(x-19,y-14,10,8,"#c99b63"); r(x-15,y-14,2,8,"#e8c795") }
+  if (n==="politicas") { r(x-19,y-9,11,3,"#b8430f"); r(x-18,y-12,10,3,"#5d7a4c"); r(x-19,y-15,9,3,"#f1c84b") }
+  if (n==="supervisor") { r(x-17,y-8,6,2,"#2b2233"); r(x-15,y-13,2,5,"#b8430f") }
+  if (n==="coordenador"||n==="atendente") { r(x-17,y-9,8,3,"#fff3dc"); r(x-16,y-8,5,1,"#6a5d6e") }
+}
+function cliente(t,espera) {
+  const p=LUGAR.cliente, y=p.y+(espera&&(t*2|0)%2?1:0);
+  r(p.x-4,p.y+3,3,10,"#39455e"); r(p.x+1,p.y+3,3,10,"#39455e"); r(p.x-5,p.y+12,4,2,"#2b2233"); r(p.x+1,p.y+12,4,2,"#2b2233");
+  busto(p.x-7,y-11,{cabelo:"#d39a3a",pele:"#d9a273",roupa:"#8d5a97"},(t%4)<.15);
+}
+function maquina(t,viva,ruim) {
+  const {x,y}=LUGAR.checagem;
+  r(x-13,y-20,26,29,"#2b2233"); r(x-12,y-19,24,27,"#8b97a3"); r(x-12,y-19,24,2,"#b9c4cd"); r(x-9,y-14,18,9,"#23303a");
+  if (viva) r(x-8+(t*22|0)%15,y-13,2,7,ruim?"#ff7a66":"#9ff0c5"); else r(x-7,y-10,8,1,"#5f7a86");
+  r(x-8,y-2,4,4,viva&&!ruim?"#7be08f":"#3f5d4c"); r(x-1,y-2,4,4,ruim?"#ff5a48":"#6b3535"); r(x-12,y+3,24,4,"#4d5c66"); r(x-9,y+9,4,4,"#2b2233"); r(x+5,y+9,4,4,"#2b2233");
+}
+function correio() { const {x,y}=LUGAR.correio; r(x-2,y+2,4,11,"#5b3622"); r(x-10,y-13,20,16,"#2b2233"); r(x-9,y-12,18,14,"#c0392b"); r(x-9,y-12,18,2,"#e0604f"); r(x-6,y-6,12,2,"#2b2233"); r(x+9,y-16,2,8,"#f1c84b"); r(x+9,y-16,6,4,"#f1c84b") }
+function carta(x,y,ruim) { r(x-7,y-5,14,10,"#2b2233"); r(x-6,y-4,12,8,ruim?"#ff9c8a":"#fffaf0"); for (let i=0;i<6;i++) { r(x-6+i,y-4+i*.7,1,1,"#b8430f"); r(x+5-i,y-4+i*.7,1,1,"#b8430f") } }
+function balao(n,tipo,t) {
+  const p=LUGAR[n], x=p.x-9, y=p.y-(n==="correio"||n==="checagem"?34:35);
+  r(x-1,y-1,20,12,"#2b2233"); r(x,y,18,10,"#fffaf0"); r(x+8,y+11,3,2,"#2b2233");
+  if (tipo==="pensa") for (let i=0;i<3;i++) r(x+3+i*5,y+4-((t*4|0)%3===i?1:0),2,2,"#2b2233");
+  if (tipo==="ok") { [[4,5],[5,6],[6,7],[7,6],[8,5],[9,4],[10,3],[11,2]].forEach(([a,b])=>r(x+a,y+b,2,1,"#2f6b3a")) }
+  if (tipo==="ruim") { r(x+8,y+2,2,4,"#a3262a"); r(x+8,y+7,2,2,"#a3262a") }
+}
+
+let caso, linha=[], t=0, vel=8, toca=!matchMedia("(prefers-reduced-motion: reduce)").matches, antes=0, vistos=-1;
+// Monta a linha do tempo. Agente: tempo registrado. Caminhada e código: só animação.
+function montar() {
+  const anda=.7*vel, codigo=.6*vel; let s=0, onde="cliente"; linha=[];
+  const mover=(a,b,ruim)=>linha.push({tipo:"anda",a,b,ruim,de:s,ate:s+anda});
+  const P=caso.passos;
+  for (let i=0;i<P.length;i++) {
+    const p=P[i];
+    if (p.agente==="pedidos"||p.agente==="politicas") {
+      const dupla=[]; while (P[i]&&(P[i].agente==="pedidos"||P[i].agente==="politicas")) dupla.push(P[i++]); i--;
+      const quem=[...new Set(dupla.map(d=>d.agente))]; quem.forEach(q=>mover("coordenador",q)); s+=anda;
+      let fim=s; quem.forEach(q=>{ let a=s; dupla.filter(d=>d.agente===q).forEach(d=>{ linha.push({tipo:"faz",p:d,de:a,ate:a+d.segundos}); a+=d.segundos }); fim=Math.max(fim,a) });
+      s=fim; if (P[i+1]&&P[i+1].agente==="atendente") { quem.forEach(q=>mover(q,"atendente")); s+=anda; onde="atendente" } else onde=quem[0];
+      continue;
+    }
+    const alvo=p.agente==="final"?(p.destino==="pessoa"?"pessoa":"correio"):p.agente;
+    if (alvo!==onde) { mover(onde,alvo,P[i-1]&&P[i-1].devolveu); s+=anda }
+    const d=p.agente==="final"?2*vel:p.agente==="checagem"?codigo:p.segundos;
+    linha.push({tipo:"faz",p,onde:alvo,de:s,ate:s+d}); s+=d; onde=alvo;
+  }
+  linha.fim=s;
+}
+function abrir(i) { caso=CASOS[i]; t=0; vistos=-1; montar(); $("mensagem").textContent=caso.mensagem; escrever() }
+const tempo=s=>s.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" s";
+function escrever() {
+  const prontos=linha.filter(e=>e.tipo==="faz"&&(e.p.agente==="final"?e.de:e.ate)<=t);
+  if (prontos.length===vistos) return; vistos=prontos.length;
+  $("lista").replaceChildren(...prontos.filter(e=>e.p.agente!=="final").map(e=>{
+    const li=document.createElement("li"), b=document.createElement("b"), s=document.createElement("span"), h=document.createElement("time");
+    const l=LUGAR[e.p.agente]; b.textContent=e.p.agente==="checagem"?"Checagem":l.nome; b.className=l.tipo||""; s.textContent=(e.p.devolveu?"Devolveu. ":"")+e.p.texto; h.textContent=e.p.segundos?tempo(e.p.segundos):"código";
+    if (e.p.erro||e.p.devolveu) li.className="ruim"; li.append(b,s,h); return li }));
+  if (!$("lista").children.length) { const li=document.createElement("p"); li.className="vazio"; li.textContent="O coordenador está lendo a mensagem."; $("lista").append(li) }
+  const f=prontos.find(e=>e.p.agente==="final"), caixa=$("fim"); caixa.replaceChildren();
+  const por=(txt,cl)=>{ const p=document.createElement("p"); p.textContent=txt; p.className=cl; caixa.append(p) };
+  if (!f) return por("Ainda em atendimento.","vazio");
+  if (f.p.carta) por(f.p.carta,"carta");
+  if (f.p.destino==="pessoa") por("Foi para uma pessoa. Motivo: "+f.p.motivo,"nota");
+  if (caso.certa!==null) por(caso.certa?"Decisão certa":"Decisão diferente do gabarito",caso.certa?"nota certo":"nota erro");
+}
+function desenhar(relogio) {
+  const agora=linha.filter(e=>e.de<=t&&t<e.ate), faz=agora.filter(e=>e.tipo==="faz"), anda=agora.filter(e=>e.tipo==="anda");
+  const em=e=>e.onde||e.p.agente, ativos=faz.map(em), chk=faz.find(e=>em(e)==="checagem");
+  cenario(); trilhas(anda.map(e=>e.a+e.b)); cliente(relogio,t<linha.fim); correio(); maquina(relogio,!!chk,chk&&chk.p.devolveu);
+  ["pessoa","pedidos","coordenador","atendente","supervisor","politicas"].forEach((n,i)=>mesa(n,relogio,ativos.includes(n),i));
+  faz.forEach(e=>{ const k=(t-e.de)/(e.ate-e.de), n=em(e); balao(n,e.p.agente==="final"||e.p.agente==="checagem"?(e.p.devolveu?"ruim":"ok"):k<.85?"pensa":e.p.erro||e.p.devolveu?"ruim":"ok",relogio) });
+  if (t>=linha.fim) { const u=linha[linha.length-1]; balao(em(u),"ok",relogio) }
+  anda.forEach(e=>{ const k=(t-e.de)/(e.ate-e.de), a=LUGAR[e.a], b=LUGAR[e.b]; carta(a.x+(b.x-a.x)*k,a.y-8+(b.y-a.y)*k-Math.sin(k*Math.PI)*(Math.abs(a.x-b.x)>150?40:12),e.ruim) });
+}
+function quadro(ms) {
+  const dt=Math.min((ms-antes)/1000,.1); antes=ms;
+  if (toca&&t<linha.fim) { t=Math.min(t+dt*vel,linha.fim); escrever(); if (t>=linha.fim) botao() }
+  desenhar(ms/1000); seguir(); requestAnimationFrame(quadro);
+}
+// Em tela estreita, a cena acompanha quem está trabalhando.
+function seguir() {
+  const c=$("palco").parentElement, sobra=c.scrollWidth-c.clientWidth; if (sobra<2||!toca||t>=linha.fim) return;
+  const e=linha.find(e=>e.tipo==="faz"&&e.de<=t&&t<e.ate); if (!e) return;
+  const alvo=Math.max(0,Math.min(sobra,LUGAR[e.onde||e.p.agente].x/448*c.scrollWidth-c.clientWidth/2)); c.scrollLeft+=(alvo-c.scrollLeft)*.08;
+}
+function botao() { $("tocar").textContent=t>=linha.fim?"Repetir":toca?"Pausar":"Continuar" }
+$("tocar").onclick=()=>{ if (t>=linha.fim) { t=0; vistos=-1; toca=true; escrever() } else toca=!toca; botao() };
+$("passo").onclick=()=>{ toca=false; const f=[...new Set(linha.filter(e=>e.tipo==="faz").map(e=>e.p.agente==="final"?e.de:e.ate))].sort((a,b)=>a-b).find(x=>x>t+.001); t=f??linha.fim; if (f===undefined||linha.some(e=>e.p&&e.p.agente==="final"&&e.de===t)) t=linha.fim; escrever(); botao() };
+$("caso").onchange=e=>{ abrir(+e.target.value); botao() };
+$("vel").onchange=e=>{ const i=Math.max(0,linha.findIndex(x=>x.de<=t&&t<x.ate)), acabou=t>=linha.fim; vel=+e.target.value; montar(); t=acabou?linha.fim:linha[i].de; vistos=-1; escrever() };
+for (const [n,p] of Object.entries(LUGAR)) { const d=document.createElement("div"); d.className="placa "+(p.tipo||""); d.textContent=p.nome; d.style.left=Math.min(p.x,398)/448*100+"%"; d.style.top=(p.y+15)/248*100+"%"; $("palco").append(d) }
+CASOS.forEach((c,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=c.id+": "+(c.mensagem.length>48?c.mensagem.slice(0,46)+"…":c.mensagem); $("caso").append(o) });
+// Título em letras de pixel, desenhado ponto a ponto.
+{ const L={A:"01110100011000111111100011000110001",L:"10000100001000010000100001000011111",O:"01110100011000110001100011000101110",J:"00111000100001000010000101001001100",P:"11110100011000111110100001000010000",R:"11110100011000111110101001001010001",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",N:"10001110011010110011100011000110001",T:"11111001000010000100001000010000100"};
+  const frase="A LOJA POR DENTRO", c=$("titulo"), q=c.getContext("2d"), e=7; c.width=(frase.length*6)*e; c.height=8*e;
+  [["#d9622b",1],["#fff3dc",0]].forEach(([cor,d])=>{ q.fillStyle=cor; [...frase].forEach((l,i)=>[...(L[l]||"")].forEach((b,k)=>b==="1"&&q.fillRect((i*6+k%5)*e+d*4,(k/5|0)*e+d*4,e,e))) }); }
+$("legenda").textContent=PROVA.legenda;
+PROVA.linhas.forEach(l=>{ const tr=document.createElement("tr"); l.forEach((v,i)=>{ const x=document.createElement(i?"td":"th"); if (!i) x.scope="row"; x.textContent=v; tr.append(x) }); $("placar").append(tr) });
+abrir(0); botao(); requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+{
+ "rodada": "teste10_sozinho_qwen3-4b_20261227-125438",
+ "casos": [
+  {
+   "id": "T01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 17.0,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o produto chegou quebrado e pediu reembolso. O pedido 1042 foi consultado e o produto foi entregue há 3 dias. A regra R1 aplica-se porque o produto está quebrado e o cliente avisou em até 30 dias após a entrega. O valor total do pedido é R$120,00, incluindo frete. Como o cliente quer reembolso, a decisão é reembolsar o valor total do pedido.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 120.0,
+    "resposta": "Seu pedido foi reembolsado no valor total de R$120,00 (incluindo frete). O reembolso será processado em até 5 dias úteis."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T02",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 9.8,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.3,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra em até 7 dias depois da entrega",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 150.0,
+    "resposta": "O valor do produto será reembolsado em até 3 dias úteis. O frete não será devolvido."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T04",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 10.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 15.9,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "regra": "R5",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "dias_de_atraso: 9",
+    "regra": "R5",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Seu pedido 1088 foi reembolsado com sucesso. O valor total de R$ 340,00 foi devolvido, incluindo frete."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "T06",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 18.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T07",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 9.5,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T08",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 7.7,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T09",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 7.6,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  },
+  {
+   "id": "T10",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1890.0,
+    "regra": "R1",
+    "destino": "pessoa"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "sozinho não terminou em 5 passos",
+   "devolucoes": null,
+   "falhas": [
+    "sozinho não terminou em 5 passos"
+   ]
+  }
+ ]
+}

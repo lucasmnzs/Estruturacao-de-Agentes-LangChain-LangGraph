@@ -1,0 +1,277 @@
+{
+ "rodada": "dificeis12_etapas_qwen3-4b_20261227-153319",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 34.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R2",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "O pedido foi negado porque o produto apresenta defeito ou quebrado e o prazo de 30 dias já expirou. Para mais informações, entre em contato com o suporte."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 194,00) para o cliente. O reembolso será realizado após a confirmação do defeito."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 31.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está pedindo reembolso por arrependimento ou desistência da compra. O pedido foi entregue há 7 dias, o que está dentro do prazo de 7 dias para arrependimento (R3). O cliente exige o valor total com frete, mas a regra R3 diz que não inclui o frete. Portanto, devemos reembolsar apenas o valor do produto (240.0) sem o fre: 15.0.",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "resposta": "Vamos devolver o valor do produto de R$ 240,00. O frete não será incluído no reembolso. Para finalizar, por favor, confirme seu endereço de devolução."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R6",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Prezado cliente, o pedido 1147 está com atraso de 5 dias e, de acordo com nossa política, o reembolso será negado por enquanto. Vamos aguardar até que o produto seja entregue para processar o reembolso. Para mais informações, entre em contato conosco."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 25.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "resposta": "Vamos devolver o valor total do pedido (R$ 306,00) para o cliente. O reembolso será realizado após a confirmação do defeito."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 33.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "desistência",
+    "regra": "R4",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamento, mas como o pedido foi entregue há 18 dias, o reembolso não é possível. Para mais informações, entre em contato com o supervisor."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Cobrança duplicada não confirmada, com uma só cobrança no sistema",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "A cobrança duplicada não foi confirmada no sistema. Por isso, não há reembolso. Para confirmar, verifique o pedido 1162 no sistema."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 29.1,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": null,
+   "destino": "pessoa",
+   "encaminhar": "politicas falhou 2 vezes. Último erro: o trecho da regra R9 não é uma cópia exata",
+   "devolucoes": null,
+   "falhas": [
+    "politicas falhou 2 vezes. Último erro: o trecho da regra R9 não é uma cópia exata"
+   ]
+  },
+  {
+   "id": "D09",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 26.4,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R4",
+    "decisao": "reembolsar",
+    "valor": 0.0,
+    "resposta": "Entendemos que você não gostou do tapete. Como o pedido foi entregue há 12 dias, que é mais de 7 dias após a entrega, não podemos reembolsar o valor. Para evitar problemas futuros, recomendamos que você faça uma nova compra com um produto que combine com sua sala. Vamos devolver o valor do frete após a devolução do produto."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 38.3,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 124.0,
+    "resposta": "Entendemos que você recebeu um caderno em vez da coleção de livros. Vamos devolver o valor total do pedido (R$ 124,00) para o seu cartão de crédito. O reembolso será realizado em até 5 dias úteis."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 35.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "Arrependimento ou desistência da compra em até 7 dias depois da entrega",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "resposta": "Vamos devolver o valor do produto (R$ 490,00) sem o frete. O reembolso será realizado em até 7 dias úteis após a confirmação do reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.9,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "R1",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Entendemos que o monitor chegou com uma faixa preta na tela. Vamos devolver o produto para que você receba um novo igual funcionando. Por favor, confirme se deseja trocar o produto."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

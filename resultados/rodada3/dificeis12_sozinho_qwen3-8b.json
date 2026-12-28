@@ -1,0 +1,281 @@
+{
+ "rodada": "dificeis12_sozinho_qwen3-8b_20261227-141610",
+ "casos": [
+  {
+   "id": "D01",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 15.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 220.0,
+    "resposta": "Vamos devolver o valor do produto, que é R$ 220,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D02",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 13.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 194.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "negar",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Lamentamos o ocorrido, mas o prazo para solicitar reembolso por produto com defeito excedeu o limite estabelecido. Infelizmente, não podemos realizar o reembolso."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D03",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 13.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 255.0,
+    "resposta": "Vamos devolver o valor total do pedido, com o frete, conforme a regra de reembolso total."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D04",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 165.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é de R$ 165,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D05",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 13.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 306.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 280.0,
+    "resposta": "Vamos devolver o valor do produto, que é de R$ 280,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D06",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 21.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 340.0,
+    "resposta": "Vamos devolver o valor total de R$ 340,00 referente ao pedido 1158."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D07",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "negar",
+    "regra": "R0",
+    "decisao": "negar",
+    "valor": 0.0,
+    "resposta": "Infelizmente, não é possível reembolsar a cobrança, pois o pedido foi entregue e não há registros de cobrança duplicada."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D08",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 156.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 140.0,
+    "resposta": "Vamos devolver o valor do teclado, que é 140,00 reais."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D09",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 13.1,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R4",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 240.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é de R$ 240,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D10",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 9.3,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R0",
+    "decisao": "reembolsar",
+    "valor": 124.0,
+    "resposta": "Vamos devolver o valor total do pedido, que é de R$ 124,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "regra": "R3",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "reembolsar",
+    "regra": "R3",
+    "decisao": "reembolsar",
+    "valor": 490.0,
+    "resposta": "Vamos devolver o valor do produto, que é R$ 490,00."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "D12",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 11.4,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "trocar",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0,
+    "resposta": "Vamos trocar o monitor por outro igual funcionando."
+   },
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

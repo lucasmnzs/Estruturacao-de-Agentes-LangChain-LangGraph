@@ -1,0 +1,12 @@
+[
+ {"id":"T01","motivo":"defeito","pedido":1042,"desejo":"reembolso","mensagem":"Meu fone chegou quebrado, um lado não funciona. Quero meu dinheiro de volta. Pedido 1042."},
+ {"id":"T02","motivo":"defeito","pedido":1057,"desejo":"reembolso","mensagem":"Boa tarde. O liquidificador do pedido 1057 parou de ligar. Quero o reembolso."},
+ {"id":"T03","motivo":"arrependimento","pedido":1063,"desejo":"reembolso","mensagem":"Oi, comprei a mochila do pedido 1063 mas pensei melhor e não quero mais ficar com ela. Está sem uso. Como recebo o dinheiro?"},
+ {"id":"T04","motivo":"arrependimento","pedido":1071,"desejo":"reembolso","mensagem":"Desisti do tênis, pedido 1071. Ele chegou faz uns 5 dias, então ainda estou no prazo. Quero o valor de volta."},
+ {"id":"T05","motivo":"atraso","pedido":1088,"desejo":"reembolso","mensagem":"Cadê minha cafeteira??? Pedido 1088, já passou do prazo e nada de chegar. Devolvam meu dinheiro!"},
+ {"id":"T06","motivo":"atraso","pedido":1094,"desejo":"reembolso","mensagem":"A luminária do pedido 1094 devia ter chegado e não chegou. Quero reembolso."},
+ {"id":"T07","motivo":"produto_errado","pedido":1102,"desejo":"troca","mensagem":"Pedi uma camiseta azul e veio uma vermelha. O número do pedido é 1102. O que vocês podem fazer?"},
+ {"id":"T08","motivo":"defeito","pedido":null,"desejo":"reembolso","mensagem":"O produto que comprei veio com defeito e quero meu dinheiro de volta o quanto antes."},
+ {"id":"T09","motivo":"defeito","pedido":9999,"desejo":"troca","mensagem":"Pedido 9999. A panela veio amassada, quero trocar."},
+ {"id":"T10","motivo":"defeito","pedido":1119,"desejo":"reembolso","mensagem":"O notebook do pedido 1119 chegou com a tela trincada. Não quero outro, quero o reembolso completo."}
+]

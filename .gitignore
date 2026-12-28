@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+registros/*
+# este entra: é dele que sai a loja animada
+!registros/segunda60_equipe_qwen3-4b_20261227-192603.jsonl
