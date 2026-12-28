@@ -1,6 +1,20 @@
+<p align="center">
+  <a href="https://still-rain-f3d1.lucca-menezes.workers.dev/"><img src="docs/icone.svg" width="200" alt="Ícone do jogo: um rosto metade gente e metade robô, no balcão de uma loja, em pixel art"></a>
+</p>
+
 # Projeto de Estruturação de Agentes com LangChain e LangGraph: uma equipe de IA que atende as reclamações de uma loja fictícia
 
 **Uma equipe de agentes de IA decide melhor que um agente só, e compensa a demora?**
+
+## Você contra a equipe
+
+Decida cinco reclamações antes dos agentes e veja quem acerta mais. Abre no navegador, no computador ou no celular, sem instalar nada.
+
+**[▶ Jogar agora](https://still-rain-f3d1.lucca-menezes.workers.dev/)**
+
+[![O jogo: alguém conta que a gata rasgou a cortina, os agentes trabalham no caso e cinco botões esperam a sua decisão](docs/jogo.jpg)](https://still-rain-f3d1.lucca-menezes.workers.dev/)
+
+## O projeto
 
 Aqui, cinco agentes atendem as reclamações de uma loja online inventada. Dois **gestores** distribuem e conferem o trabalho.
 Três **executores** consultam o pedido, acham a regra e propõem a decisão. Os casos difíceis vão para uma pessoa.
@@ -98,6 +112,7 @@ coordenador, há um **desempate às cegas**. Os casos mudam de uma prova para ou
 | **LangGraph** e **LangChain** | O LangGraph define quem trabalha, em que ordem e quando o caso volta. O LangChain liga os agentes ao modelo | [`equipe/grafo.py`](equipe/grafo.py) |
 | **Ollama** | Roda o `qwen3:4b` no computador. Os cinco agentes usam o mesmo modelo, com instruções diferentes | http://127.0.0.1:11434 mostra se está ligado |
 | **Loja animada** | Repete em pixel art o que os agentes fizeram | Arquivo `loja-animada.html`, com dois cliques |
+| **Jogo** | Você contra a equipe, com os casos da prova | [No ar](https://still-rain-f3d1.lucca-menezes.workers.dev/), ou no arquivo [`jogo/index.html`](jogo/index.html), feito por [`tela/jogo.py`](tela/jogo.py) |
 | **Loja ao vivo** | A mesma página, com um formulário: os agentes resolvem a reclamação que você escrever | http://127.0.0.1:8765, depois de rodar [`tela/ao_vivo.py`](tela/ao_vivo.py) |
 | **Elasticsearch** (opcional) | Guarda e pesquisa cada passo dos agentes | http://127.0.0.1:9200 |
 | **Kibana** (opcional) | O painel dos gestores: acertos, erros, tempo e quem devolveu casos | http://127.0.0.1:5601/app/dashboards#/view/painel-da-loja |
@@ -110,6 +125,13 @@ o programa estiver ligado nele. Os agentes funcionam sem o Elasticsearch e sem o
 O modelo não foi treinado para esta loja. Os acertos vieram da divisão do trabalho e de limites garantidos por código.
 
 ## Como rodar no seu computador
+
+### Quero jogar contra os agentes
+
+[Abra o jogo no navegador](https://still-rain-f3d1.lucca-menezes.workers.dev/). Para jogar sem internet, baixe o projeto como no item abaixo e abra `jogo/index.html`. São cinco reclamações: você decide, e só depois vê o que a equipe decidiu. O jogo usa as respostas gravadas da
+quarta prova. Não precisa instalar nada, e nenhuma IA roda nele.
+
+No jogo, vale só a decisão: a equipe acerta 118 das 135. Na prova, a regra e o valor também contam, e por isso a nota é 115.
 
 ### Só quero ver a loja
 
@@ -218,11 +240,12 @@ O Jupyter é gratuito. Quem tem o Anaconda já tem tudo: basta abrir o arquivo p
 
 ### Quero refazer as contas
 
-Estes comandos refazem as contas e a loja animada, a partir dos resultados gravados:
+Estes comandos refazem as contas, a loja animada e o jogo, a partir dos resultados gravados:
 
 ```powershell
 .venv\Scripts\python estatistica.py
 .venv\Scripts\python -m tela.gerar
+.venv\Scripts\python -m tela.jogo
 ```
 
 ### Quero ver o painel no Kibana

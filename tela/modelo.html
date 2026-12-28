@@ -114,6 +114,7 @@ textarea { font:inherit; color:var(--tinta); border:2px solid var(--tinta); padd
 </main>
 <script>
 const CASOS = /*CASOS*/[], PROVA = /*PROVA*/{};
+/*cena*/
 const $ = id => document.getElementById(id), g = $("tela").getContext("2d");
 // x, y = centro da mesa. A ordem da esquerda para a direita é a do organograma.
 const LUGAR = {
@@ -220,6 +221,7 @@ function montar() {
   }
   linha.fim=caso.vivo&&!caso.pronto?ABERTO*9:s;
 }
+/*fim da cena*/
 function abrir(i) { caso=CASOS[i]; t=0; vistos=-1; montar(); $("mensagem").textContent=caso.mensagem; escrever() }
 const tempo=s=>s.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" s";
 function escrever() {
@@ -239,6 +241,7 @@ function escrever() {
   if (caso.vivo) { if (caso.regra) por("Regra "+caso.regra,"nota"); por("A equipe levou "+tempo(caso.segundos)+". Este caso não tem nota, porque ninguém calculou a resposta certa dele.","miudo") }
   else if (caso.certa!==null) por(caso.certa?"Decisão certa":"Decisão diferente do gabarito",caso.certa?"nota certo":"nota erro");
 }
+/*cena*/
 function desenhar(relogio) {
   const agora=linha.filter(e=>e.de<=t&&t<e.ate), faz=agora.filter(e=>e.tipo==="faz"), anda=agora.filter(e=>e.tipo==="anda");
   const em=e=>e.onde||e.p.agente, ativos=faz.map(em), chk=faz.find(e=>em(e)==="checagem");
@@ -248,6 +251,7 @@ function desenhar(relogio) {
   if (t>=linha.fim) { const u=linha[linha.length-1]; balao(em(u),"ok",relogio) }
   anda.forEach(e=>{ const k=(t-e.de)/(e.ate-e.de), a=LUGAR[e.a], b=LUGAR[e.b]; carta(a.x+(b.x-a.x)*k,a.y-8+(b.y-a.y)*k-Math.sin(k*Math.PI)*(Math.abs(a.x-b.x)>150?40:12),e.ruim) });
 }
+/*fim da cena*/
 function quadro(ms) {
   const dt=Math.min((ms-antes)/1000,vivo?2:.1); antes=ms;
   if (toca&&t<linha.fim) { t=Math.min(t+dt*vel,linha.fim); escrever(); if (t>=linha.fim) { botao(); if (vivo) encerrar() } }
@@ -264,7 +268,9 @@ $("tocar").onclick=()=>{ if (t>=linha.fim) { t=0; vistos=-1; toca=true; escrever
 $("passo").onclick=()=>{ toca=false; const f=[...new Set(linha.filter(e=>e.tipo==="faz").map(e=>e.p.agente==="final"?e.de:e.ate))].sort((a,b)=>a-b).find(x=>x>t+.001); t=f??linha.fim; if (f===undefined||linha.some(e=>e.p&&e.p.agente==="final"&&e.de===t)) t=linha.fim; escrever(); botao() };
 $("caso").onchange=e=>{ $("placaviva").textContent=""; abrir(+e.target.value); botao() };
 $("vel").onchange=e=>{ const i=Math.max(0,linha.findIndex(x=>x.de<=t&&t<x.ate)), acabou=t>=linha.fim; vel=+e.target.value; montar(); t=acabou?linha.fim:linha[i].de; vistos=-1; escrever() };
+/*cena*/
 for (const [n,p] of Object.entries(LUGAR)) { const d=document.createElement("div"); d.className="placa "+(p.tipo||""); d.textContent=p.nome; d.style.left=Math.min(p.x,398)/448*100+"%"; d.style.top=(p.y+15)/248*100+"%"; $("palco").append(d) }
+/*fim da cena*/
 CASOS.forEach((c,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=c.id+": "+(c.mensagem.length>48?c.mensagem.slice(0,46)+"…":c.mensagem); $("caso").append(o) });
 // Título em letras de pixel, desenhado ponto a ponto.
 { const L={A:"01110100011000111111100011000110001",L:"10000100001000010000100001000011111",O:"01110100011000110001100011000101110",J:"00111000100001000010000101001001100",P:"11110100011000111110100001000010000",R:"11110100011000111110101001001010001",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",N:"10001110011010110011100011000110001",T:"11111001000010000100001000010000100"};
