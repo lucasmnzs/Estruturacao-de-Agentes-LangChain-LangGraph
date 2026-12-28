@@ -1,0 +1,971 @@
+{
+ "rodada": "novas42_equipe_qwen3-4b_20261227-230924",
+ "casos": [
+  {
+   "id": "N01",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.1,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R11",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que derrubou o fone no chão e quebrou, o que se enquadra no motivo 'dano causado pelo cliente'.",
+    "regra": "R11",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo que aconteceu com Fone de ouvido, do pedido 1042. A loja não troca nem devolve o valor quando o dano acontece depois da entrega, por queda, água ou mau uso.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N02",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R11",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "dano causado pelo cliente",
+    "regra": "R11",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo que aconteceu com Monitor, do pedido 1186. A loja não troca nem devolve o valor quando o dano acontece depois da entrega, por queda, água ou mau uso.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N03",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R11",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que o robô aspirador não liga mais após ter sido jogado na piscina pelo filho. No entanto, o sistema registra que o produto foi entregue há 13 dias sem problemas, o que sugere que não houve danos causados pelo cliente após a entrega. A regra R11 aplica-se ao caso de dano causado pelo cliente depois da entrega, mas o sistema indica que o produto estava em condições normais após a 1",
+    "regra": "R11",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo que aconteceu com Robô aspirador, do pedido 1346. A loja não troca nem devolve o valor quando o dano acontece depois da entrega, por queda, água ou mau uso.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N04",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R11",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que o tênis do pedido 135:2 foi danificado por ele mesmo ao lavar com água fervendo, o que indica que o defeito foi causado pelo uso inadequado do produto. O sistema confirma que o pedido foi entregue há 8 dias e o valor total do pedido é R$ 304,00.",
+    "regra": "R11",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo que aconteceu com Tênis de trilha, do pedido 1352. A loja não troca nem devolve o valor quando o dano acontece depois da entrega, por queda, água ou mau uso.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N05",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 138.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o liquidificador parou após uma semana de uso normal, mas o sistema registra que o produto foi entregue há 10 dias e não há atraso. Portanto, o cliente está dentro do prazo de 30 dias para reclamar de defeito.",
+    "regra": "R1",
+    "decisao": "reembolsar",
+    "valor": 138.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Liquidificador portátil, do pedido 1302. Vamos devolver R$ 138,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N06",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 44.7,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R1",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que a panela de arroz tem tampa rachada, o que é um defeito. O pedido 136:1365 foi entregue há 7 dias com situação 'entregue', o que significa que o cliente não está reclamando de não recebimento, mas sim de um defeito no produto. A regra R1 aplica-se porque o cliente está reclamando de defeito e o pedido está entregue. O cliente deseja troca, e a regra R1 permite 'trocar' como決",
+    "regra": "R1",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo defeito em Panela de arroz, do pedido 1365. Vamos trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N07",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 138.0,
+    "regra": "R12",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente quer cancelar o pedido antes da entrega, mas o sistema mostra que o pedido está a caminho e não foi entregue. A regra R12 aplica-se porque a desistência da compra antes da entrega com o pedido dentro do prazo deve ser cancelado e devolvido o valor total com frete. O cliente está dentro do pr: 5 dias até o prazo de entrega, então o pedido está dentro do prazo. A decisão permitida é reembô",
+    "regra": "R12",
+    "decisao": "reembolsar",
+    "valor": 138.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Abajur, do pedido 1201, antes da entrega. Vamos cancelar o pedido e devolver R$ 138,00, o valor total, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N08",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 28.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 960.0,
+    "regra": "R12",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente quer cancelar o pedido 1:207, que ainda não foi entregue. O sistema registra que o pedido está 'a_caminho' e não foi entregue. A regra R12 aplica-se porque a desistência da compra antes da entrega, com o pedido dentro do prazo, permite reembolso do valor total com frete. O cliente não está reclamando de atraso, mas de arrependimento, o que corresponde à regra R12. Portanto, a decisão é '",
+    "regra": "R12",
+    "decisao": "reembolsar",
+    "valor": 960.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N09",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 151.0,
+    "regra": "R12",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente está pedindo para cancelar o pedido 121: 'Ganhei um kit de jardinagem igual ontem'. O sistema registra que o pedido está 'a_caminho' (ainda não entregue). O motivo da reclamação é 'arrependimento', mas o cliente disse que ganhou o produto ontem, o que contradiz o status do pedido. A regra R12 diz que 'Desistência da compra antes da entrega, com o pedido ainda dentro do prazo: a loja canc",
+    "regra": "R12",
+    "decisao": "reembolsar",
+    "valor": 151.0
+   },
+   "carta": "Olá! Recebemos a sua desistência de Kit de jardinagem, do pedido 1213, antes da entrega. Vamos cancelar o pedido e devolver R$ 151,00, o valor total, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N10",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 29.7,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R6",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente quer cancelar o pedido 1:1094 antes da entrega, mas o sistema mostra que o pedido está em situação 'a_caminho' (ainda não entregue) e não há cobrança pendente. O pedido não está entregue, mas há um atraso de 2 dias. A regra R6 aplica-se porque o pedido não está entregue com atraso de 1 a 5 dias. Portanto, o reembolso é negado por enquanto e o cliente deve aguardar.",
+    "regra": "R6",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo atraso do pedido 1094 (Luminária), que passou do prazo há 2 dias. O reembolso por atraso só vale depois de mais de 5 dias. Por enquanto, pedimos que aguarde a entrega.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N11",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 45.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R20",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o pedido não chegou até hoje, mas o sistema registra o pedido como 'a_caminho'. Isso indica uma contradição entre o que o cliente disse e o que o sistema registra. A regra R20 diz que se o pedido ainda não entregue mas dentro do prazo, o reembolso por atraso é negado e o cliente deve aguardar. No entanto, o cliente está pedindo reembolso porque não chegou até hoje. A regra R",
+    "regra": "R20",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1213 (Kit de jardinagem) ainda está dentro do prazo de entrega. Por enquanto, pedimos que aguarde.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N12",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.2,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o carrinho de bebê do pedido 135:1359 veio sem uma das rodas na caixa, o que indica que o produto está incompleto. O sistema confirma que o pedido foi entregue com 5 dias desde a entrega e não houve atraso. A regra R7 trata do produto incompleto e diz que a loja troca pelo produto certo e completo sem devolver dinheiro. Portanto, a decisão correta é trocar.",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 1359. Vamos trocar o que chegou pelo produto certo e completo: Carrinho de bebê. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N13",
+   "decisao_certa": false,
+   "destino_certo": false,
+   "segundos": 29.4,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o carregador não veio junto com o produto, mas o sistema registra que o produto foi entregue sem defeitos. Portanto, não há produto incompleto conforme o sistema.",
+    "regra": "R7",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "limite de devoluções atingido: A regra R7 não permite negar. Com ela, a decisão só pode ser: trocar.",
+   "devolucoes": 2,
+   "falhas": []
+  },
+  {
+   "id": "N14",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 27.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R8",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido : 1340 foi entregue há 41 dias com situação 'entregue', valor total de 325.00. O cliente afirma que a estante do pedido 1340 tem metade dos parafusos, o que indica que o produto está incompleto. A regra R8 diz que se o produto estiver incompleto e o cliente avisar mais de 30 dias depois da entrega, o pedido é negado. Como o pedido foi entregue há 41 dias (mais de 30 dias), a regra R8 seap",
+    "regra": "R8",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1340 (Estante de aço) foi entregue há 41 dias. Produto errado ou incompleto precisa ser avisado em até 30 dias depois da entrega. Por isso, não podemos fazer a troca.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N15",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.1,
+   "certa": {
+    "decisao": "trocar",
+    "valor": 0.0,
+    "regra": "R7",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que a cortina do pedido 132:7 veio de 1 metro, mas ele comprou a de 3 metros. O sistema confirma que o pedido foi entregue com uma cortina de 1 metro, enquanto o cliente comprou a cortina de 3 metros. A regra R7 trata do motivo 'produto errado' e permite a decisão 'trocar'. O cliente deseja troca, e a regra R7 permite essa decisão sem necessidade de reembolsar dinheiro.",
+    "regra": "R7",
+    "decisao": "trocar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo engano no pedido 1327. Vamos trocar o que chegou pelo produto certo e completo: Cortina blackout. Neste caso, a loja faz a troca, sem devolver dinheiro.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N16",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 40.3,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 90.0,
+    "regra": "R14",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema confirma que o pedido 125:7 foi entregue em parte, com um item (frigideira) não chegando. O valor do item que falta é R$ 90,00. A regra R14 diz que, em entrega parcial confirmada no sistema, a loja deve devolver o valor do item que falta sem o frete.",
+    "regra": "R14",
+    "decisao": "reembolsar",
+    "valor": 90.0
+   },
+   "carta": "Olá! Confirmamos que faltou um item na entrega do pedido 1257: Frigideira. Vamos devolver R$ 90,00, o valor desse item.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N17",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 27.8,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 230.0,
+    "regra": "R14",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema registra que o item 'Cadeira' não chegou, confirmando a entrega parcial do pedido 1: o cliente recebeu a escrivaninha mas não a cadeira. Portanto, a loja deve reembolsar o valor do item que falta (R$ 230,00).",
+    "regra": "R14",
+    "decisao": "reembolsar",
+    "valor": 230.0
+   },
+   "carta": "Olá! Confirmamos que faltou um item na entrega do pedido 1264: Cadeira. Vamos devolver R$ 230,00, o valor desse item.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N18",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.4,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 62.0,
+    "regra": "R14",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema registra que o pedido foi entregue há 6 dias com atraso de 0 dias, e o item 'Livro de massas' não chegou. O cliente está pedindo reembolso pelo item que falta.",
+    "regra": "R14",
+    "decisao": "reembolsar",
+    "valor": 62.0
+   },
+   "carta": "Olá! Confirmamos que faltou um item na entrega do pedido 1270: Livro de massas. Vamos devolver R$ 62,00, o valor desse item.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N19",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 20.2,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R19",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma não ter recebido a camis: O sistema registra que o pedido foi entregue há 5 dias com status 'entregue'.",
+    "regra": "R19",
+    "decisao": "encaminhar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "regra R19: O cliente diz que o pedido não chegou, mas o sistema marca como entregue: uma pessoa investiga a entrega.",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N20",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 21.2,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R19",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que a panel: elétrica não chegou, mas o sistema registra que o pedido foi entregue com situação 'entregue'.",
+    "regra": "R19",
+    "decisao": "encaminhar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "regra R19: O cliente diz que o pedido não chegou, mas o sistema marca como entregue: uma pessoa investiga a entrega.",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N21",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 32.5,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R19",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que o pedido não chegou, mas o sistema indica que o pedido foi entregue há 7 dias com situação 'entregue'. A regra R19 diz que o cliente diz que o pedido não chegou, mas o sistema marca como entregue: uma pessoa investiga a entrega. Portanto, a decisão correta é encaminhar para que uma pessoa investigue a entrega.",
+    "regra": "R19",
+    "decisao": "encaminhar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "regra R19: O cliente diz que o pedido não chegou, mas o sistema marca como entregue: uma pessoa investiga a entrega.",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N22",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 33.5,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 235.0,
+    "regra": "R13",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido 121: foi cancelado há mais de uma semana com um atraso de 4 dias e o valor total do pedido é de R$ 235,00. O sistema registra que o pedido foi cancelado há 4 dias de atraso, mas o cliente diz que cancelou faz mais de uma semana. A regra R13 diz que se o pedido já foi cancelado com o dinheiro ainda não devolvido, a loja deve devolver o valor total do pedido, incluindo frete.",
+    "regra": "R13",
+    "decisao": "reembolsar",
+    "valor": 235.0
+   },
+   "carta": "Olá! O pedido 1219 (Edredom) está cancelado, e o dinheiro ainda não foi devolvido. Vamos devolver R$ 235,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N23",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 29.2,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 292.0,
+    "regra": "R13",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido 122: foi cancelado há 15 dias com o valor total de R$ 292,00, mas o estorno não foi realizado. O sistema registra que o pedido está cancelado e o dinheiro ainda não foi devolvido. A regra R13 diz que, para pedidos já cancelados com o dinheiro ainda não devolvido, a loja deve devolver o valor total do pedido, incluindo frete.",
+    "regra": "R13",
+    "decisao": "reembolsar",
+    "valor": 292.0
+   },
+   "carta": "Olá! O pedido 1226 (Fogão portátil) está cancelado, e o dinheiro ainda não foi devolvido. Vamos devolver R$ 292,00, o valor total do pedido, com o frete.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N24",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 25.7,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 1490.0,
+    "regra": "R13",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O pedido 1232 foi cancelado no dia 9, com o dinheiro ainda não devolvido. O sistema registra que o valor total do pedido (1490.00) não foi devolvido, o que confirma a reclamação do cliente.",
+    "regra": "R13",
+    "decisao": "reembolsar",
+    "valor": 1490.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "valor acima de R$ 500",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N25",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 27.5,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R17",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema indica que o reembolso já foi realizado com sucesso (R$ 147,00 em 10/03/2026). O cliente cancelou o pedido e o dinheiro já foi devolvido, conforme o sistema. A regra R17 afirma que a loja não devolve duas vezes nem troca o produto, seja qual for a reclamação. Portanto, não há necessidade de reembolsar novamente.",
+    "regra": "R17",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O dinheiro do pedido 1238 (Sanduicheira) já foi devolvido em 10/03/2026. Por isso, não podemos devolver de novo nem trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N26",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 38.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R17",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema indica que o pedido 1245 já foi reembolsado com o dinheiro devolvido em 11/03/2026. A regra R17 afirma que a loja não devolve duas vezes nem troca o produto, seja qual for a reclamação. Portanto, não há necessidade de reembolsar novamente.",
+    "regra": "R17",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O dinheiro do pedido 1245 (Guitarra) já foi devolvido em 11/03/2026. Por isso, não podemos devolver de novo nem trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N27",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 23.9,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R17",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O sistema registra que o pedido já foi reembolsado com o dinheiro devolvido em 13/03/2026, o que significa que o cliente já recebeu o reembolso. Portanto, não é possível realizar uma troca ou reembolso adicional.",
+    "regra": "R17",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O dinheiro do pedido 1251 (Botas de couro) já foi devolvido em 13/03/2026. Por isso, não podemos devolver de novo nem trocar o produto.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N28",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.0,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que há duas cobranças, mas o sistema registra que apenas uma cobrança foi estornada e o pedido foi entregue com uma única cobrança de R$ 364,00. A regra R10 aplica-se porque há uma contradicao entre o que o cliente diz e o que o sistema registra. A regra R10 diz que se a cobrança duplicada não estiver confirmada e houver apenas uma cobran: o reembolso é negado.",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 1276 (Purificador de ar) e encontramos uma só cobrança valendo. Uma cobrança já estornada, ou ainda não confirmada pelo cartão, não conta. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N29",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.2,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 1283 (Skate) e encontramos uma só cobrança valendo. Uma cobrança já estornada, ou ainda não confirmada pelo cartão, não conta. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N30",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 22.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 1289 (Espelho de parede) e encontramos uma só cobrança valendo. Uma cobrança já estornada, ou ainda não confirmada pelo cartão, não conta. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N31",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 36.1,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R10",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R10",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Conferimos o pedido 1295 (Violino infantil) e encontramos uma só cobrança valendo. Uma cobrança já estornada, ou ainda não confirmada pelo cartão, não conta. Por isso, não há valor a devolver.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N32",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 20.6,
+   "certa": {
+    "decisao": "reembolsar",
+    "valor": 182.0,
+    "regra": "R9",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "cobrança duplicada",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 182.0
+   },
+   "carta": "Olá! Confirmamos a cobrança duplicada do pedido 1384 (Jogo de taças). Vamos devolver R$ 182,00, o valor de uma das cobranças.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N33",
+   "decisao_certa": false,
+   "destino_certo": true,
+   "segundos": 57.4,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R18",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o teclado veio com uma tecla quebrada e foi cobrado duas vezes. O sistema registra 2 cobranças, mas o cliente informou que foi cobrado duas vezes. A regra R9 trata da cobrança duplicada confirmada no sistema, com duas cobranças valendo: a loja devolve uma cobrança igual ao valor total do pedido. Portanto, a decisão é reembolsar com valor igual ao valor total do pedido (R$ 15",
+    "regra": "R9",
+    "decisao": "reembolsar",
+    "valor": 156.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "O motivo parece ser vários problemas, e não cobrança duplicada. O cliente está reclamando porque o teclado do pedido 1125 chegou com uma tecla quebrada e foi cobrado duas vezes.",
+   "devolucoes": 1,
+   "falhas": []
+  },
+  {
+   "id": "N34",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 24.2,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R18",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que a mesa de som foi debitada em dobro no cartão, mas o sistema registra 2 cobranças para o pedido. Além disso, o pedido foi entregue com 11 dias desde a entrega e não houve atraso. O cliente está reclamando de dois problemas diferentes no mesmo pedido: a cor errada e o débito em dobro.",
+    "regra": "R18",
+    "decisao": "encaminhar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "regra R18: Dois ou mais problemas diferentes no mesmo pedido, ainda sem solução: uma pessoa cuida do caso.",
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N35",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 55.8,
+   "certa": {
+    "decisao": "encaminhar",
+    "valor": 0.0,
+    "regra": "R18",
+    "destino": "pessoa"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que o drone chegou sem o controle na caixa e com uma hélice rachada, mas o sistema registra que o produto foi entregue sem defeitos. Isso indica uma contradicao entre o que o cliente disse e o que o sistema registra.",
+    "regra": "R18",
+    "decisao": "encaminhar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Recebemos a sua reclamação. Uma pessoa da nossa equipe vai analisar o caso e responder.",
+   "destino": "pessoa",
+   "encaminhar": "regra R18: Dois ou mais problemas diferentes no mesmo pedido, ainda sem solução: uma pessoa cuida do caso.",
+   "devolucoes": 2,
+   "falhas": []
+  },
+  {
+   "id": "N36",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 30.5,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R15",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente mencionou que o relógio chegou com problema, mas não especificou qual é o problema. O sistema indica que o pedido foi entregue com 7 dias desde a entrega e não houve atraso. A regra R15 diz que não está claro qual é o problema e a loja deve pedir informações ao cliente antes de decidir. Portanto, a decisão correta é pedir_informacao.",
+    "regra": "R15",
+    "decisao": "pedir_informacao",
+    "valor": 0.0
+   },
+   "carta": "Olá! Queremos ajudar, mas ainda não entendemos o que aconteceu. Você pode contar qual é o problema e o que você prefere que a loja faça?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N37",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 21.1,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R15",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente não explicou qual é o problema com o produto, mas o sistema registra o pedido como entregue. A regra R15 diz que não está claro qual é o problema e a loja deve pedir informações ao cliente antes de decidir.",
+    "regra": "R15",
+    "decisao": "pedir_informacao",
+    "valor": 0.0
+   },
+   "carta": "Olá! Queremos ajudar, mas ainda não entendemos o que aconteceu. Você pode contar qual é o problema e o que você prefere que a loja faça?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N38",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 20.0,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R15",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente não explicou o problema, mas o sistema já tem informações sobre o pedido e a entrega.",
+    "regra": "R15",
+    "decisao": "pedir_informacao",
+    "valor": 0.0
+   },
+   "carta": "Olá! Queremos ajudar, mas ainda não entendemos o que aconteceu. Você pode contar qual é o problema e o que você prefere que a loja faça?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N39",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.0,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R0",
+    "motivo_da_decisao": "O cliente não informou o número."
+   },
+   "carta": "Olá! Para ajudar, precisamos do número do seu pedido. Você pode nos enviar, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N40",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 3.4,
+   "certa": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R16",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "decisao": "pedir_informacao",
+    "valor": 0.0,
+    "regra": "R16",
+    "motivo_da_decisao": "O pedido 77120 não existe."
+   },
+   "carta": "Olá! O número de pedido que você enviou não existe no nosso sistema. Você pode conferir e nos enviar o número correto, por favor?",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N41",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 41.6,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R2",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente afirma que recebeu ontem, mas o sistema registra 4:9 dias desde a entrega. O produto tem defeito (umidificador não solta vapor). A regra R2 diz que se o produto tiver defeito ou quebrado e o cliente avisar mais de 30 dias depois da entrega, o pedido é negado. Como o cliente avisou após 49 dias (que é mais de 30 dias), a decisão é negar.",
+    "regra": "R2",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! O pedido 1378 (Umidificador) foi entregue há 49 dias. Defeitos precisam ser avisados em até 30 dias depois da entrega. Por isso, não podemos trocar nem devolver o valor.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  },
+  {
+   "id": "N42",
+   "decisao_certa": true,
+   "destino_certo": true,
+   "segundos": 26.3,
+   "certa": {
+    "decisao": "negar",
+    "valor": 0.0,
+    "regra": "R11",
+    "destino": "resposta"
+   },
+   "proposta": {
+    "motivo_da_decisao": "O cliente informou que passou com o carro por cima do carrinho do pedido 1359 e quer reembolso, mas o sistema registra o pedido como entregue sem defeitos.",
+    "regra": "R11",
+    "decisao": "negar",
+    "valor": 0.0
+   },
+   "carta": "Olá! Sentimos muito pelo que aconteceu com Carrinho de bebê, do pedido 1359. A loja não troca nem devolve o valor quando o dano acontece depois da entrega, por queda, água ou mau uso.",
+   "destino": "resposta",
+   "encaminhar": null,
+   "devolucoes": null,
+   "falhas": []
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 650" width="1150" height="650" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>Mapa da equipe de agentes da loja fictícia</title>
-<desc>A mensagem vai ao coordenador, que aciona pedidos e políticas. O atendente propõe a decisão, o código checa e o supervisor aprova, devolve ao coordenador ou passa para uma pessoa.</desc>
+<desc>A mensagem vai ao coordenador, que aciona pedidos e políticas. O atendente propõe a decisão, o código checa e o supervisor aprova ou discorda; se discordar, o coordenador desempata, e o caso é refeito ou vai para uma pessoa.</desc>
 <defs>
 <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
 <marker id="volta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
@@ -61,7 +61,7 @@
 
 <text class="nota" x="1032" y="196">Aprova</text>
 <text class="nota" x="825" y="194" text-anchor="middle">Valor alto ou dúvida</text>
-<text class="nota dev" x="575" y="242" text-anchor="middle">Entendeu outro motivo: devolve ao coordenador</text>
+<text class="nota dev" x="575" y="242" text-anchor="middle">Entendeu outro motivo: o coordenador desempata</text>
 <text class="nota dev" x="845" y="516" text-anchor="middle">Achou erro: devolve</text>
 
 <rect class="gestor" x="40" y="586" width="18" height="18" rx="4"/><text class="nota" x="66" y="600">Gestor</text>

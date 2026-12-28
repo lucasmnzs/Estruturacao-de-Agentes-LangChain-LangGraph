@@ -11,7 +11,7 @@ from loja.dados import REGRAS
 
 ENDERECO = "http://127.0.0.1:9200"
 RAIZ = Path(__file__).parent.parent
-RODADA = re.compile(r"(teste10|dificeis12|prova60|segunda60)_(sozinho|etapas|equipe)_(.+?)_(\d{8}-\d{6})$")
+RODADA = re.compile(r"(teste10|dificeis12|prova60|segunda60|novas42|terceira135|quarta135)_(sozinho|etapas|equipe)_(.+?)_(\d{8}-\d{6})$")
 CHAVE, TEXTO, NUMERO, SIM_NAO, DATA = {"type": "keyword"}, {"type": "text", "analyzer": "portuguese"}, {"type": "float"}, {"type": "boolean"}, {"type": "date"}
 INDICES = {
     "loja-regras": {"id": CHAVE, "motivo": TEXTO, "texto": TEXTO},
@@ -31,7 +31,7 @@ def chamar(metodo, caminho, corpo=None, tipo="application/json"):
 
 def da_rodada(nome):
     casos, versao, modelo, hora = RODADA.match(nome).groups()
-    return {"execucao": nome, "casos": {"teste10": "simples", "dificeis12": "difíceis", "prova60": "prova final", "segunda60": "segunda prova"}[casos], "versao": versao, "modelo": modelo,
+    return {"execucao": nome, "casos": {"teste10": "simples", "dificeis12": "difíceis", "prova60": "prova final", "segunda60": "segunda prova", "novas42": "regras novas", "terceira135": "terceira prova", "quarta135": "quarta prova"}[casos], "versao": versao, "modelo": modelo,
             "quando": f"{hora[:4]}-{hora[4:6]}-{hora[6:8]}T{hora[9:11]}:{hora[11:13]}:{hora[13:]}-03:00"}
 
 
@@ -47,6 +47,8 @@ def passos():
 
 def casos():
     for arquivo in sorted((RAIZ / "resultados").rglob("*.json")):
+        if "sem-supervisor" in arquivo.name:
+            continue  # é a mesma rodada da equipe, contada de outro jeito
         r = json.loads(arquivo.read_text(encoding="utf-8"))
         rodada = "atual" if arquivo.parent.name == "resultados" else arquivo.parent.name
         for c in r["casos"]:

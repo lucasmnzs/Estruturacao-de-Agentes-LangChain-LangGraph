@@ -1,7 +1,8 @@
 # Detalhamento: equipe de agentes da loja fictícia
 
-Escrito em 27/12/2026. Substitui o plano antigo, que era sobre editais. Duas provas já foram
-feitas: a equipe acertou 56 de 60 na primeira e 51 de 60 na segunda, mais difícil. Tudo o que foi medido está no [diário](diario/2026-12-27.md).
+Escrito em 27/12/2026. Substitui o plano antigo, que era sobre editais. Quatro provas já foram
+feitas: a equipe acertou 56 de 60 na primeira, 51 de 60 na segunda, 94 de 135 na terceira e 115 de 135 na quarta. As duas últimas têm 21 regras. O que foi medido está nos diários da
+[versão 1](diario/2026-12-27.md) e da [versão 2](diario/2026-12-28.md).
 
 ## 1. O problema
 
@@ -10,10 +11,10 @@ precisa achar o pedido, achar a regra, decidir e responder.
 
 - **Entra:** a mensagem do cliente.
 - **Sai:** uma decisão, um valor, a regra usada e a resposta escrita.
-- **Decisões possíveis:** reembolsar, trocar, negar ou pedir informação.
+- **Decisões possíveis:** reembolsar, trocar, negar, pedir informação ou encaminhar para uma pessoa.
 - **Destino:** a resposta fica pronta, ou o caso vai para uma pessoa.
 
-Loja, clientes, pedidos e regras são inventados. As regras da loja não servem como orientação jurídica.
+Loja, clientes, pedidos e regras são inventados. As [regras da loja](regras.md) são simplificadas e não servem como orientação jurídica.
 
 ## 2. A equipe
 
@@ -25,7 +26,7 @@ Loja, clientes, pedidos e regras são inventados. As regras da loja não servem 
 | **Pedidos** | Executor | Número do pedido | Valor, datas e situação | Código: compara com o banco | Fatos encontrados, ou pedido inexistente |
 | **Políticas** | Executor | Motivo e tarefa | Os códigos das regras do assunto | Código: a regra existe e os números combinam | Regras encontradas |
 | **Atendente** | Executor | Fatos e regra | Decisão, valor e regra usada | Código, depois o supervisor | Proposta entregue |
-| **Supervisor** | Gestor | Só a mensagem do cliente | O motivo que ele entendeu, por perguntas de sim ou não | Código: compara com o motivo da proposta | Os motivos batem, ou uma pessoa decide |
+| **Supervisor** | Gestor | Só a mensagem do cliente | O motivo que ele entendeu, com o trecho da mensagem que prova | Código: o trecho existe na mensagem? O motivo é o mesmo da proposta? | Os motivos batem, ou o desempate decide |
 
 **Limites garantidos por código, não só por instrução:**
 
@@ -33,8 +34,11 @@ Loja, clientes, pedidos e regras são inventados. As regras da loja não servem 
 - No máximo **duas devoluções** por caso, somando as do código e as do supervisor.
 - Acima de **R$ 500**, uma pessoa decide. O valor é inventado e pode mudar.
 - O valor devolvido é exatamente o que a regra manda.
-- Se o supervisor entende outro motivo, o caso volta ao coordenador uma vez. Se os dois insistirem, uma pessoa decide.
-- As regras que os números do pedido descartam nem chegam a quem decide.
+- Problema apontado sem trecho da mensagem não conta. "Vários problemas" só vale se a loja errou de duas formas diferentes.
+- Se o supervisor entende outro motivo, o coordenador desempata sem saber de quem é cada leitura, duas vezes, com a ordem trocada. Sem acordo, uma pessoa decide, salvo
+  quando um dos lados é mais seguro.
+- As regras que os números e a situação do pedido descartam nem chegam a quem decide.
+- O supervisor não entra quando a resposta depende só do sistema: falta o número, o pedido não existe ou o sistema diz "entregue" e o cliente nega (R0, R16 e R19).
 - Nenhum agente altera pedidos nem envia mensagens. A equipe só propõe.
 
 ## 3. Quando algo dá errado
@@ -124,10 +128,19 @@ os casos em que uma versão acertou e a outra errou. Os acertos terão intervalo
 a mesma regra: programa congelado e uma rodada só. O Lucas liberou a prova depois de receber uma
 [amostra](casos/amostra-da-segunda-prova.md).
 
+**A terceira prova:** a versão 2 passou de 11 para [21 regras](regras.md). Foram [135 casos novos](casos/criar_prova3.py), com pelo menos 4 para cada regra testada.
+As mensagens foram escritas por um agente de IA que não viu as instruções da equipe. A regra R20 ficou sem caso na prova. O tamanho veio da segunda
+prova: cerca de 135 casos para ter 80% de chance de confirmar o ganho visto nela. Há uma
+[amostra de 20 casos](casos/amostra-da-terceira-prova.md) para conferir.
+
+**A quarta prova:** o supervisor foi refeito, e a leitura do coordenador melhorou. Foram outros [135 casos novos](casos/criar_prova4.py), com a mesma quantidade por regra e
+também escritos por um agente de IA que não viu a equipe. O [critério de sucesso](casos/criterio-da-quarta-prova.md) foi escrito antes. Há uma
+[amostra de 20 casos](casos/amostra-da-quarta-prova.md) para conferir.
+
 **Limite:** 60 casos mostram diferenças grandes, mas não as pequenas. Casos inventados também são mais limpos que
 reclamações reais.
 
-**Tempo:** a equipe com o 4b levou 23,4 segundos por caso na primeira prova e 22,6 na segunda (medianas).
+**Tempo:** a equipe com o 4b levou 23,4 segundos por caso na primeira prova, 22,6 na segunda, 27,3 na terceira e 30,5 na quarta (medianas).
 
 ## 7. Etapas
 
@@ -172,4 +185,7 @@ Vinte e dois casos servem para descobrir problemas grandes, não para provar qua
 Se a equipe perder, o projeto continua bom: "testei e, neste caso, um agente só bastava".
 
 **Resultado:** na primeira prova, dividir o trabalho levou de 26 para 56 acertos em 60, e o supervisor não acrescentou nada.
-Ele foi refeito. Na segunda prova, os erros que sairiam ao cliente caíram de 6, sem ele, para 2 com a equipe completa.
+Ele foi refeito. Na segunda prova, os erros que sairiam ao cliente caíram de 6, sem ele, para 2 com a equipe completa. Na terceira, com 21 regras e 135 casos,
+eles caíram de 23 para 15, mas a equipe acertou menos que as etapas: 94 contra 98. O supervisor estragou 10 decisões que já estavam certas.
+Refeito para a quarta, ele parou de tirar acertos (115 com e sem ele) e baixou os erros ao cliente de 12 para 9, um ganho pequeno demais para confirmar. Nela, a equipe acertou
+mais que as etapas, 115 contra 107, por causa da checagem por código.

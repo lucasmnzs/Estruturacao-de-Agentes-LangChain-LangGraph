@@ -1,7 +1,7 @@
 # Manual básico: como funciona uma equipe de agentes
 
 Escrito em 27/12/2026. O exemplo é uma loja online fictícia. A equipe já
-roda no computador e passou por duas provas; o resultado está no [README](README.md).
+roda no computador e passou por quatro provas; o resultado está no [README](README.md).
 
 ## 1. As palavras principais
 
@@ -18,7 +18,7 @@ Todos os agentes podem usar o **mesmo modelo**. O que muda é o papel, a instru�
 
 ## 2. O mapa da loja
 
-![Mapa da equipe: a mensagem vai ao coordenador, que aciona pedidos e políticas; o atendente propõe, o código checa e o supervisor aprova, devolve ao coordenador ou passa para uma pessoa](mapa-da-equipe.svg)
+![Mapa da equipe: a mensagem vai ao coordenador, que aciona pedidos e políticas; o atendente propõe, o código checa e o supervisor aprova, pede o desempate do coordenador ou passa para uma pessoa](mapa-da-equipe.svg)
 
 Este mapa foi desenhado à mão. O LangGraph gera um mapa mais simples a partir do próprio código, com
 `rodar.py --mapa`. Comparar os dois mostra se o programa segue o desenho.
@@ -31,19 +31,22 @@ Este mapa foi desenhado à mão. O LangGraph gera um mapa mais simples a partir 
 | **Pedidos** | Executor | O número do pedido | Fatos: valor, datas e situação da entrega |
 | **Políticas** | Executor | O motivo | Os códigos das regras do assunto |
 | **Atendente** | Executor | Os fatos e a regra | Decisão, valor e regra usada |
-| **Supervisor** | Gestor | Só a mensagem do cliente | O motivo que ele entendeu; se for outro, o caso volta |
+| **Supervisor** | Gestor | Só a mensagem do cliente | O motivo que ele entendeu, com o trecho que prova |
 
 ### Um caso, do começo ao fim
 
 1. O cliente escreve: "Meu fone chegou quebrado, quero o dinheiro de volta. Pedido 1042."
 2. O **coordenador** anota: motivo "produto com defeito", pedido 1042.
 3. O agente de **pedidos** consulta o sistema: R$ 120, entregue há 3 dias.
-4. O agente de **políticas** acha as regras de defeito: até 30 dias, troca ou reembolso; depois disso, negado.
+4. O agente de **políticas** separa as [regras](regras.md) de defeito: até 30 dias, troca ou reembolso; depois disso, negado.
 5. O **atendente** vê que 3 dias cabem no prazo e propõe: reembolsar R$ 120. A carta sai de um texto fixo.
 6. O **código** confere: o pedido existe, a regra existe e o valor não passa do que foi pago.
 7. O **supervisor** relê a mensagem sem ver a proposta. Entendeu o mesmo motivo, então o caso segue.
 
 Os valores e prazos acima são inventados para o exemplo.
+
+**E se o supervisor discordar?** O coordenador desempata. Ele recebe as duas leituras sem saber de quem é cada uma e responde duas vezes, com a ordem trocada. Se
+escolher sempre a do supervisor, o caso é refeito com o outro motivo. Se mudar de resposta, ele não tem certeza, e o caso quase sempre vai para uma pessoa.
 
 ## 4. Como se faz a gestão
 
@@ -107,7 +110,7 @@ equipe tenha melhorado de verdade.
 gratuito, o Basic.
 
 **O custo é tempo.** No projeto 1, o qwen3:4b levou 28 segundos por resposta (mediana). Aqui, os textos são
-mais curtos: a equipe levou **23,4 segundos** por caso (mediana dos 60 casos da prova final).
+mais curtos: a equipe levou **30,5 segundos** por caso (mediana dos 135 casos da quarta prova).
 
 O Elastic também pesa na memória: a documentação pede pelo menos 4 GB para o Docker. Por isso ele entra depois, com a
 equipe pequena já funcionando.

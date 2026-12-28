@@ -1,7 +1,8 @@
-"""Testes estatísticos das duas provas, com as notas já gravadas. Não usa IA nem biblioteca extra.
+"""Testes estatísticos das quatro provas, com as notas já gravadas. Não usa IA nem biblioteca extra.
 
-python estatistica.py    recria as tabelas de analise-estatistica.md e as sete figuras
+python estatistica.py    recria as tabelas de analise-estatistica.md, as sete figuras e dados-da-prova.csv, que alimenta o notebook
 """
+import csv
 import json
 import random
 from html import escape
@@ -84,7 +85,7 @@ def newcombe(certas_a, certas_b, juntas, n):
 
 
 def faixa(casos, medida):
-    """Intervalo de 95% por reamostragem: sorteia os 60 casos de novo, com repetição, sempre os mesmos nas duas versões."""
+    """Intervalo de 95% por reamostragem: sorteia os casos de novo, com repetição, sempre os mesmos nas duas versões."""
     sorte, n = random.Random(1), len(casos)
     v = sorted(medida([casos[sorte.randrange(n)] for _ in range(n)]) for _ in range(SORTEIOS))
     return v[int(SORTEIOS * .025)], v[int(SORTEIOS * .975) - 1]
@@ -103,11 +104,35 @@ def comparar(r, a, b):
             "preco": preco(0)(casos), "faixa_preco": faixa(casos, preco(0)), "preco_erro": preco(1)(casos), "faixa_preco_erro": faixa(casos, preco(1))}
 
 
+def casos_necessarios(b, c, n, confianca=.05, poder=.8):
+    """Quantos casos o McNemar pediria para confirmar um ganho deste tamanho (Connor, 1987)."""
+    discordam, ganho, z = (b + c) / n, abs(b - c) / n, NormalDist().inv_cdf
+    return ((z(1 - confianca / 2) * sqrt(discordam) + z(poder) * sqrt(discordam - ganho**2)) / ganho) ** 2
+
+
+def texto_supervisor(pasta):
+    """A comparação principal da quarta prova: a mesma equipe, com o supervisor e sem ele (ver separar_supervisor.py)."""
+    com = ler(pasta)["equipe"]
+    r = {"sem": json.loads(next(Path("resultados", pasta).glob("*_sem-supervisor_*.json")).read_text(encoding="utf-8"))["casos"], "com": com}
+    c, n = comparar(r, "sem", "com"), len(com)
+    x, y = c["faixa_ganho"]
+    erros = [sum(map(errou_ao_cliente, r[v])) for v in r]
+    a, b = newcombe(erros[1], erros[0], sum(errou_ao_cliente(i) and errou_ao_cliente(j) for i, j in zip(r["sem"], com)), n)
+    t = ["### A equipe com e sem o supervisor\n", "| Mesma equipe | Certas | Erros ao cliente | Errou, mas foi para uma pessoa | Tempo médio |", "|---|---|---|---|---|"]
+    for nome, v in (("Sem supervisor", "sem"), ("Com supervisor", "com")):
+        certas = sum(k["decisao_certa"] for k in r[v])
+        t.append(f"| {nome} | {certas} de {n} | {sum(map(errou_ao_cliente, r[v]))} | {n - certas - sum(map(errou_ao_cliente, r[v]))} | {num(mean(k['segundos'] for k in r[v]))} s |")
+    t += ["", "| O que o supervisor mudou | A favor / contra | Diferença em pontos (95%) | p | Casos para confirmar, com 80% de chance |", "|---|---|---|---|---|"]
+    for nome, m, q, (lo, hi), pv in (("Erros ao cliente evitados", c["evitou"], c["criou"], (a, b), c["p_cliente"]), ("Acertos", c["ganhou"], c["perdeu"], (x, y), c["p"])):
+        t.append(f"| {nome} | {m} / {q} | {num(100 * (m - q) / n)} ({num(100 * lo)} a {num(100 * hi)}) | {pval(pv)} | {f'{casos_necessarios(m, q, n):.0f}' if m != q else 'não há diferença'} |")
+    return "\n".join(t) + "\n"
+
+
 def aceitabilidade(r, valores, previa=.5):
     """Para cada valor de um acerto, em segundos, a probabilidade de cada versão ser a melhor: valor x acertos - tempo.
 
-    Bootstrap bayesiano: cada caso ganha um peso sorteado. O bootstrap comum nunca veria a equipe perder das etapas, porque isso não
-    ocorreu nos 60 casos. Por isso entram também os 8 padrões possíveis de certo e errado, com peso pequeno e o tempo médio."""
+    Bootstrap bayesiano: cada caso ganha um peso sorteado. O bootstrap comum nunca veria um resultado que não
+    ocorreu nos casos da prova. Por isso entram também os 8 padrões possíveis de certo e errado, com peso pequeno e o tempo médio."""
     sorte = random.Random(1)
     casos = [([c["decisao_certa"] for c in l], [c["segundos"] for c in l], 1) for l in zip(*r.values())]
     medio = [mean(c["segundos"] for c in r[v]) for v in VERSOES]
@@ -159,7 +184,8 @@ def pval(p):
 
 
 def texto(pasta, titulo):
-    r, n = ler(pasta), 60
+    r = ler(pasta)
+    n = len(r["equipe"])
     q, pq = cochran([[c["decisao_certa"] for c in r[v]] for v in VERSOES])
     qe, pe = cochran([[errou_ao_cliente(c) for c in r[v]] for v in VERSOES])
     tempos = {v: [c["segundos"] for c in r[v]] for v in VERSOES}
@@ -217,9 +243,10 @@ def svg(l, a, titulo, corpo):
 
 
 def figura_resultados(r):
+    n = len(r["equipe"])
     paineis = [("Decisões certas", lambda c: 100 * mean(x["decisao_certa"] for x in c), 100, lambda v: f"{v:.0f}%"),
-               ("Erros ao cliente", lambda c: sum(map(errou_ao_cliente, c)), 60, lambda v: f"{v} de 60"),
-               ("Tempo mediano por caso", lambda c: median(x["segundos"] for x in c), 30, lambda v: num(v) + " s")]
+               ("Erros ao cliente", lambda c: sum(map(errou_ao_cliente, c)), n, lambda v: f"{v} de {n}"),
+               ("Tempo mediano por caso", lambda c: median(x["segundos"] for x in c), max(30, 1.3 * median(x["segundos"] for x in r["equipe"])), lambda v: num(v) + " s")]
     s = []
     for i, nome in enumerate(VERSOES.values()):
         s.append(f'<text class="f" x="150" y="{82 + i * 48}">{nome}</text>')
@@ -232,12 +259,12 @@ def figura_resultados(r):
             s.append(f'<path d="M{x} {y}h{max(w - 4, 0):.1f}q4 0 4 4v20q0 4 -4 4H{x}z" fill="#2a78d6"/>')
             fim_x = x + w
             if p == 0:
-                a, b = (x + 165 * k for k in intervalo(sum(c["decisao_certa"] for c in r[v]), 60))
+                a, b = (x + 165 * k for k in intervalo(sum(c["decisao_certa"] for c in r[v]), n))
                 s.append(f'<path d="M{a:.1f} {y + 14}H{b:.1f}M{a:.1f} {y + 7}v14M{b:.1f} {y + 7}v14" stroke="#0b0b0b" stroke-width="1.5"/>')
                 fim_x = b
             s.append(f'<text x="{fim_x + 8:.1f}" y="{y + 20}">{escreve(valor)}</text>')
-    s.append('<text class="s" x="166" y="232">Segunda prova, 60 casos. A linha preta é o intervalo de 95%.</text>')
-    return svg(1000, 254, "Acertos, erros ao cliente e tempo das três versões na segunda prova", s)
+    s.append(f'<text class="s" x="166" y="232">Quarta prova, {n} casos. A linha preta é o intervalo de 95%.</text>')
+    return svg(1000, 254, "Acertos, erros ao cliente e tempo das três versões na quarta prova", s)
 
 
 def tipo(devia, fez):
@@ -282,7 +309,7 @@ def figura_matrizes(r):
         s += [f'<rect x="{x + k * 9}" y="{y - 14}" width="9" height="17" fill="{CORES[t][c]}"/>' for k, c in enumerate((0, 2, 4))]
         s.append(f'<text x="{x + 34}" y="{y}">{frase}</text>')
     s.append(f'<text class="s" x="20" y="{y + 30}">Linhas: o que devia acontecer. Colunas: o que aconteceu. Mais escuro: mais casos.</text>')
-    return svg(1000, y + 50, "Matrizes de confusão das três versões na segunda prova, com os erros do tipo 1 e do tipo 2", s)
+    return svg(1000, y + 50, "Matrizes de confusão das três versões na quarta prova, com os erros do tipo 1 e do tipo 2", s)
 
 
 def figura_ganhos(provas):
@@ -299,13 +326,14 @@ def figura_ganhos(provas):
             cor, dentro = ("#257de0", "#257de0") if k == 0 else ("#75736c", "#fcfcfb")
             s.append(f'<path d="M{x(lo):.1f} {cy}H{x(hi):.1f}" stroke="{cor}" stroke-width="2.5"/><circle cx="{x(100 * c["ganho"]):.1f}" cy="{cy}" r="7" fill="{dentro}" stroke="{cor}" stroke-width="2.5"/>')
             s.append(f'<text x="{x(hi) + 12:.1f}" y="{cy + 6}">{num(100 * c["ganho"])}</text>')
-    s.append('<circle cx="310" cy="26" r="7" fill="#257de0"/><text x="324" y="32">Segunda prova</text><circle cx="466" cy="26" r="6" fill="#fcfcfb" stroke="#75736c" stroke-width="2.5"/><text x="480" y="32">Primeira prova, com o supervisor antigo</text>')
+    s.append('<circle cx="310" cy="26" r="7" fill="#257de0"/><text x="324" y="32">Quarta prova</text><circle cx="466" cy="26" r="6" fill="#fcfcfb" stroke="#75736c" stroke-width="2.5"/><text x="480" y="32">Terceira prova, com o supervisor antigo</text>')
     return svg(1000, 362, "Ganho de acertos entre as versões, com intervalo de 95%, nas duas provas", s)
 
 
 def figura_tempo(r):
-    s, sorte, y, centro = [], random.Random(3), lambda v: 392 - v * 6.4, [230, 540, 850]
-    for v in range(0, 51, 10):
+    teto = 10 * -(-max(c["segundos"] for v in VERSOES for c in r[v]) // 10)
+    s, sorte, y, centro = [], random.Random(3), lambda v: 392 - v * 320 / teto, [230, 540, 850]
+    for v in range(0, int(teto) + 1, 10 if teto <= 60 else 20):
         s.append(f'<path d="M90 {y(v)}H970" stroke="#e1e0d9"/><text class="s f" x="80" y="{y(v) + 6}">{v} s</text>')
     tempos = [[c["segundos"] for c in r[v]] for v in VERSOES]
     desvio = [sorte.uniform(-34, 34) for _ in tempos[0]]
@@ -339,7 +367,9 @@ def figura_aceitabilidade(r):
         s.append(f'<text class="m" x="{x(valores[i]):.1f}" y="{y(curva[i]) - 12:.1f}" style="font-weight:600">{VERSOES[v]}</text>')
     for a, b in (("sozinho", "etapas"), ("etapas", "equipe")):  # onde a melhor escolha muda
         ca, cb = curvas[list(VERSOES).index(a)], curvas[list(VERSOES).index(b)]
-        i = next(i for i in range(81) if cb[i] > ca[i])
+        i = next((i for i in range(81) if cb[i] > ca[i]), 0)
+        if not i:
+            continue  # a segunda nunca passa a primeira
         antes, depois = ca[i - 1] - cb[i - 1], cb[i] - ca[i]
         troca = valores[i - 1] * (valores[i] / valores[i - 1]) ** (antes / (antes + depois))
         s.append(f'<path d="M{x(troca):.1f} 80V370" stroke="#0b0b0b" stroke-dasharray="4 4"/><text x="{x(troca) + 12:.1f}" y="{y(.5) + 6}">{num(troca, 0)} s</text>')
@@ -387,7 +417,8 @@ def figura_bootstrap():
 def figura_sorteios(r):
     s, x = [], lambda v: 300 + (v + 12) * 19  # de -12 a 24 pontos
     linhas = (("Comum", "", sortear_ganho(r, "comum")), ("Bayesiano", "puro, de Rubin", sortear_ganho(r, "bayesiano")), ("Bayesiano", "com priori fraca", sortear_ganho(r, "bayesiano", .5)))
-    passo = 100 / 60  # um caso a mais ou a menos
+    passo = 100 / len(r["equipe"])  # um caso a mais ou a menos
+    largura = 19 * passo - 2
     for i, (nome, resto, ganhos) in enumerate(linhas):
         base = 160 + i * 136
         s.append(f'<text x="20" y="{base - 52}" style="font-weight:600">{nome}</text><text x="20" y="{base - 30}">{resto}</text>')
@@ -397,29 +428,42 @@ def figura_sorteios(r):
             # no bayesiano, a barra do meio é cortada no zero para não misturar perda com ganho
             k = round(g / passo) if nome == "Comum" else int(g // passo)
             conta[k] = conta.get(k, 0) + 1
+        maior = max(conta.values())
         for k, q in sorted(conta.items()):
             meio = k if nome == "Comum" else k + .5
-            h = 100 * q / 2100
+            h = 100 * q / maior
             if -12 < meio * passo < 24 and h > .3:
-                s.append(f'<rect x="{x(meio * passo) - 14:.1f}" y="{base - h:.1f}" width="28" height="{h:.1f}" fill="{"#d03b3b" if meio < 0 else "#257de0"}"/>')
+                s.append(f'<rect x="{x(meio * passo) - largura / 2:.1f}" y="{base - h:.1f}" width="{largura:.1f}" height="{h:.1f}" fill="{"#d03b3b" if meio < 0 else "#98968e" if meio == 0 else "#257de0"}"/>')
         s.append(f'<path d="M300 {base}H984" stroke="#75736c"/>')
-    s.append(f'<path d="M{x(0)} 46V432" stroke="#0b0b0b" stroke-dasharray="4 4"/><text class="f" x="{x(0) - 10}" y="36">equipe pior</text><text x="{x(0) + 10}" y="36">equipe melhor</text>')
+    s.append(f'<path d="M{x(0)} 46V432" stroke="#0b0b0b" stroke-dasharray="4 4"/><text class="f" x="{x(0) - 10}" y="36">equipe pior</text><text x="{x(0) + 10}" y="36">equipe melhor</text><text class="s" x="{x(9)}" y="36">Cinza: empate</text>')
     for v in range(-10, 21, 5):
         s.append(f'<text class="s m" x="{x(v)}" y="456">{f"{v:+d}" if v else 0}</text>')
     s.append(f'<text class="s m" x="{x(6)}" y="484">Ganho da equipe sobre as etapas em cada sorteio, em pontos percentuais</text>')
     return svg(1000, 504, "Ganho da equipe sobre as etapas em 10 mil sorteios, nos três jeitos de fazer o bootstrap", s)
 
 
+def gravar_tabela(r):
+    """Uma linha por caso e versão: o formato que analise.ipynb espera."""
+    with open("dados-da-prova.csv", "w", encoding="utf-8", newline="") as f:
+        t = csv.writer(f, lineterminator="\n")
+        t.writerow(["caso", "versao", "acertou", "segundos", "devia", "fez"])
+        for v, casos in r.items():
+            for c in casos:
+                t.writerow([c["id"], VERSOES[v], int(c["decisao_certa"]), c["segundos"], fim(c["certa"], c["certa"]["destino"]), fim(c["proposta"], c["destino"])])
+
+
 if __name__ == "__main__":
-    r = ler("prova2")
+    r = ler("prova4")
+    gravar_tabela(r)
     Path("resultados.svg").write_text(figura_resultados(r), encoding="utf-8")
     Path("matrizes.svg").write_text(figura_matrizes(r), encoding="utf-8")
-    Path("ganhos.svg").write_text(figura_ganhos([r, ler("prova1")]), encoding="utf-8")
+    Path("ganhos.svg").write_text(figura_ganhos([r, ler("prova3")]), encoding="utf-8")
     Path("tempo.svg").write_text(figura_tempo(r), encoding="utf-8")
     Path("aceitabilidade.svg").write_text(figura_aceitabilidade(r), encoding="utf-8")
     Path("bootstrap.svg").write_text(figura_bootstrap(), encoding="utf-8")
     Path("sorteios.svg").write_text(figura_sorteios(r), encoding="utf-8")
-    saida = texto("prova2", "Segunda prova: 60 casos mais difíceis, com o supervisor novo") + "\n" + texto("prova1", "Primeira prova: 60 casos mais diretos, com o primeiro supervisor")
+    Path("sorteios-prova2.svg").write_text(figura_sorteios(ler("prova2")), encoding="utf-8")
+    saida = texto("prova4", "Quarta prova: 135 casos, com o supervisor refeito") + "\n" + texto_supervisor("prova4") + "\n" + texto("prova3", "Terceira prova: 135 casos, com as regras da versão 2 e o supervisor antigo") + "\n" + texto_supervisor("prova3") + "\n" + texto("prova2", "Segunda prova: 60 casos, com as regras da versão 1 e o supervisor novo") + "\n" + texto("prova1", "Primeira prova: 60 casos mais diretos, com as regras da versão 1 e o primeiro supervisor")
     modelo = Path("analise-estatistica.md")
     antes = modelo.read_text(encoding="utf-8").split("<!-- calculado -->")[0] if modelo.exists() else ""
     modelo.write_text(antes + "<!-- calculado -->\n\n" + saida, encoding="utf-8")

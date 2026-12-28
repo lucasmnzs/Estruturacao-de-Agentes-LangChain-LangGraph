@@ -25,7 +25,7 @@ def intervalo(certas, n, z=1.96):
 
 
 if __name__ == "__main__":
-    pasta, modelo = (sys.argv[1:] + ["prova2", "qwen3-4b"][len(sys.argv) - 1:])[:2]
+    pasta, modelo = (sys.argv[1:] + ["prova3", "qwen3-4b"][len(sys.argv) - 1:])[:2]
     r = {v: json.loads(next(Path("resultados", pasta).glob(f"*_{v}_{modelo}.json")).read_text(encoding="utf-8"))["casos"] for v in ("sozinho", "etapas", "equipe")}
     for v, casos in r.items():
         n, certas = len(casos), sum(c["decisao_certa"] for c in casos)

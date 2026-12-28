@@ -41,6 +41,19 @@ li time { text-align:right; color:var(--suave); font-variant-numeric:tabular-num
 .carta { background:var(--ficha); border:2px solid var(--tinta); padding:14px 16px; font-size:15px }
 .nota { margin-top:10px; font-weight:700 } .certo { color:var(--certo) } .erro { color:var(--erro) }
 .vazio { color:var(--suave) }
+.escrever { border:3px solid var(--tinta); background:var(--ficha); padding:18px 20px 20px; margin-bottom:30px }
+.escrever h2 { font-size:20px } .escrever p { max-width:76ch }
+#formulario { margin-top:14px; display:grid; gap:14px }
+#formulario label { display:grid; gap:5px; font-weight:700 } #formulario textarea,#formulario select { width:100%; background:#fff; font-weight:400 }
+textarea { font:inherit; color:var(--tinta); border:2px solid var(--tinta); padding:10px 12px; min-height:104px; resize:vertical }
+.ideias { display:flex; flex-wrap:wrap; gap:8px; align-items:center } .ideias button { font-weight:400; font-size:14px; padding:5px 10px; min-height:36px }
+.enviar { display:flex; flex-wrap:wrap; gap:14px; align-items:center } #enviar { background:var(--gestor); color:#fff } #enviar:hover { background:#963509 }
+:disabled { opacity:.5; cursor:not-allowed }
+.miudo { font-size:14px; color:var(--suave) } #aviso { font-weight:700 } #aviso.erro { color:var(--erro) }
+#lista li.agora span { color:var(--suave) }
+#placaviva { color:var(--gestor) }
+.colunas,.rolagem { scroll-margin:14px }
+[hidden] { display:none !important }
 @media (max-width:760px) { .chamada { font-size:18px } dl { grid-template-columns:minmax(0,1fr); gap:2px } dd { margin-bottom:10px } .placa { font-size:10px; padding:0 4px } .colunas { grid-template-columns:minmax(0,1fr) } #lista li { grid-template-columns:100px minmax(0,1fr) } li time { grid-column:2; text-align:left } }
 </style>
 </head>
@@ -51,12 +64,28 @@ li time { text-align:right; color:var(--suave); font-variant-numeric:tabular-num
 <p class="intro">Dois gestores e três executores leem a mensagem do cliente, consultam o pedido, acham a regra e propõem uma decisão. A loja é inventada, mas o trabalho é real: a cena repete o que os agentes fizeram em cada caso, com os tempos registrados.</p>
 </div></header>
 <main>
+<section class="escrever" id="perto" hidden>
+<h2>Escreva a sua reclamação</h2>
+<p>Faça de conta que você comprou nesta loja. Escolha um pedido, conte o problema com as suas palavras e veja os agentes trabalharem ao vivo.</p>
+<form id="formulario">
+<div class="ideias"><span class="miudo">Sem ideia? Comece por uma destas:</span></div>
+<label>Seu pedido<select id="pedido"></select></label>
+<label>O que aconteceu?<textarea id="texto" required minlength="5" placeholder="Conte o problema e diga o que você quer: troca ou dinheiro de volta."></textarea></label>
+<div class="enviar"><button id="enviar">Enviar reclamação</button><span id="aviso" role="status"></span></div>
+<p class="miudo">Não escreva dados pessoais. A mensagem não sai do seu computador e é apagada no fim do atendimento. A IA pode errar.</p>
+</form>
+</section>
 <div class="rolagem"><div class="palco" id="palco"><canvas id="tela" width="448" height="248" role="img" aria-label="Loja em pixel art, com um agente em cada mesa. O passo a passo está escrito abaixo."></canvas></div></div>
 <div class="barra">
 <button id="tocar">Pausar</button><button id="passo">Próximo passo</button>
 <label>Caso <select id="caso"></select></label>
 <label>Velocidade <select id="vel"><option value="1">tempo real</option><option value="4">4 vezes</option><option value="8" selected>8 vezes</option></select></label>
+<b id="placaviva" role="status"></b>
 </div>
+<section class="escrever" id="longe">
+<h2>Escreva a sua reclamação</h2>
+<p>Quer ver a equipe resolver o seu caso? Isso só funciona no seu computador, porque o modelo de IA roda nele, de graça. <a href="https://github.com/lucasmnzs/Estruturacao-de-Agentes-LangChain-LangGraph#quero-escrever-a-minha-reclamação">Veja como instalar</a>. Aqui, você pode assistir aos atendimentos gravados.</p>
+</section>
 <div class="colunas">
 <section><h2>O cliente escreveu</h2><blockquote id="mensagem"></blockquote><h2>Como terminou</h2><div id="fim"></div></section>
 <section><h2>Passo a passo</h2><ol id="lista"></ol></section>
@@ -69,17 +98,18 @@ li time { text-align:right; color:var(--suave); font-variant-numeric:tabular-num
 <dt class="gestor">Coordenador</dt><dd>Lê a mensagem e entende o motivo da reclamação.</dd>
 <dt class="executor">Pedidos</dt><dd>Consulta valores, datas e cobranças no sistema da loja.</dd>
 <dt class="executor">Políticas</dt><dd>Separa as regras que tratam daquele motivo.</dd>
-<dt class="executor">Atendente</dt><dd>Propõe a decisão: reembolsar, trocar, negar ou pedir informação.</dd>
+<dt class="executor">Atendente</dt><dd>Propõe a decisão: reembolsar, trocar, negar, pedir informação ou passar para uma pessoa.</dd>
 <dt>Checagem</dt><dd>É código, sem IA. Barra prazo vencido, valor errado e regra que não combina.</dd>
-<dt class="gestor">Supervisor</dt><dd>Relê a mensagem por conta própria. Se entender outro motivo, devolve o caso.</dd>
-<dt>Uma pessoa</dt><dd>Decide valores acima de R$ 500 e os casos em que a equipe fica em dúvida.</dd>
+<dt class="gestor">Supervisor</dt><dd>Antes de reembolsar, trocar ou negar, relê a mensagem por conta própria e copia o trecho que prova o problema. Se entender outro motivo, o coordenador desempata sem saber de quem é cada leitura.</dd>
+<dt>Uma pessoa</dt><dd>Decide valores acima de R$ 500, entregas contestadas, pedidos com vários problemas e os casos em que a equipe fica em dúvida.</dd>
 </dl>
 <h3>O resultado</h3>
 <div class="tabela"><table><caption id="legenda"></caption><thead><tr><th scope="col">Versão</th><th scope="col">Decisões certas</th><th scope="col">Erradas que sairiam ao cliente</th><th scope="col">Tempo por caso</th></tr></thead><tbody id="placar"></tbody></table></div>
 <h3>Os limites</h3>
 <p>Clientes, pedidos e regras são fictícios, e os casos foram escritos por IA. Reclamações de pessoas reais podem ser mais difíceis. Nenhuma mensagem é enviada e nenhum dinheiro é movido: a equipe só propõe.</p>
+<p>As regras da loja são simplificadas, servem só para estudo e não representam a lei brasileira de defesa do consumidor. Uma loja de verdade precisa seguir a lei.</p>
 <h3>Como foi feito</h3>
-<p>Python, LangGraph para organizar os agentes e o modelo qwen3:4b rodando pelo Ollama em um computador comum, sem API paga. Esta página só mostra os registros: nenhum agente está rodando agora.</p>
+<p>Python, LangGraph para organizar os agentes e o modelo qwen3:4b rodando pelo Ollama em um computador comum, sem API paga. Os casos da lista são gravações. Com o projeto instalado, a equipe também atende ao vivo a reclamação que você escrever.</p>
 </section>
 </main>
 <script>
@@ -167,10 +197,11 @@ function balao(n,tipo,t) {
   if (tipo==="ruim") { r(x+8,y+2,2,4,"#a3262a"); r(x+8,y+7,2,2,"#a3262a") }
 }
 
+const ABERTO=1e9; // duração de quem ainda está trabalhando
 let caso, linha=[], t=0, vel=8, toca=!matchMedia("(prefers-reduced-motion: reduce)").matches, antes=0, vistos=-1;
 // Monta a linha do tempo. Agente: tempo registrado. Caminhada e código: só animação.
 function montar() {
-  const anda=.7*vel, codigo=.6*vel; let s=0, onde="cliente"; linha=[];
+  const anda=(caso.vivo?.45:.7)*vel, codigo=.6*vel; let s=0, onde="cliente"; linha=[];
   const mover=(a,b,ruim)=>linha.push({tipo:"anda",a,b,ruim,de:s,ate:s+anda});
   const P=caso.passos;
   for (let i=0;i<P.length;i++) {
@@ -187,24 +218,26 @@ function montar() {
     const d=p.agente==="final"?2*vel:p.agente==="checagem"?codigo:p.segundos;
     linha.push({tipo:"faz",p,onde:alvo,de:s,ate:s+d}); s+=d; onde=alvo;
   }
-  linha.fim=s;
+  linha.fim=caso.vivo&&!caso.pronto?ABERTO*9:s;
 }
 function abrir(i) { caso=CASOS[i]; t=0; vistos=-1; montar(); $("mensagem").textContent=caso.mensagem; escrever() }
 const tempo=s=>s.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" s";
 function escrever() {
   const prontos=linha.filter(e=>e.tipo==="faz"&&(e.p.agente==="final"?e.de:e.ate)<=t);
-  if (prontos.length===vistos) return; vistos=prontos.length;
-  $("lista").replaceChildren(...prontos.filter(e=>e.p.agente!=="final").map(e=>{
+  const agora=linha.filter(e=>e.tipo==="faz"&&e.p.andando&&e.de<=t), marca=prontos.length+agora.map(e=>e.p.agente).join();
+  if (marca===vistos) return; vistos=marca;
+  $("lista").replaceChildren(...[...prontos,...agora].filter(e=>e.p.agente!=="final").map(e=>{
     const li=document.createElement("li"), b=document.createElement("b"), s=document.createElement("span"), h=document.createElement("time");
     const l=LUGAR[e.p.agente]; b.textContent=e.p.agente==="checagem"?"Checagem":l.nome; b.className=l.tipo||""; s.textContent=(e.p.devolveu?"Devolveu. ":"")+e.p.texto; h.textContent=e.p.segundos?tempo(e.p.segundos):"código";
-    if (e.p.erro||e.p.devolveu) li.className="ruim"; li.append(b,s,h); return li }));
+    if (e.p.erro||e.p.devolveu) li.className="ruim"; if (e.p.andando) { li.className="agora"; h.textContent="agora" } li.append(b,s,h); return li }));
   if (!$("lista").children.length) { const li=document.createElement("p"); li.className="vazio"; li.textContent="O coordenador está lendo a mensagem."; $("lista").append(li) }
   const f=prontos.find(e=>e.p.agente==="final"), caixa=$("fim"); caixa.replaceChildren();
   const por=(txt,cl)=>{ const p=document.createElement("p"); p.textContent=txt; p.className=cl; caixa.append(p) };
-  if (!f) return por("Ainda em atendimento.","vazio");
+  if (!f) return por(caso.vivo?"Em atendimento, ao vivo.":"Ainda em atendimento.","vazio");
   if (f.p.carta) por(f.p.carta,"carta");
   if (f.p.destino==="pessoa") por("Foi para uma pessoa. Motivo: "+f.p.motivo,"nota");
-  if (caso.certa!==null) por(caso.certa?"Decisão certa":"Decisão diferente do gabarito",caso.certa?"nota certo":"nota erro");
+  if (caso.vivo) { if (caso.regra) por("Regra "+caso.regra,"nota"); por("A equipe levou "+tempo(caso.segundos)+". Este caso não tem nota, porque ninguém calculou a resposta certa dele.","miudo") }
+  else if (caso.certa!==null) por(caso.certa?"Decisão certa":"Decisão diferente do gabarito",caso.certa?"nota certo":"nota erro");
 }
 function desenhar(relogio) {
   const agora=linha.filter(e=>e.de<=t&&t<e.ate), faz=agora.filter(e=>e.tipo==="faz"), anda=agora.filter(e=>e.tipo==="anda");
@@ -216,8 +249,8 @@ function desenhar(relogio) {
   anda.forEach(e=>{ const k=(t-e.de)/(e.ate-e.de), a=LUGAR[e.a], b=LUGAR[e.b]; carta(a.x+(b.x-a.x)*k,a.y-8+(b.y-a.y)*k-Math.sin(k*Math.PI)*(Math.abs(a.x-b.x)>150?40:12),e.ruim) });
 }
 function quadro(ms) {
-  const dt=Math.min((ms-antes)/1000,.1); antes=ms;
-  if (toca&&t<linha.fim) { t=Math.min(t+dt*vel,linha.fim); escrever(); if (t>=linha.fim) botao() }
+  const dt=Math.min((ms-antes)/1000,vivo?2:.1); antes=ms;
+  if (toca&&t<linha.fim) { t=Math.min(t+dt*vel,linha.fim); escrever(); if (t>=linha.fim) { botao(); if (vivo) encerrar() } }
   desenhar(ms/1000); seguir(); requestAnimationFrame(quadro);
 }
 // Em tela estreita, a cena acompanha quem está trabalhando.
@@ -229,7 +262,7 @@ function seguir() {
 function botao() { $("tocar").textContent=t>=linha.fim?"Repetir":toca?"Pausar":"Continuar" }
 $("tocar").onclick=()=>{ if (t>=linha.fim) { t=0; vistos=-1; toca=true; escrever() } else toca=!toca; botao() };
 $("passo").onclick=()=>{ toca=false; const f=[...new Set(linha.filter(e=>e.tipo==="faz").map(e=>e.p.agente==="final"?e.de:e.ate))].sort((a,b)=>a-b).find(x=>x>t+.001); t=f??linha.fim; if (f===undefined||linha.some(e=>e.p&&e.p.agente==="final"&&e.de===t)) t=linha.fim; escrever(); botao() };
-$("caso").onchange=e=>{ abrir(+e.target.value); botao() };
+$("caso").onchange=e=>{ $("placaviva").textContent=""; abrir(+e.target.value); botao() };
 $("vel").onchange=e=>{ const i=Math.max(0,linha.findIndex(x=>x.de<=t&&t<x.ate)), acabou=t>=linha.fim; vel=+e.target.value; montar(); t=acabou?linha.fim:linha[i].de; vistos=-1; escrever() };
 for (const [n,p] of Object.entries(LUGAR)) { const d=document.createElement("div"); d.className="placa "+(p.tipo||""); d.textContent=p.nome; d.style.left=Math.min(p.x,398)/448*100+"%"; d.style.top=(p.y+15)/248*100+"%"; $("palco").append(d) }
 CASOS.forEach((c,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=c.id+": "+(c.mensagem.length>48?c.mensagem.slice(0,46)+"…":c.mensagem); $("caso").append(o) });
@@ -239,6 +272,51 @@ CASOS.forEach((c,i)=>{ const o=document.createElement("option"); o.value=i; o.te
   [["#d9622b",1],["#fff3dc",0]].forEach(([cor,d])=>{ q.fillStyle=cor; [...frase].forEach((l,i)=>[...(L[l]||"")].forEach((b,k)=>b==="1"&&q.fillRect((i*6+k%5)*e+d*4,(k/5|0)*e+d*4,e,e))) }); }
 $("legenda").textContent=PROVA.legenda;
 PROVA.linhas.forEach(l=>{ const tr=document.createElement("tr"); l.forEach((v,i)=>{ const x=document.createElement(i?"td":"th"); if (!i) x.scope="row"; x.textContent=v; tr.append(x) }); $("placar").append(tr) });
+// Atendimento ao vivo. Só existe quando a página vem do programa tela/ao_vivo.py.
+let vivo=null, minhas=0;
+const CONTROLES=["tocar","passo","caso","vel","enviar"], avisar=(txt,ruim)=>{ $("aviso").textContent=txt; $("aviso").className=ruim?"erro":"" };
+const IDEIAS=[["Chegou com defeito",1042,"O fone chegou com um lado mudo. Quero o meu dinheiro de volta."],["Não chegou",1088,"Já era para a cafeteira estar na minha casa e até agora nada. Quero cancelar e receber de volta."],["Mudei de ideia",1158,"A jaqueta é bonita, mas pensei melhor e não quero mais ficar com ela."],["Eu que quebrei",1186,"Perdi no jogo, fiquei com raiva e dei um soco na tela do monitor. Quero outro ou o dinheiro de volta."],["Faltou um item",1257,"Chegaram só as panelas. A frigideira não veio."],["Sem o número",null,"Comprei uma camiseta e mandaram a cor errada!"]];
+async function falar(caminho,corpo) {
+  let r; try { r=await fetch(caminho,corpo&&{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)}) } catch { throw Error("O programa da loja foi fechado. Abra de novo pelo PowerShell.") }
+  const d=await r.json(); if (!r.ok) throw Error(d.erro); return d;
+}
+const rolar=(e,onde)=>e.scrollIntoView({block:onde,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+const linhaDoTempo=()=>{ const a=linha.filter(e=>e.ate<ABERTO).map(e=>e.ate); return a.length?Math.max(...a):0 };
+function receber(d) {
+  const firme=linhaDoTempo(), abertos=linha.some(e=>e.p&&e.p.andando&&e.de<=t);
+  caso.passos=[...d.passos,...d.andando.map(a=>({agente:a,andando:true,segundos:ABERTO,texto:"Trabalhando…"}))];
+  caso.pronto=d.fim; caso.regra=d.regra; caso.segundos=d.segundos; montar();
+  // A cena espera o agente terminar de verdade. Quando ele termina, ela segue daquele ponto.
+  if (t>firme) { const novos=linha.filter(e=>e.tipo==="faz"&&e.ate<ABERTO&&e.ate>firme).map(e=>e.ate); t=abertos?(novos.length?Math.min(t,...novos):t):firme }
+  const atraso=linhaDoTempo()-t; if (atraso>12) t+=atraso-3; // a aba ficou escondida
+  escrever();
+}
+async function acompanhar(id) {
+  try { for (;;) { const d=await falar("/api/caso/"+id); if (d.erro) throw Error(d.erro); receber(d); if (d.fim) return; await new Promise(f=>setTimeout(f,350)) } }
+  catch (e) { soltar(); avisar(e.message,true); rolar($("perto"),"start"); abrir(+$("caso").value); t=linha.fim; toca=false; escrever(); botao() }
+}
+function soltar() { vivo=null; $("placaviva").textContent=""; vel=+$("vel").value; CONTROLES.forEach(c=>$(c).disabled=false); $("tocar").hidden=$("passo").hidden=false }
+function encerrar() {
+  soltar(); montar(); t=linha.fim; vistos=-1; escrever(); minhas++;
+  const o=document.createElement("option"); o.value=CASOS.push(caso)-1; o.textContent="Sua reclamação "+minhas; $("caso").prepend(o); $("caso").value=o.value;
+  $("placaviva").textContent="Pronto! A resposta está abaixo."; rolar(document.querySelector(".colunas"),"nearest"); botao();
+}
+$("formulario").onsubmit=async e=>{
+  e.preventDefault(); if (vivo) return; avisar("Entregando para a equipe…"); $("enviar").disabled=true;
+  try {
+    const d=await falar("/api/atender",{mensagem:$("texto").value,numero:$("pedido").value?+$("pedido").value:null});
+    vivo=d.id; vel=1; toca=true; CONTROLES.forEach(c=>$(c).disabled=true); $("tocar").hidden=$("passo").hidden=true;
+    caso={id:d.id,mensagem:d.mensagem,passos:[{agente:"coordenador",andando:true,segundos:ABERTO,texto:"Trabalhando…"}],vivo:true,pronto:false,certa:null};
+    t=0; vistos=-1; montar(); $("mensagem").textContent=caso.mensagem; escrever();
+    avisar(""); $("placaviva").textContent="Ao vivo: a equipe está trabalhando.";
+    rolar($("palco").parentElement,"start"); acompanhar(d.id);
+  } catch (erro) { avisar(erro.message,true); $("enviar").disabled=false }
+};
+if (["127.0.0.1","localhost"].includes(location.hostname)) falar("/api/pedidos").then(d=>{
+  d.pedidos.forEach(p=>$("pedido").add(new Option(p.numero+": "+p.texto,p.numero))); $("pedido").add(new Option("Não vou dizer o número do pedido","")); $("texto").maxLength=d.maximo;
+  IDEIAS.forEach(([nome,numero,texto])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=nome; b.onclick=()=>{ $("pedido").value=numero??""; $("texto").value=texto; $("texto").focus() }; document.querySelector(".ideias").append(b) });
+  $("longe").hidden=true; $("perto").hidden=false;
+}).catch(()=>{});
 abrir(0); botao(); requestAnimationFrame(quadro);
 </script>
 </body>

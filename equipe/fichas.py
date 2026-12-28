@@ -5,8 +5,9 @@ from pydantic import BaseModel, Field, create_model, field_validator
 
 from loja.dados import REGRA
 
-Motivo = Literal["defeito", "arrependimento", "atraso", "produto_errado", "cobranca_duplicada"]
-Decisao = Literal["reembolsar", "trocar", "negar", "pedir_informacao"]
+Motivo = Literal["defeito", "dano_do_cliente", "arrependimento", "atraso", "produto_errado", "produto_incompleto", "cobranca_duplicada",
+                 "reembolso_pendente", "varios_problemas", "nao_esta_claro"]
+Decisao = Literal["reembolsar", "trocar", "negar", "pedir_informacao", "encaminhar"]
 # O modelo só consegue escrever um código que existe. Sem isto, ele às vezes copiava o texto da regra.
 CODIGO = Field(json_schema_extra={"enum": list(REGRA)})
 
@@ -16,6 +17,11 @@ class Triagem(BaseModel):
     motivo: Motivo
     numero_pedido: int | None
     desejo: Literal["reembolso", "troca", "nao_disse"]
+
+
+def triagem(motivos):
+    """A mesma ficha, só com os motivos que combinam com o pedido."""
+    return create_model("Triagem", __base__=Triagem, motivo=(Literal[tuple(motivos)], ...))
 
 
 class Fatos(BaseModel):
@@ -29,7 +35,7 @@ class Fatos(BaseModel):
 
 
 class Regras(BaseModel):  # só os códigos: o texto vem do sistema, porque o modelo errava ao copiar
-    regras: list[Literal[tuple(REGRA)]] = Field(min_length=1, max_length=4)
+    regras: list[Literal[tuple(REGRA)]] = Field(min_length=1, max_length=8)
 
 
 class Proposta(BaseModel):
@@ -39,16 +45,26 @@ class Proposta(BaseModel):
     valor: float = Field(ge=0)
 
 
+Causa = Literal["produto_com_defeito", "cliente_estragou", "loja_mandou_outra_coisa", "faltou_uma_parte", "nao_recebeu", "cobranca_repetida",
+                "cancelou_antes_e_o_dinheiro_nao_voltou", "cliente_nao_quer_mais", "nao_conta_o_que_aconteceu"]
+
+
+class Achado(BaseModel):
+    trecho: str = Field(max_length=200)  # vem antes da causa: primeiro a prova, depois a conclusão
+    causa: Causa
+
+
+class Desempate(BaseModel):
+    por_que: str = Field(max_length=200)
+    leitura: Literal["A", "B"]
+
+
 class Parecer(BaseModel):
-    """Perguntas de sim ou não. O supervisor não vê a proposta nem o motivo escolhido; o código compara depois."""
+    """A segunda leitura. O supervisor não vê a proposta nem o motivo escolhido; o código compara depois."""
     problema: str = Field(max_length=200)
     comprou: str = Field(max_length=100)
     recebeu: str = Field(max_length=100)
-    recebeu_outra_coisa: bool
-    estragado_ou_nao_funciona: bool
-    ainda_nao_chegou: bool
-    cobrado_mais_de_uma_vez: bool
-    so_mudou_de_ideia: bool
+    achados: list[Achado] = Field(min_length=1, max_length=2)
 
     def veio_o_mesmo(self):
         """Dizer que veio outra coisa e descrever o mesmo produto é contradição: "monitor" e "monitor com faixa preta"."""

@@ -1,0 +1,33 @@
+V006 CERTO  reembolsar 72.9 R9 -> resposta 39.2 s devoluções 0
+V010 CERTO  reembolsar 419.0 R12 -> resposta 31.8 s devoluções 0
+V015 CERTO  negar 0.0 R11 -> resposta 58.6 s devoluções 1
+V018 CERTO  reembolsar 760.0 R5 -> pessoa 33.1 s devoluções 0
+V021 CERTO  reembolsar 287.0 R9 -> resposta 26.1 s devoluções 0
+V032 CERTO  negar 0.0 R10 -> resposta 51.5 s devoluções 2
+V035 CERTO  negar 0.0 R11 -> resposta 64.1 s devoluções 1
+V038 CERTO  trocar 0.0 R1 -> resposta 32.5 s devoluções 0
+V043 CERTO  negar 0.0 R2 -> resposta 32.8 s devoluções 0
+V051 ERRADO trocar 0.0 R7 -> pessoa 39.1 s devoluções 0
+V054 CERTO  negar 0.0 R8 -> pessoa 59.1 s devoluções 0
+V057 ERRADO pedir_informacao 0.0 R15 -> resposta 38.0 s devoluções 0
+V066 CERTO  pedir_informacao 0.0 R15 -> resposta 37.7 s devoluções 0
+V068 CERTO  reembolsar 166.0 R12 -> resposta 30.8 s devoluções 0
+V069 CERTO  reembolsar 50.5 R5 -> resposta 32.0 s devoluções 0
+V080 CERTO  reembolsar 289.0 R14 -> resposta 53.9 s devoluções 0
+V083 CERTO  negar 0.0 R10 -> resposta 26.8 s devoluções 0
+V084 ERRADO negar 0.0 R11 -> pessoa 37.6 s devoluções 0
+V086 CERTO  reembolsar 1545.0 R5 -> pessoa 27.3 s devoluções 0
+V087 CERTO  reembolsar 99.0 R14 -> resposta 31.3 s devoluções 0
+V091 CERTO  reembolsar 274.0 R5 -> resposta 44.9 s devoluções 0
+V094 ERRADO pedir_informacao 0.0 R15 -> resposta 34.8 s devoluções 0
+V097 CERTO  reembolsar 104.4 R5 -> resposta 47.0 s devoluções 1
+V098 CERTO  trocar 0.0 R7 -> resposta 31.4 s devoluções 0
+V099 CERTO  negar 0.0 R11 -> resposta 45.3 s devoluções 1
+V104 CERTO  reembolsar 389.0 R5 -> resposta 70.4 s devoluções 1
+V114 ERRADO None None None -> pessoa 17.4 s devoluções 0
+V117 CERTO  encaminhar 0.0 R18 -> pessoa 53.9 s devoluções 1
+V122 CERTO  reembolsar 189.9 R3 -> pessoa 38.0 s devoluções 0
+V123 CERTO  negar 0.0 R11 -> resposta 32.5 s devoluções 0
+equipe: decisão certa 25/30, destino certo 25/30, tempo mediano 37.7 s
+
+[exited with code 0]

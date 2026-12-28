@@ -8,8 +8,8 @@ import urllib.request
 
 KIBANA = "http://127.0.0.1:5601"
 ID = "painel-da-loja"
-CASOS = 'FROM loja-casos | WHERE rodada == "prova2" AND versao == "equipe"'
-PASSOS = 'FROM loja-passos | WHERE rodada == "prova2" AND versao == "equipe"'
+CASOS = 'FROM loja-casos | WHERE rodada == "prova4" AND versao == "equipe"'
+PASSOS = 'FROM loja-passos | WHERE rodada == "prova4" AND versao == "equipe"'
 VERSAO = '| EVAL versao = CASE(versao == "sozinho", "1. Um agente só", versao == "etapas", "2. Etapas fixas", "3. Equipe completa")'
 
 
@@ -37,20 +37,20 @@ def tabela(y, titulo, consulta, colunas):
 
 PAINEIS = [
     {"type": "markdown", "grid": {"x": 0, "y": 0, "w": 48, "h": 4}, "config": {"content":
-        "**Equipe completa na segunda prova, com o qwen3:4b.** São 60 casos fictícios e novos, mais difíceis que os da primeira prova."}},
-    numero(0, "Decisões certas, de 60", CASOS + ' | STATS n = COUNT(*) WHERE resultado == "certa"'),
+        "**Equipe completa na quarta prova, com o qwen3:4b.** São 135 casos fictícios e novos, com as 21 regras e o supervisor refeito."}},
+    numero(0, "Decisões certas, de 135", CASOS + ' | STATS n = COUNT(*) WHERE resultado == "certa"'),
     numero(12, "Decisões erradas que sairiam ao cliente", CASOS + ' | STATS n = COUNT(*) WHERE resultado == "errada, sairia ao cliente"'),
     numero(24, "Casos enviados a uma pessoa", CASOS + ' | STATS n = COUNT(*) WHERE destino == "pessoa"'),
     numero(36, "Segundos por caso (mediana)", CASOS + " | STATS n = ROUND(MEDIAN(segundos), 1)"),
-    barras(0, 10, 24, "Resultado por versão, segunda prova",
-           f'FROM loja-casos | WHERE rodada == "prova2" {VERSAO} | STATS casos = COUNT(*) BY versao, resultado | SORT versao', "versao", "casos", "resultado", "bar_stacked"),
+    barras(0, 10, 24, "Resultado por versão, quarta prova",
+           f'FROM loja-casos | WHERE rodada == "prova4" {VERSAO} | STATS casos = COUNT(*) BY versao, resultado | SORT versao', "versao", "casos", "resultado", "bar_stacked"),
     barras(24, 10, 24, "Decisões certas da equipe, nos mesmos 22 casos",
            'FROM loja-casos | WHERE versao == "equipe" AND modelo == "qwen3-4b" AND rodada IN ("rodada3", "rodada4", "rodada5") '
            '| EVAL etapa = CASE(rodada == "rodada3", "1. Antes dos ajustes", rodada == "rodada4", "2. Código compara números", "3. Cartas fixas") '
            '| STATS certas = COUNT(*) WHERE resultado == "certa" BY etapa | SORT etapa', "etapa", "certas", None, "bar"),
     barras(0, 22, 24, "Segundos por entrega de cada agente (mediana)",
            PASSOS + " AND segundos IS NOT NULL | STATS segundos = ROUND(MEDIAN(segundos), 1) BY agente | SORT segundos DESC", "agente", "segundos"),
-    barras(24, 22, 24, "Quem devolveu casos, segunda prova", PASSOS + " AND devolucao == true | STATS devolucoes = COUNT(*) BY agente", "agente", "devolucoes"),
+    barras(24, 22, 24, "Quem devolveu casos, quarta prova", PASSOS + " AND devolucao == true | STATS devolucoes = COUNT(*) BY agente", "agente", "devolucoes"),
     tabela(34, "Casos devolvidos: quem devolveu e por quê",
            PASSOS + " AND devolucao == true | KEEP quando, caso, agente, devolveu | SORT quando", ["caso", "agente", "devolveu"]),
 ]

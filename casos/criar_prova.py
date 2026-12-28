@@ -103,10 +103,11 @@ def amostra(casos, arquivo="amostra-da-prova.md", prova="prova final", quantos=1
         fatos = "não existe no sistema, ou o cliente não informou" if p is None else (
             f"{p['produto']}, R$ {p['valor_do_produto']:.2f} mais R$ {p['frete']:.2f} de frete; " +
             (f"entregue há {p['dias_desde_a_entrega']} dias" if p["entregue"] else f"não entregue, {p['dias_de_atraso']} dias de atraso") +
-            f"; cobranças: {p['quantidade_de_cobrancas']}").replace(".", ",")
-        decisao = g["decisao"].replace("_", " ").replace("informacao", "informação") + (f" R$ {g['valor']:.2f}".replace(".", ",") if g["valor"] else "")
+            (f"; situação: {p['situacao_em_palavras']}" if p["situacao"] in ("parcial", "cancelado", "reembolsado") else "") +
+            f"; cobranças que valem: {p['quantidade_de_cobrancas']}").replace(".", ",")
+        decisao = g["decisao"].replace("_", " ").replace("informacao", "informação").replace("encaminhar", "encaminhar para uma pessoa") + (f" R$ {g['valor']:.2f}".replace(".", ",") if g["valor"] else "")
         texto.append(f"## {c['id']}\n\n> {c['mensagem']}\n\n- **Pedido:** {fatos}.\n- **Resposta certa:** {decisao}" +
-                     (", e uma pessoa confirma" if g["destino"] == "pessoa" else "") + f".\n- **Regra {g['regra']}:** {REGRA[g['regra']]['texto']}\n")
+                     (", e uma pessoa confirma" if g["destino"] == "pessoa" and g["valor"] else "") + f".\n- **Regra {g['regra']}:** {REGRA[g['regra']]['texto']}\n")
     (RAIZ / "casos" / arquivo).write_text("\n".join(texto), encoding="utf-8")
 
 

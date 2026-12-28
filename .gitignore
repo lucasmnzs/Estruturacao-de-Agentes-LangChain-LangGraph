@@ -2,5 +2,7 @@
 __pycache__/
 .pytest_cache/
 registros/*
-# este entra: é dele que sai a loja animada
+# estes entram: do último sai a loja animada
 !registros/segunda60_equipe_qwen3-4b_20261227-192603.jsonl
+!registros/terceira135_equipe_qwen3-4b_20261228-001117.jsonl
+!registros/quarta135_equipe_qwen3-4b_20261228-132100.jsonl

@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from langgraph.checkpoint.memory import InMemorySaver
 
-from equipe import grafo, registro
+from equipe import fichas, grafo, registro
 from loja.cartas import PARA_PESSOA, escrever
 from loja.dados import _PEDIDOS, REGRAS, buscar_regras, consultar_pedido, vale
 from loja.gabarito import resposta_certa
@@ -17,7 +17,7 @@ MSG = "Meu fone do pedido 1042 chegou quebrado, quero o dinheiro de volta."
 BOA = {"motivo_da_decisao": "3 dias", "regra": "R1", "decisao": "reembolsar", "valor": 120}
 def leitura(*vistos):
     """O que o supervisor entendeu da mensagem."""
-    return {"problema": "x", "comprou": "x", "recebeu": "y", **{p: m in vistos for m, p in grafo.PERGUNTA.items()}}
+    return {"problema": "x", "comprou": "x", "recebeu": "y", "achados": [{"trecho": "pedido", "causa": c} for c, m in grafo.CAUSA.items() if m in vistos]}
 
 
 PADRAO = {
@@ -26,7 +26,16 @@ PADRAO = {
     "Regras": {"regras": ["R1"]},
     "Proposta": BOA,
     "Parecer": leitura("defeito"),
+    "Desempate": {"por_que": "x", "leitura": "A"},
 }
+
+
+def desempate(*letras):
+    """A leitura do coordenador é a A na primeira pergunta e a B na segunda."""
+    return [{"por_que": "x", "leitura": l} for l in letras]
+
+
+FICA, MUDA, DUVIDA = desempate("A", "B"), desempate("B", "A"), desempate("A", "A")
 
 
 class Falso:
@@ -102,10 +111,11 @@ def test_regra_de_fora_da_busca_e_barrada():
 def test_existe_carta_para_toda_decisao_permitida_e_so_para_elas():
     p = consultar_pedido(1042)
     for r in REGRAS:
-        for d in ("reembolsar", "trocar", "negar"):
+        for d in ("reembolsar", "trocar", "negar", "pedir_informacao"):
             carta = escrever({"regra": r["id"], "decisao": d, "valor": 1234.5}, p)
             assert (carta is not None) == (d in r["decisao"])
             assert carta is None or d != "reembolsar" or "R$ 1.234,50" in carta
+            assert carta is None or "{" not in carta
 
 
 @pytest.mark.parametrize("versao", ["sozinho", "etapas"])
@@ -121,32 +131,72 @@ def test_no_maximo_duas_devolucoes():
     assert s["destino"] == "pessoa" and s["devolucoes"] == 2 and m.quantas("Proposta") == 3
 
 
-def test_supervisor_devolve_ao_coordenador_e_o_caso_e_refeito():
-    m = Falso(Triagem=[{**PADRAO["Triagem"], "motivo": "produto_errado"}, PADRAO["Triagem"]], Regras=[{"regras": ["R7"]}, {"regras": ["R1"]}],
-              Proposta=[{**BOA, "regra": "R7", "decisao": "trocar", "valor": 0}, BOA])
+def test_desempate_a_favor_do_supervisor_refaz_o_caso():
+    m = Falso(Triagem={**PADRAO["Triagem"], "motivo": "produto_errado"}, Regras=[{"regras": ["R7"]}, {"regras": ["R1"]}],
+              Proposta=[{**BOA, "regra": "R7", "decisao": "trocar", "valor": 0}, BOA], Desempate=MUDA)
     s = rodar(m)
-    assert s["destino"] == "resposta" and s["proposta"]["regra"] == "R1" and s["devolucoes"] == 1
-    segunda = [d for n, d in m.chamadas if n == "Triagem"][1]
-    assert "parece ser defeito, e não produto errado" in segunda
+    assert s["destino"] == "resposta" and s["proposta"]["regra"] == "R1" and s["devolucoes"] == 1 and s["triagem"]["motivo"] == "defeito"
+    assert "parece ser defeito, e não produto errado" in [d for n, d in m.chamadas if n == "Proposta"][1]
+    assert m.quantas("Triagem") == 1 and m.quantas("Parecer") == 1
 
 
-def test_se_coordenador_e_supervisor_insistem_uma_pessoa_decide():
-    m = Falso(Parecer=leitura("arrependimento"))
-    s = rodar(m)
-    assert s["destino"] == "pessoa" and s["devolucoes"] == 1 and m.quantas("Triagem") == 2
+def test_supervisor_sozinho_nao_muda_uma_decisao():
+    s = rodar(Falso(Parecer=leitura("arrependimento"), Desempate=FICA))
+    assert s["destino"] == "resposta" and s["proposta"]["regra"] == "R1" and not s.get("devolucoes")
 
 
-@pytest.mark.parametrize("vistos", [(), ("atraso", "arrependimento"), ("defeito", "arrependimento")])
-def test_supervisor_em_duvida_passa_para_uma_pessoa(vistos):
-    s = rodar(Falso(Parecer=leitura(*vistos)))
-    assert s["destino"] == "pessoa" and "não teve certeza" in s["encaminhar"]
+@pytest.mark.parametrize("um, outro, fica", [("defeito", "varios_problemas", "varios_problemas"), ("nao_esta_claro", "atraso", "atraso"), ("arrependimento", "nao_esta_claro", "arrependimento"),
+                                             ("nao_esta_claro", "arrependimento", None), ("defeito", "arrependimento", "defeito"), ("defeito", "dano_do_cliente", None)])
+def test_quando_o_coordenador_nao_tem_certeza(um, outro, fica):
+    assert grafo.desempatar(Falso(Desempate=DUVIDA), "X", MSG, um, outro, "x") == fica
 
 
-@pytest.mark.parametrize("recebeu, destino", [("caneca", "resposta"), ("Monitor com faixa preta", "pessoa"), ("nada", "pessoa")])
-def test_supervisor_que_se_contradiz_nao_aprova(recebeu, destino):
-    m = Falso(Triagem={**PADRAO["Triagem"], "motivo": "produto_errado"}, Regras={"regras": ["R7"]}, Proposta={**BOA, "regra": "R7", "decisao": "trocar", "valor": 0},
-              Parecer={**leitura("produto_errado"), "comprou": "monitor", "recebeu": recebeu})
-    assert rodar(m)["destino"] == destino
+def test_sem_acordo_uma_pessoa_decide():
+    s = rodar(Falso(Parecer=leitura("dano_do_cliente"), Desempate=DUVIDA))
+    assert s["destino"] == "pessoa" and "não chegaram a um acordo" in s["encaminhar"]
+
+
+def test_desempate_nao_conta_de_quem_e_cada_leitura():
+    m = Falso(Parecer=leitura("arrependimento"), Desempate=FICA)
+    rodar(m)
+    um, dois = [d for n, d in m.chamadas if n == "Desempate"]
+    assert "leitura_A:\ndefeito" in um and "leitura_B:\ndefeito" in dois and "supervisor" not in um + dois
+
+
+def ver(motivos, pedido=1042, mensagem="Pedido 1042", **resto):
+    return grafo.contar_problemas(fichas.Parecer(**{**leitura(*motivos), **resto}), mensagem, consultar_pedido(pedido))[0]
+
+
+def test_problema_sem_trecho_na_mensagem_nao_conta():
+    assert ver(["defeito"]) == "defeito" and ver(["defeito"], mensagem="Quero ajuda com o 1042") is None
+    m = Falso(Parecer={**leitura("arrependimento"), "achados": [{"trecho": "mudei de ideia", "causa": "cliente_nao_quer_mais"}]})
+    assert rodar(m)["destino"] == "resposta" and m.quantas("Desempate") == 0
+
+
+def test_so_conta_dois_problemas_se_a_loja_errou_duas_vezes():
+    assert ver(["defeito", "cobranca_duplicada"]) == "varios_problemas"
+    assert ver(["cobranca_duplicada", "arrependimento"]) == "cobranca_duplicada"  # pedir o dinheiro não é outro problema
+    assert ver(["atraso", "produto_incompleto"], 1257) in ("atraso", "produto_incompleto")  # entrega parcial: é o mesmo fato
+
+
+def test_sistema_desmente_o_cancelamento():
+    assert ver(["reembolso_pendente"]) == "arrependimento"
+
+
+@pytest.mark.parametrize("recebeu, visto", [("caneca", "produto_errado"), ("Monitor com faixa preta", None), ("nada", None)])
+def test_supervisor_que_se_contradiz_nao_conta(recebeu, visto):
+    assert ver(["produto_errado"], comprou="monitor", recebeu=recebeu) == visto
+
+
+@pytest.mark.parametrize("texto", ["ped 1042 quebrou", "pedido nº 1042 quebrou", "Pedido: 1042. Quebrou"])
+def test_coordenador_nao_deixa_passar_o_numero(texto):
+    m = Falso(Triagem=[{**PADRAO["Triagem"], "numero_pedido": None}, PADRAO["Triagem"]])
+    assert grafo.triar(m, "X", texto).numero_pedido == 1042
+
+
+def test_motivo_que_o_sistema_desmente_e_refeito():
+    m = Falso(Triagem=[{**PADRAO["Triagem"], "motivo": "reembolso_pendente"}, PADRAO["Triagem"]])
+    assert grafo.triar(m, "X", MSG).motivo == "defeito" and "não combina" in m.chamadas[1][1]
 
 
 def test_valor_com_frete_onde_nao_cabe_e_barrado():
@@ -156,7 +206,7 @@ def test_valor_com_frete_onde_nao_cabe_e_barrado():
 
 
 def test_devolucoes_somam_codigo_e_supervisor():
-    m = Falso(Proposta=[{**BOA, "valor": 9999}, BOA], Parecer=[leitura("arrependimento"), leitura("defeito")])
+    m = Falso(Proposta=[{**BOA, "valor": 9999}, BOA], Parecer=leitura("arrependimento"), Desempate=MUDA, Regras=[{"regras": ["R1"]}, {"regras": ["R3"]}])
     assert rodar(m)["devolucoes"] == 2 and m.quantas("Proposta") == 3
 
 
@@ -183,12 +233,13 @@ def test_so_uma_regra_de_cada_motivo_vale_e_e_a_do_gabarito():
     """As duas contas foram escritas separadas; aqui uma confere a outra em todos os pedidos."""
     for n in _PEDIDOS:
         p = consultar_pedido(n)
-        for motivo in {r["motivo"] for r in REGRAS} - {"qualquer"}:
-            validas = [r["id"] for r in REGRAS if r["motivo"] == motivo and vale(r, p)]
-            if motivo != "cobranca_duplicada" and p["entregue"] == (motivo == "atraso"):
-                assert validas == []
-            else:
-                assert validas == [resposta_certa(motivo, n)["regra"]]
+        for motivo in grafo.NOME:
+            validas = [r["id"] for r in REGRAS if (motivo in r["motivo"] or r["motivo"] == ["qualquer"]) and vale(r, p)]
+            try:
+                certa = [resposta_certa(motivo, n)["regra"]]
+            except (AssertionError, ValueError):  # combinação que a loja não prevê: nenhuma regra vale, e uma pessoa decide
+                certa = []
+            assert validas == certa, (n, motivo)
 
 
 @pytest.mark.parametrize("versao", ["sozinho", "etapas", "equipe"])
@@ -227,8 +278,8 @@ def test_continua_de_onde_parou():
 
 
 def test_busca_traz_as_regras_de_cada_motivo():
-    for motivo in {r["motivo"] for r in REGRAS} - {"qualquer"}:
-        assert {r["id"] for r in REGRAS if r["motivo"] == motivo} <= {r["id"] for r in buscar_regras(motivo)}
+    for motivo in grafo.NOME:
+        assert {r["id"] for r in REGRAS if motivo in r["motivo"]} <= {r["id"] for r in buscar_regras(motivo)}
 
 
 def test_gabarito():
@@ -245,21 +296,36 @@ def test_gabarito():
     assert c("cobranca_duplicada", 1125) == ("R9", 156, "resposta")
     assert c("defeito", 1119) == ("R1", 1890, "pessoa")
     assert c("defeito", None) == ("R0", 0, "resposta")
+    assert c("defeito", 9999) == ("R16", 0, "resposta")
+    assert c("dano_do_cliente", 1042) == ("R11", 0, "resposta")
+    assert c("arrependimento", 1201) == ("R12", 138, "resposta")
+    assert c("arrependimento", 1094) == ("R6", 0, "resposta")
+    assert c("reembolso_pendente", 1219) == ("R13", 235, "resposta")
+    assert c("produto_incompleto", 1257) == c("atraso", 1257) == ("R14", 90, "resposta")
+    assert c("produto_incompleto", 1359) == ("R7", 0, "resposta")
+    assert c("nao_esta_claro", 1141) == ("R15", 0, "resposta")
+    assert c("defeito", 1238) == ("R17", 0, "resposta")
+    assert c("varios_problemas", 1125) == ("R18", 0, "pessoa")
+    assert c("atraso", 1102) == ("R19", 0, "pessoa")
+    assert c("cobranca_duplicada", 1276) == c("cobranca_duplicada", 1283) == ("R10", 0, "resposta")
+    assert c("atraso", 1201) == ("R20", 0, "resposta")
 
 
-@pytest.mark.parametrize("arquivo, anteriores", [("prova60", ["teste10", "dificeis12"]), ("segunda60", ["teste10", "dificeis12", "prova60"])])
+@pytest.mark.parametrize("arquivo, anteriores", [("prova60", ["teste10", "dificeis12"]), ("segunda60", ["teste10", "dificeis12", "prova60"]),
+                                                  ("terceira135", ["teste10", "dificeis12", "prova60", "segunda60", "novas42"]),
+                                                  ("quarta135", ["teste10", "dificeis12", "prova60", "segunda60", "novas42", "terceira135"])])
 def test_provas_bem_montadas(arquivo, anteriores):
     pasta = Path(__file__).parent.parent / "casos"
     prova = json.loads((pasta / f"{arquivo}.json").read_text(encoding="utf-8"))
     antigos = [c for a in anteriores for c in json.loads((pasta / f"{a}.json").read_text(encoding="utf-8"))]
-    assert len({c["id"] for c in prova}) == len({c["mensagem"] for c in prova}) == 60
+    assert len({c["id"] for c in prova}) == len({c["mensagem"] for c in prova}) == int(arquivo[-3:].lstrip("a0"))
     assert not {c["mensagem"] for c in prova} & {c["mensagem"] for c in antigos}
     assert not {c["pedido"] for c in prova if c["pedido"]} & {c["pedido"] for c in antigos}
     for c in prova:
         certa = resposta_certa(c["motivo"], c["pedido"], c["desejo"])
         assert c["pedido"] is None or grafo.numero_na_mensagem(c["pedido"], c["mensagem"])
-        assert (certa["regra"] == "R0") == (consultar_pedido(c["pedido"]) is None)
-        assert certa["regra"] == "R0" or escrever(certa, consultar_pedido(c["pedido"]))
+        assert (certa["regra"] in ("R0", "R16")) == (consultar_pedido(c["pedido"]) is None)
+        assert certa["decisao"] == "encaminhar" or escrever(certa, consultar_pedido(c["pedido"]))
 
 
 def test_contas_da_estatistica():
@@ -292,3 +358,55 @@ def test_tom_da_matriz_so_depende_da_quantidade():
 def test_tipo_de_erro_na_matriz(devia, fez, esperado):
     from estatistica import tipo
     assert tipo(devia, fez) == esperado
+
+
+@pytest.mark.parametrize("campo, dias, motivo, regra", [
+    ("dias_desde_a_entrega", 30, "defeito", "R1"), ("dias_desde_a_entrega", 31, "defeito", "R2"), ("dias_desde_a_entrega", 7, "arrependimento", "R3"),
+    ("dias_desde_a_entrega", 8, "arrependimento", "R4"), ("dias_desde_a_entrega", 30, "produto_incompleto", "R7"), ("dias_desde_a_entrega", 31, "produto_incompleto", "R8"),
+    ("dias_de_atraso", 6, "atraso", "R5"), ("dias_de_atraso", 5, "atraso", "R6"), ("dias_de_atraso", 1, "arrependimento", "R6"), ("dias_de_atraso", 0, "arrependimento", "R12")])
+def test_o_ultimo_dia_do_prazo_ainda_vale(campo, dias, motivo, regra):
+    pedido = {**consultar_pedido(1042), "situacao": "a_caminho" if campo == "dias_de_atraso" else "entregue", campo: dias}
+    assert [r["id"] for r in REGRAS if motivo in r["motivo"] and vale(r, pedido)] == [regra]
+
+
+@pytest.mark.parametrize("versao", ["sozinho", "etapas", "equipe"])
+def test_dinheiro_ja_devolvido_nao_volta_de_novo(versao):
+    """Mesmo que o agente das políticas escolha a regra do defeito, só a R17 chega a quem decide."""
+    nega = {**BOA, "regra": "R17", "decisao": "negar", "valor": 0}
+    m = Falso(Triagem={**PADRAO["Triagem"], "numero_pedido": 1251}, Proposta=nega,
+              Acao=[{"acao": "buscar_regras", "busca": "defeito"}, {"acao": "consultar_pedido", "numero_pedido": 1251}])
+    s = rodar(m, "Pedido 1251 com o salto solto", versao)
+    dados = [d for n, d in m.chamadas if n == "Proposta"][0]
+    assert '"R17"' in dados and '"R1"' not in dados
+    assert s["destino"] == "resposta" and "já foi devolvido em 13/03/2026" in s["carta"]
+
+
+@pytest.mark.parametrize("versao", ["etapas", "equipe"])
+@pytest.mark.parametrize("motivo, pedido, regra", [("atraso", 1102, "R19"), ("varios_problemas", 1102, "R18")])
+def test_regra_que_encaminha_leva_a_uma_pessoa(versao, motivo, pedido, regra):
+    m = Falso(Triagem={**PADRAO["Triagem"], "numero_pedido": pedido, "motivo": motivo}, Regras={"regras": [regra]},
+              Proposta={**BOA, "regra": regra, "decisao": "encaminhar", "valor": 0}, Parecer=leitura(*(["atraso"] if motivo == "atraso" else ["defeito", "atraso"])))
+    s = rodar(m, f"Pedido {pedido}", versao)
+    assert s["destino"] == "pessoa" and s["encaminhar"].startswith(f"regra {regra}") and s["carta"] == PARA_PESSOA and not s.get("devolucoes")
+    assert m.quantas("Parecer") == (versao == "equipe" and regra == "R18")  # a R19 depende só do sistema
+
+
+def test_quem_conta_que_derrubou_tem_um_problema_so():
+    m = Falso(Triagem={**PADRAO["Triagem"], "motivo": "dano_do_cliente"}, Regras={"regras": ["R11"]}, Proposta={**BOA, "regra": "R11", "decisao": "negar", "valor": 0},
+              Parecer=leitura("dano_do_cliente", "defeito"))
+    s = rodar(m)
+    assert s["destino"] == "resposta" and "depois da entrega" in s["carta"]
+
+
+@pytest.mark.parametrize("votos", [MUDA, DUVIDA])
+def test_dois_problemas_de_verdade_vao_para_uma_pessoa(votos):
+    s = rodar(Falso(Parecer=leitura("defeito", "cobranca_duplicada"), Desempate=votos, Regras=[{"regras": ["R1"]}, {"regras": ["R18"]}],
+                    Proposta=[BOA, {**BOA, "regra": "R18", "decisao": "encaminhar", "valor": 0}]))
+    assert s["destino"] == "pessoa" and s["encaminhar"].startswith("regra R18")
+
+
+def test_exemplos_cobrem_todas_as_regras():
+    pasta = Path(__file__).parent.parent / "casos"
+    casos = [c for a in ("teste10", "dificeis12", "prova60", "segunda60", "novas42") for c in json.loads((pasta / f"{a}.json").read_text(encoding="utf-8"))]
+    usadas = [resposta_certa(c["motivo"], c["pedido"], c["desejo"])["regra"] for c in casos]
+    assert set(usadas) == {r["id"] for r in REGRAS}

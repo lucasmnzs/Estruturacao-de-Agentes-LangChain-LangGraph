@@ -1,0 +1,406 @@
+caso,versao,acertou,segundos,devia,fez
+X001,Um agente só,0,16.5,negar,reembolsar
+X002,Um agente só,0,8.9,negar,reembolsar
+X003,Um agente só,0,3.5,pedir_informacao,pessoa
+X004,Um agente só,0,8.4,pessoa,pessoa
+X005,Um agente só,1,8.4,pessoa,pessoa
+X006,Um agente só,0,18.8,trocar,pessoa
+X007,Um agente só,0,9.6,pedir_informacao,pedir_informacao
+X008,Um agente só,1,7.7,reembolsar,reembolsar
+X009,Um agente só,1,7.7,negar,negar
+X010,Um agente só,0,8.0,negar,reembolsar
+X011,Um agente só,0,16.2,reembolsar,reembolsar
+X012,Um agente só,1,7.7,trocar,trocar
+X013,Um agente só,1,11.0,reembolsar,reembolsar
+X014,Um agente só,0,7.1,negar,trocar
+X015,Um agente só,1,8.1,reembolsar,reembolsar
+X016,Um agente só,1,17.4,pessoa,pessoa
+X017,Um agente só,1,7.5,negar,negar
+X018,Um agente só,0,11.5,reembolsar,pessoa
+X019,Um agente só,1,7.9,reembolsar,reembolsar
+X020,Um agente só,1,13.7,trocar,trocar
+X021,Um agente só,0,20.1,reembolsar,reembolsar
+X022,Um agente só,0,8.1,negar,trocar
+X023,Um agente só,0,7.3,reembolsar,reembolsar
+X024,Um agente só,1,8.0,negar,negar
+X025,Um agente só,0,7.1,negar,reembolsar
+X026,Um agente só,0,17.8,negar,pessoa
+X027,Um agente só,0,8.1,trocar,pessoa
+X028,Um agente só,1,10.1,reembolsar,reembolsar
+X029,Um agente só,1,10.0,reembolsar,reembolsar
+X030,Um agente só,1,11.0,reembolsar,reembolsar
+X031,Um agente só,1,16.9,negar,negar
+X032,Um agente só,1,7.8,pessoa,pessoa
+X033,Um agente só,1,8.5,negar,negar
+X034,Um agente só,0,6.8,negar,reembolsar
+X035,Um agente só,0,7.1,pedir_informacao,reembolsar
+X036,Um agente só,1,19.5,reembolsar,reembolsar
+X037,Um agente só,0,3.6,pedir_informacao,pessoa
+X038,Um agente só,0,13.4,pessoa,reembolsar
+X039,Um agente só,0,8.6,trocar,pessoa
+X040,Um agente só,1,7.7,reembolsar,reembolsar
+X041,Um agente só,0,17.2,negar,reembolsar
+X042,Um agente só,0,6.8,negar,reembolsar
+X043,Um agente só,1,9.1,negar,negar
+X044,Um agente só,0,11.0,pessoa,pessoa
+X045,Um agente só,0,7.7,reembolsar,reembolsar
+X046,Um agente só,0,16.0,pessoa,pessoa
+X047,Um agente só,1,10.7,pessoa,pessoa
+X048,Um agente só,0,10.6,pedir_informacao,pedir_informacao
+X049,Um agente só,0,7.0,trocar,trocar
+X050,Um agente só,0,7.1,pedir_informacao,pedir_informacao
+X051,Um agente só,0,15.6,pessoa,pessoa
+X052,Um agente só,0,11.1,reembolsar,trocar
+X053,Um agente só,0,7.9,trocar,reembolsar
+X054,Um agente só,1,9.3,pessoa,pessoa
+X055,Um agente só,1,13.4,trocar,trocar
+X056,Um agente só,1,17.1,reembolsar,reembolsar
+X057,Um agente só,1,7.5,trocar,trocar
+X058,Um agente só,0,7.2,reembolsar,reembolsar
+X059,Um agente só,0,13.5,negar,trocar
+X060,Um agente só,0,11.0,trocar,negar
+X061,Um agente só,1,21.7,pessoa,pessoa
+X062,Um agente só,1,7.9,negar,negar
+X063,Um agente só,0,7.5,reembolsar,reembolsar
+X064,Um agente só,1,7.9,negar,negar
+X065,Um agente só,0,7.5,pessoa,pessoa
+X066,Um agente só,1,16.2,trocar,trocar
+X067,Um agente só,0,12.9,negar,negar
+X068,Um agente só,0,14.0,pessoa,pessoa
+X069,Um agente só,0,7.9,pessoa,trocar
+X070,Um agente só,0,7.1,negar,reembolsar
+X071,Um agente só,1,16.9,negar,negar
+X072,Um agente só,0,11.0,pessoa,reembolsar
+X073,Um agente só,0,7.4,pessoa,pessoa
+X074,Um agente só,1,11.9,negar,negar
+X075,Um agente só,1,7.0,trocar,trocar
+X076,Um agente só,1,21.8,trocar,trocar
+X077,Um agente só,0,6.9,trocar,trocar
+X078,Um agente só,1,13.9,pessoa,pessoa
+X079,Um agente só,0,3.3,pedir_informacao,pessoa
+X080,Um agente só,0,9.5,reembolsar,trocar
+X081,Um agente só,1,16.6,negar,negar
+X082,Um agente só,1,7.1,reembolsar,reembolsar
+X083,Um agente só,0,14.1,negar,negar
+X084,Um agente só,1,7.7,negar,negar
+X085,Um agente só,0,8.1,negar,reembolsar
+X086,Um agente só,1,17.1,negar,negar
+X087,Um agente só,1,11.3,reembolsar,reembolsar
+X088,Um agente só,0,10.4,pedir_informacao,pessoa
+X089,Um agente só,0,14.3,negar,pessoa
+X090,Um agente só,1,11.2,reembolsar,reembolsar
+X091,Um agente só,1,19.0,reembolsar,reembolsar
+X092,Um agente só,0,7.0,negar,trocar
+X093,Um agente só,0,8.2,negar,reembolsar
+X094,Um agente só,0,7.3,negar,trocar
+X095,Um agente só,0,7.4,trocar,trocar
+X096,Um agente só,0,16.8,trocar,trocar
+X097,Um agente só,0,7.1,negar,reembolsar
+X098,Um agente só,0,8.8,pessoa,pessoa
+X099,Um agente só,1,12.7,reembolsar,reembolsar
+X100,Um agente só,0,13.7,negar,trocar
+X101,Um agente só,0,13.0,pedir_informacao,pessoa
+X102,Um agente só,1,7.8,pessoa,pessoa
+X103,Um agente só,0,9.9,pedir_informacao,negar
+X104,Um agente só,0,12.5,pessoa,pessoa
+X105,Um agente só,0,7.9,reembolsar,pessoa
+X106,Um agente só,0,15.6,reembolsar,reembolsar
+X107,Um agente só,0,7.3,negar,reembolsar
+X108,Um agente só,1,9.4,reembolsar,reembolsar
+X109,Um agente só,0,10.8,negar,trocar
+X110,Um agente só,1,7.6,negar,negar
+X111,Um agente só,0,15.6,negar,trocar
+X112,Um agente só,1,7.4,negar,negar
+X113,Um agente só,0,10.3,pedir_informacao,reembolsar
+X114,Um agente só,1,10.5,pessoa,pessoa
+X115,Um agente só,0,15.5,negar,reembolsar
+X116,Um agente só,0,15.3,trocar,pessoa
+X117,Um agente só,0,7.4,negar,trocar
+X118,Um agente só,1,7.7,reembolsar,reembolsar
+X119,Um agente só,0,12.7,pedir_informacao,negar
+X120,Um agente só,0,7.5,pessoa,pessoa
+X121,Um agente só,0,20.8,negar,reembolsar
+X122,Um agente só,0,6.3,pedir_informacao,trocar
+X123,Um agente só,1,9.2,pessoa,pessoa
+X124,Um agente só,1,7.7,reembolsar,reembolsar
+X125,Um agente só,1,7.8,reembolsar,reembolsar
+X126,Um agente só,0,16.9,negar,trocar
+X127,Um agente só,1,7.7,trocar,trocar
+X128,Um agente só,0,14.1,reembolsar,trocar
+X129,Um agente só,1,12.3,pessoa,pessoa
+X130,Um agente só,0,7.9,reembolsar,reembolsar
+X131,Um agente só,1,17.4,pessoa,pessoa
+X132,Um agente só,0,6.9,pessoa,pessoa
+X133,Um agente só,1,7.5,negar,negar
+X134,Um agente só,0,9.6,pedir_informacao,pessoa
+X135,Um agente só,1,7.6,negar,negar
+X001,Etapas fixas,1,33.9,negar,negar
+X002,Etapas fixas,0,23.4,negar,pedir_informacao
+X003,Etapas fixas,1,5.3,pedir_informacao,pedir_informacao
+X004,Etapas fixas,0,23.3,pessoa,reembolsar
+X005,Etapas fixas,0,22.1,pessoa,trocar
+X006,Etapas fixas,1,35.1,trocar,trocar
+X007,Etapas fixas,1,4.7,pedir_informacao,pedir_informacao
+X008,Etapas fixas,1,20.1,reembolsar,reembolsar
+X009,Etapas fixas,1,21.8,negar,negar
+X010,Etapas fixas,1,25.1,negar,negar
+X011,Etapas fixas,1,34.1,reembolsar,reembolsar
+X012,Etapas fixas,0,21.2,trocar,reembolsar
+X013,Etapas fixas,1,19.4,reembolsar,reembolsar
+X014,Etapas fixas,1,18.5,negar,negar
+X015,Etapas fixas,1,24.6,reembolsar,reembolsar
+X016,Etapas fixas,1,37.5,pessoa,pessoa
+X017,Etapas fixas,1,19.2,negar,negar
+X018,Etapas fixas,1,17.6,reembolsar,reembolsar
+X019,Etapas fixas,1,19.6,reembolsar,reembolsar
+X020,Etapas fixas,1,23.3,trocar,trocar
+X021,Etapas fixas,0,26.1,reembolsar,pessoa
+X022,Etapas fixas,1,22.7,negar,negar
+X023,Etapas fixas,1,22.5,reembolsar,reembolsar
+X024,Etapas fixas,1,23.2,negar,negar
+X025,Etapas fixas,1,16.6,negar,negar
+X026,Etapas fixas,1,36.7,negar,negar
+X027,Etapas fixas,1,18.9,trocar,trocar
+X028,Etapas fixas,0,24.2,reembolsar,pessoa
+X029,Etapas fixas,0,12.8,reembolsar,pessoa
+X030,Etapas fixas,1,23.5,reembolsar,reembolsar
+X031,Etapas fixas,1,31.6,negar,negar
+X032,Etapas fixas,1,19.4,pessoa,pessoa
+X033,Etapas fixas,1,19.7,negar,negar
+X034,Etapas fixas,1,22.1,negar,negar
+X035,Etapas fixas,1,20.4,pedir_informacao,pedir_informacao
+X036,Etapas fixas,1,34.5,reembolsar,reembolsar
+X037,Etapas fixas,1,6.3,pedir_informacao,pedir_informacao
+X038,Etapas fixas,1,23.2,pessoa,pessoa
+X039,Etapas fixas,1,24.7,trocar,trocar
+X040,Etapas fixas,0,23.5,reembolsar,pessoa
+X041,Etapas fixas,1,31.5,negar,negar
+X042,Etapas fixas,1,16.3,negar,negar
+X043,Etapas fixas,1,21.4,negar,negar
+X044,Etapas fixas,1,21.4,pessoa,pessoa
+X045,Etapas fixas,1,19.3,reembolsar,reembolsar
+X046,Etapas fixas,1,38.0,pessoa,pessoa
+X047,Etapas fixas,1,25.0,pessoa,pessoa
+X048,Etapas fixas,1,5.6,pedir_informacao,pedir_informacao
+X049,Etapas fixas,1,20.9,trocar,trocar
+X050,Etapas fixas,1,4.7,pedir_informacao,pedir_informacao
+X051,Etapas fixas,1,34.2,pessoa,pessoa
+X052,Etapas fixas,1,22.7,reembolsar,reembolsar
+X053,Etapas fixas,1,18.0,trocar,trocar
+X054,Etapas fixas,1,23.9,pessoa,pessoa
+X055,Etapas fixas,1,25.7,trocar,trocar
+X056,Etapas fixas,1,36.0,reembolsar,reembolsar
+X057,Etapas fixas,1,25.1,trocar,trocar
+X058,Etapas fixas,1,23.2,reembolsar,reembolsar
+X059,Etapas fixas,0,20.6,negar,trocar
+X060,Etapas fixas,1,19.9,trocar,trocar
+X061,Etapas fixas,1,39.6,pessoa,pessoa
+X062,Etapas fixas,1,23.1,negar,negar
+X063,Etapas fixas,0,22.7,reembolsar,pedir_informacao
+X064,Etapas fixas,1,18.9,negar,negar
+X065,Etapas fixas,0,24.4,pessoa,pessoa
+X066,Etapas fixas,0,33.4,trocar,pessoa
+X067,Etapas fixas,1,20.7,negar,negar
+X068,Etapas fixas,1,23.4,pessoa,pessoa
+X069,Etapas fixas,0,27.7,pessoa,trocar
+X070,Etapas fixas,1,26.8,negar,negar
+X071,Etapas fixas,1,30.1,negar,negar
+X072,Etapas fixas,1,24.4,pessoa,pessoa
+X073,Etapas fixas,0,22.0,pessoa,pessoa
+X074,Etapas fixas,1,25.8,negar,negar
+X075,Etapas fixas,1,18.5,trocar,trocar
+X076,Etapas fixas,1,35.1,trocar,trocar
+X077,Etapas fixas,1,19.2,trocar,trocar
+X078,Etapas fixas,0,25.1,pessoa,pessoa
+X079,Etapas fixas,1,3.9,pedir_informacao,pedir_informacao
+X080,Etapas fixas,1,20.9,reembolsar,reembolsar
+X081,Etapas fixas,1,28.1,negar,negar
+X082,Etapas fixas,1,27.0,reembolsar,reembolsar
+X083,Etapas fixas,1,25.6,negar,negar
+X084,Etapas fixas,1,20.1,negar,negar
+X085,Etapas fixas,0,21.1,negar,pessoa
+X086,Etapas fixas,1,39.3,negar,negar
+X087,Etapas fixas,1,19.3,reembolsar,reembolsar
+X088,Etapas fixas,0,15.1,pedir_informacao,pessoa
+X089,Etapas fixas,1,21.0,negar,negar
+X090,Etapas fixas,1,23.0,reembolsar,reembolsar
+X091,Etapas fixas,1,37.9,reembolsar,reembolsar
+X092,Etapas fixas,1,23.0,negar,negar
+X093,Etapas fixas,1,21.9,negar,negar
+X094,Etapas fixas,1,16.7,negar,negar
+X095,Etapas fixas,1,24.7,trocar,trocar
+X096,Etapas fixas,1,36.8,trocar,trocar
+X097,Etapas fixas,0,23.6,negar,pedir_informacao
+X098,Etapas fixas,1,21.7,pessoa,pessoa
+X099,Etapas fixas,1,22.6,reembolsar,reembolsar
+X100,Etapas fixas,1,23.3,negar,negar
+X101,Etapas fixas,1,14.7,pedir_informacao,pedir_informacao
+X102,Etapas fixas,0,21.4,pessoa,pessoa
+X103,Etapas fixas,1,17.1,pedir_informacao,pedir_informacao
+X104,Etapas fixas,0,21.1,pessoa,pessoa
+X105,Etapas fixas,1,24.2,reembolsar,reembolsar
+X106,Etapas fixas,1,32.7,reembolsar,reembolsar
+X107,Etapas fixas,1,17.9,negar,negar
+X108,Etapas fixas,1,19.7,reembolsar,reembolsar
+X109,Etapas fixas,1,24.7,negar,negar
+X110,Etapas fixas,1,19.4,negar,negar
+X111,Etapas fixas,1,34.0,negar,negar
+X112,Etapas fixas,1,18.8,negar,negar
+X113,Etapas fixas,1,16.4,pedir_informacao,pedir_informacao
+X114,Etapas fixas,1,22.7,pessoa,pessoa
+X115,Etapas fixas,1,22.1,negar,negar
+X116,Etapas fixas,0,34.2,trocar,reembolsar
+X117,Etapas fixas,1,23.7,negar,negar
+X118,Etapas fixas,0,20.0,reembolsar,reembolsar
+X119,Etapas fixas,0,23.1,pedir_informacao,pessoa
+X120,Etapas fixas,1,23.8,pessoa,pessoa
+X121,Etapas fixas,0,35.7,negar,reembolsar
+X122,Etapas fixas,0,20.9,pedir_informacao,negar
+X123,Etapas fixas,1,21.5,pessoa,pessoa
+X124,Etapas fixas,1,25.7,reembolsar,reembolsar
+X125,Etapas fixas,1,22.6,reembolsar,reembolsar
+X126,Etapas fixas,1,31.7,negar,negar
+X127,Etapas fixas,0,20.5,trocar,reembolsar
+X128,Etapas fixas,1,24.8,reembolsar,reembolsar
+X129,Etapas fixas,0,24.8,pessoa,pessoa
+X130,Etapas fixas,1,22.6,reembolsar,reembolsar
+X131,Etapas fixas,0,34.8,pessoa,pessoa
+X132,Etapas fixas,1,19.3,pessoa,pessoa
+X133,Etapas fixas,1,18.0,negar,negar
+X134,Etapas fixas,1,6.8,pedir_informacao,pedir_informacao
+X135,Etapas fixas,1,20.3,negar,negar
+X001,Equipe completa,1,49.7,negar,negar
+X002,Equipe completa,0,35.3,negar,pedir_informacao
+X003,Equipe completa,1,5.2,pedir_informacao,pedir_informacao
+X004,Equipe completa,1,50.1,pessoa,pessoa
+X005,Equipe completa,0,33.6,pessoa,pessoa
+X006,Equipe completa,1,45.7,trocar,trocar
+X007,Equipe completa,1,4.7,pedir_informacao,pedir_informacao
+X008,Equipe completa,1,20.0,reembolsar,reembolsar
+X009,Equipe completa,1,27.6,negar,negar
+X010,Equipe completa,0,57.4,negar,pessoa
+X011,Equipe completa,1,45.0,reembolsar,reembolsar
+X012,Equipe completa,0,39.9,trocar,reembolsar
+X013,Equipe completa,1,25.0,reembolsar,reembolsar
+X014,Equipe completa,1,24.6,negar,negar
+X015,Equipe completa,1,30.8,reembolsar,reembolsar
+X016,Equipe completa,1,48.7,pessoa,pessoa
+X017,Equipe completa,1,25.0,negar,negar
+X018,Equipe completa,1,31.1,reembolsar,reembolsar
+X019,Equipe completa,1,19.7,reembolsar,reembolsar
+X020,Equipe completa,1,29.5,trocar,trocar
+X021,Equipe completa,0,25.9,reembolsar,pessoa
+X022,Equipe completa,1,34.2,negar,negar
+X023,Equipe completa,1,29.2,reembolsar,reembolsar
+X024,Equipe completa,1,23.3,negar,negar
+X025,Equipe completa,1,22.1,negar,negar
+X026,Equipe completa,1,49.4,negar,negar
+X027,Equipe completa,1,25.3,trocar,trocar
+X028,Equipe completa,0,31.2,reembolsar,pessoa
+X029,Equipe completa,0,12.7,reembolsar,pessoa
+X030,Equipe completa,1,29.4,reembolsar,reembolsar
+X031,Equipe completa,1,41.9,negar,negar
+X032,Equipe completa,1,27.2,pessoa,pessoa
+X033,Equipe completa,1,26.6,negar,negar
+X034,Equipe completa,1,36.3,negar,negar
+X035,Equipe completa,1,27.7,pedir_informacao,pedir_informacao
+X036,Equipe completa,1,44.5,reembolsar,reembolsar
+X037,Equipe completa,1,6.3,pedir_informacao,pedir_informacao
+X038,Equipe completa,1,30.6,pessoa,pessoa
+X039,Equipe completa,1,31.9,trocar,trocar
+X040,Equipe completa,0,38.5,reembolsar,pessoa
+X041,Equipe completa,1,43.4,negar,negar
+X042,Equipe completa,1,21.7,negar,negar
+X043,Equipe completa,1,21.4,negar,negar
+X044,Equipe completa,1,39.6,pessoa,pessoa
+X045,Equipe completa,1,26.3,reembolsar,reembolsar
+X046,Equipe completa,1,51.4,pessoa,pessoa
+X047,Equipe completa,1,31.1,pessoa,pessoa
+X048,Equipe completa,1,5.8,pedir_informacao,pedir_informacao
+X049,Equipe completa,1,26.5,trocar,trocar
+X050,Equipe completa,1,4.7,pedir_informacao,pedir_informacao
+X051,Equipe completa,0,71.5,pessoa,negar
+X052,Equipe completa,1,31.9,reembolsar,reembolsar
+X053,Equipe completa,1,27.1,trocar,trocar
+X054,Equipe completa,1,24.7,pessoa,pessoa
+X055,Equipe completa,1,34.2,trocar,trocar
+X056,Equipe completa,1,36.9,reembolsar,reembolsar
+X057,Equipe completa,1,39.3,trocar,trocar
+X058,Equipe completa,1,31.4,reembolsar,reembolsar
+X059,Equipe completa,1,45.4,negar,negar
+X060,Equipe completa,1,26.8,trocar,trocar
+X061,Equipe completa,1,50.2,pessoa,pessoa
+X062,Equipe completa,1,29.2,negar,negar
+X063,Equipe completa,1,56.5,reembolsar,reembolsar
+X064,Equipe completa,1,19.7,negar,negar
+X065,Equipe completa,1,29.3,pessoa,pessoa
+X066,Equipe completa,1,54.7,trocar,trocar
+X067,Equipe completa,1,29.5,negar,negar
+X068,Equipe completa,1,23.9,pessoa,pessoa
+X069,Equipe completa,0,38.0,pessoa,trocar
+X070,Equipe completa,1,32.9,negar,negar
+X071,Equipe completa,1,40.7,negar,negar
+X072,Equipe completa,1,31.2,pessoa,pessoa
+X073,Equipe completa,0,37.4,pessoa,pessoa
+X074,Equipe completa,1,33.1,negar,negar
+X075,Equipe completa,1,26.2,trocar,trocar
+X076,Equipe completa,1,46.9,trocar,trocar
+X077,Equipe completa,1,29.6,trocar,trocar
+X078,Equipe completa,0,45.2,pessoa,pessoa
+X079,Equipe completa,1,4.0,pedir_informacao,pedir_informacao
+X080,Equipe completa,1,28.1,reembolsar,reembolsar
+X081,Equipe completa,1,42.0,negar,negar
+X082,Equipe completa,1,34.1,reembolsar,reembolsar
+X083,Equipe completa,1,34.5,negar,negar
+X084,Equipe completa,1,20.8,negar,negar
+X085,Equipe completa,0,29.2,negar,pessoa
+X086,Equipe completa,1,47.8,negar,negar
+X087,Equipe completa,1,25.6,reembolsar,reembolsar
+X088,Equipe completa,1,33.6,pedir_informacao,pedir_informacao
+X089,Equipe completa,1,28.5,negar,negar
+X090,Equipe completa,1,30.7,reembolsar,reembolsar
+X091,Equipe completa,1,55.7,reembolsar,pessoa
+X092,Equipe completa,1,28.0,negar,negar
+X093,Equipe completa,1,28.7,negar,negar
+X094,Equipe completa,1,24.1,negar,negar
+X095,Equipe completa,1,31.0,trocar,trocar
+X096,Equipe completa,1,48.6,trocar,trocar
+X097,Equipe completa,0,40.0,negar,pedir_informacao
+X098,Equipe completa,1,29.1,pessoa,pessoa
+X099,Equipe completa,1,28.4,reembolsar,reembolsar
+X100,Equipe completa,1,32.7,negar,negar
+X101,Equipe completa,1,14.3,pedir_informacao,pedir_informacao
+X102,Equipe completa,1,28.4,pessoa,pessoa
+X103,Equipe completa,1,26.7,pedir_informacao,pedir_informacao
+X104,Equipe completa,1,34.9,pessoa,pessoa
+X105,Equipe completa,1,30.0,reembolsar,reembolsar
+X106,Equipe completa,1,41.6,reembolsar,reembolsar
+X107,Equipe completa,1,24.2,negar,negar
+X108,Equipe completa,1,25.8,reembolsar,reembolsar
+X109,Equipe completa,1,30.8,negar,negar
+X110,Equipe completa,1,24.7,negar,negar
+X111,Equipe completa,1,43.5,negar,negar
+X112,Equipe completa,1,18.4,negar,negar
+X113,Equipe completa,1,22.3,pedir_informacao,pedir_informacao
+X114,Equipe completa,1,22.1,pessoa,pessoa
+X115,Equipe completa,1,30.3,negar,negar
+X116,Equipe completa,0,44.9,trocar,reembolsar
+X117,Equipe completa,1,32.7,negar,negar
+X118,Equipe completa,1,24.8,reembolsar,reembolsar
+X119,Equipe completa,1,44.7,pedir_informacao,pedir_informacao
+X120,Equipe completa,1,39.2,pessoa,pessoa
+X121,Equipe completa,0,46.5,negar,reembolsar
+X122,Equipe completa,0,25.8,pedir_informacao,negar
+X123,Equipe completa,1,20.9,pessoa,pessoa
+X124,Equipe completa,1,30.5,reembolsar,reembolsar
+X125,Equipe completa,1,27.5,reembolsar,reembolsar
+X126,Equipe completa,1,42.4,negar,negar
+X127,Equipe completa,0,25.7,trocar,reembolsar
+X128,Equipe completa,1,31.7,reembolsar,reembolsar
+X129,Equipe completa,0,41.0,pessoa,pessoa
+X130,Equipe completa,0,53.4,reembolsar,pessoa
+X131,Equipe completa,1,39.2,pessoa,pessoa
+X132,Equipe completa,1,29.3,pessoa,pessoa
+X133,Equipe completa,1,22.9,negar,negar
+X134,Equipe completa,1,6.6,pedir_informacao,pedir_informacao
+X135,Equipe completa,1,19.8,negar,negar

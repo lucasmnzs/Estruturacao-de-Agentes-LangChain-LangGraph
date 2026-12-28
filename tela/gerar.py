@@ -8,12 +8,13 @@ import sys
 from pathlib import Path
 from statistics import median
 
+from equipe.grafo import NOME
 from loja.dados import REGRA, consultar_pedido, vale
 
 RAIZ = Path(__file__).parent.parent
 SAIDA = RAIZ / "loja-animada.html"
-MOTIVO = {"defeito": "defeito", "arrependimento": "desistência", "atraso": "atraso", "produto_errado": "produto errado",
-          "cobranca_duplicada": "cobrança duplicada"}
+MOTIVO = {**NOME, "arrependimento": "desistência"}
+DECISAO = {"pedir_informacao": "pedir mais informação", "encaminhar": "passar para uma pessoa"}
 VEREDITO = {"aprovar": "Aprovou.", "devolver": "Devolveu.", "pessoa": "Passou para uma pessoa."}
 
 
@@ -32,7 +33,9 @@ def contar(agente, f, pedido):
         fora = [r for r in f["regras"] if pedido and not vale(REGRA[r], pedido)]
         return f"Separou {', '.join(f['regras'])}." + (f" O código descartou {', '.join(fora)} pelos números." if fora else "")
     if agente == "atendente":
-        return f"Propôs {f['decisao'].replace('_', ' ')}" + (f" {reais(f['valor'])}" if f["valor"] else "") + f", pela regra {f['regra']}."
+        return f"Propôs {DECISAO.get(f['decisao'], f['decisao'])}" + (f" {reais(f['valor'])}" if f["valor"] else "") + f", pela regra {f['regra']}."
+    if agente == "desempate":
+        return f"Desempatou: {f['por_que']}"
     if "veredito" in f:  # a primeira versão do supervisor
         return f"{VEREDITO[f['veredito']]} {f['analise']}"
     return f"Releu a mensagem: {f['problema']}"
@@ -44,16 +47,26 @@ def montar(linhas, notas):
         c = casos.setdefault(l["caso"], {"id": l["caso"], "mensagem": "", "passos": []})
         agente, passos = l["agente"], c["passos"]
         if agente == "coordenador":
-            c["mensagem"] = l["entrada"].removeprefix("mensagem:\n").split("\n\nobservacao_do_supervisor")[0].split("\n\nSua entrega anterior")[0]
+            c["mensagem"] = l["entrada"].removeprefix("mensagem:\n").split("\n\nobservacao_do_supervisor")[0].split("\n\nSua entrega anterior")[0].split("\n\nsistema:")[0]
             if not l["erro"]:
                 c["pedido"] = consultar_pedido(json.loads(l["saida"])["numero_pedido"])
         if agente == "final":
+            if passos and passos[-1]["agente"] == "atendente" and not passos[-1]["erro"]:  # pedir informação e chamar uma pessoa não passam pelo supervisor
+                passos.append({"agente": "checagem", "texto": "Regra, decisão e valor combinam."})
             passos.append({"agente": "final", "destino": l["destino"], "motivo": l["motivo"], "carta": l.get("carta")})
         elif l.get("devolveu"):
             if agente == "checagem":
                 passos.append({"agente": agente, "devolveu": True, "texto": l["devolveu"]})
             else:  # o supervisor já apareceu na linha anterior
-                passos[-1].update(devolveu=True, texto=l["devolveu"])
+                next(p for p in reversed(passos) if p["agente"] == "supervisor").update(devolveu=True, texto=l["devolveu"])
+        elif agente == "desempate":  # é o coordenador, que responde duas vezes com a ordem trocada: na tela, um passo só
+            if l["erro"]:
+                continue
+            if passos[-1].get("desempate"):
+                passos[-1]["segundos"] += l["segundos"]
+            else:
+                passos[-1]["devolveu"] = True
+                passos.append({"agente": "coordenador", "desempate": True, "segundos": l["segundos"], "texto": contar(agente, json.loads(l["saida"]), None), "erro": False})
         else:
             if agente == "supervisor":  # só chega nele o que a checagem aprovou
                 passos.append({"agente": "checagem", "texto": "Regra, decisão e valor combinam."})
@@ -79,7 +92,7 @@ def prova():
         erradas = sum(not c["decisao_certa"] and c["destino"] == "resposta" for c in casos)
         linhas.append([nome, f"{sum(c['decisao_certa'] for c in casos)} de {len(casos)}", str(erradas),
                        f"{median(c['segundos'] for c in casos):.1f} s".replace(".", ",")])
-    return {"legenda": f"Segunda prova, com {len(casos)} casos novos e mais difíceis. O tempo é a mediana.", "linhas": linhas}
+    return {"legenda": f"Quarta prova, com {len(casos)} casos novos e 21 regras. O tempo é a mediana.", "linhas": linhas}
 
 
 def principal(arquivos):
