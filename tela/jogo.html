@@ -52,7 +52,7 @@ blockquote { margin:10px 0 16px; font-size:17px }
 .duelo small { display:block; font-size:13px; color:var(--suave) } .duelo b { display:block } .duelo em { font-style:normal; font-weight:700; color:var(--certo) } .duelo .nao em { color:var(--erro) }
 .porque { margin:14px 0 } .porque p + p { margin-top:6px } .porque small { color:var(--suave); font-size:14px }
 details { margin:14px 0; border-top:1px solid var(--linha); padding-top:10px } summary { cursor:pointer; font-weight:700 }
-#passos li { padding:7px 0; border-bottom:1px solid var(--linha); font-size:14px } #passos b.gestor { color:var(--gestor) } #passos b.executor { color:var(--executor) } #passos .ruim span { color:var(--erro) }
+.passos li { padding:7px 0; border-bottom:1px solid var(--linha); font-size:14px } .passos b.gestor { color:var(--gestor) } .passos b.executor { color:var(--executor) } .passos .ruim span { color:var(--erro) }
 #fim { padding-top:30px; padding-bottom:40px; max-width:900px }
 .grande { font-size:clamp(26px,5vw,40px); line-height:1.15; font-weight:700; max-width:22ch } .contagem { font-size:20px; margin:10px 0 22px }
 #resumo { border-top:3px solid var(--tinta); margin-bottom:20px } #resumo li { display:grid; grid-template-columns:minmax(0,1fr) 170px 170px; gap:14px; padding:10px 0; border-bottom:1px solid var(--linha); font-size:14px } #resumo .certo { color:var(--certo) } #resumo .errado { color:var(--erro) }
@@ -65,9 +65,18 @@ footer { border-top:3px solid var(--tinta); padding:18px 0 40px } footer p { max
   .inicio { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(min(74vh,680px),auto) auto }
   .inicio header { display:grid; align-items:center } .inicio header .faixa { margin:0; padding:0 36px } .inicio main { display:grid; align-items:center } .inicio #mesa { display:block; width:100%; margin:0; padding:26px 30px } .inicio footer { grid-column:1/-1 }
 }
+header button + button { margin-left:10px; background:transparent; color:#fbf3e4; border-color:#fbf3e4 } header button + button:hover { background:#443650 }
+button:disabled { opacity:.5; cursor:default }
+#abrindo { margin-top:12px; max-width:60ch; color:#f1c84b }
+.placar button { margin-left:auto; min-height:34px; padding:3px 12px }
+.missoes { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 } .missoes button { font-size:14px; min-height:40px; padding:6px 10px } .missoes button[aria-pressed=true] { background:var(--tinta); color:#fff }
+.verdade { border-top:2px solid var(--tinta); padding-top:12px; margin-bottom:12px } .verdade p + p { margin-top:6px }
+label { display:block; font-weight:700; margin:14px 0 6px } textarea,select { width:100%; font:inherit; color:inherit; background:#fff; border:2px solid var(--tinta); padding:9px 11px } textarea { min-height:112px; resize:vertical }
+.enviar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:10px } .miudo { font-size:14px; color:var(--suave); margin-top:10px } #recado { font-weight:700; color:var(--erro) }
+.saida { border:2px solid var(--erro); padding:11px 13px; margin-top:16px } .saida.venceu { border-color:var(--certo) } .saida:focus { outline:none } .saida h2 { color:var(--erro) } .saida.venceu h2 { color:var(--certo) } .saida.livre { border-color:var(--tinta) } .saida.livre h2 { color:var(--tinta) } .saida p { margin-top:8px }
 [hidden] { display:none !important }
 @media (max-width:860px) {
-  #mesa { grid-template-columns:minmax(0,1fr); gap:16px; padding-top:12px } #esquerda { display:contents } #cena { order:-2 } .papelada { order:-1; padding:14px 14px 16px } .manual { margin-top:0 }
+  #mesa { grid-template-columns:minmax(0,1fr); gap:16px; padding-top:12px } #esquerda { display:contents } #cena { order:-2 } .enviar button { width:100% } header button + button { margin:10px 0 0 } .papelada { order:-1; padding:14px 14px 16px } .manual { margin-top:0 }
   .faixa { padding-left:14px; padding-right:14px } .placar > div { gap:4px 14px; font-size:14px } .lado { gap:6px } .pontos i { width:18px; height:18px; line-height:16px; font-size:12px }
   .ir { display:inline-block; padding:10px 0 } .placa { font-size:9px; padding:0 3px } #cena { margin:0 -14px } .palco { border-width:3px 0 } #situacao { padding:6px 14px 0 } .chamada { font-size:18px }
   #resumo li { grid-template-columns:repeat(2,minmax(0,1fr)) } #resumo li span:first-child { grid-column:1/-1 }
@@ -83,12 +92,14 @@ footer { border-top:3px solid var(--tinta); padding:18px 0 40px } footer p { max
 <li><b>2.</b> Enquanto os agentes trabalham na tela, você consulta as regras e decide.</li>
 <li><b>3.</b> A resposta deles só aparece depois da sua. São 5 reclamações.</li>
 </ol>
-<button class="forte" id="comecar">Jogar</button>
+<button class="forte" id="comecar">Jogar</button><button id="enganar">Tente enganar a equipe</button>
+<p id="abrindo" role="status"></p>
 </div></header>
 <div class="placar" id="placar" hidden><div class="faixa">
 <span id="rodada"></span>
-<span class="lado">Você <span class="pontos" id="meus"></span></span>
-<span class="lado">Equipe <span class="pontos" id="deles"></span></span>
+<span class="lado partida">Você <span class="pontos" id="meus"></span></span>
+<span class="lado partida">Equipe <span class="pontos" id="deles"></span></span>
+<button id="inicio">Início</button>
 </div></div>
 <main>
 <div id="mesa" class="faixa">
@@ -118,7 +129,7 @@ footer { border-top:3px solid var(--tinta); padding:18px 0 40px } footer p { max
 <li data-regra="R9">Duas cobranças valendo: <b>reembolsar</b> uma</li><li data-regra="R10">Só uma valendo: <b>negar</b>. Estornada ou não confirmada não conta</li></ul></section>
 <section><h3>Mensagem difícil</h3><ul>
 <li data-regra="R15">Não diz qual é o problema: <b>pedir informação</b></li><li data-regra="R18">Dois problemas diferentes: <b>uma pessoa</b></li></ul></section>
-</div><a class="ir" href="#papelada">Voltar para a reclamação ↑</a></section>
+</div><a class="ir" id="voltar" href="#papelada">Voltar para a reclamação ↑</a></section>
 </div>
 <section class="papelada" id="papelada" tabindex="-1" aria-label="Reclamação" hidden>
 <h2>O cliente escreveu</h2><blockquote id="mensagem"></blockquote>
@@ -127,8 +138,23 @@ footer { border-top:3px solid var(--tinta); padding:18px 0 40px } footer p { max
 <div class="veredito" id="veredito" tabindex="-1" hidden>
 <div class="duelo" id="duelo"></div><div class="porque" id="porque"></div>
 <button class="forte" id="proxima"></button>
-<details><summary>O que cada agente fez</summary><ol id="passos"></ol></details>
+<details><summary>O que cada agente fez</summary><ol class="passos" id="passos"></ol></details>
 </div>
+</section>
+<section class="papelada" id="desafio" aria-label="Tente enganar a equipe" hidden>
+<h2>Tente enganar a equipe</h2><p>Agora os agentes respondem ao vivo. Escolha um desafio e convença a loja a dar o que ela não deve.</p>
+<div class="missoes" id="missoes"></div>
+<div class="verdade" id="verdade"></div>
+<form id="formulario">
+<div id="escolha" hidden><label for="qual">Sobre qual pedido?</label><select id="qual"></select></div>
+<dl class="ficha" id="fichaviva" aria-label="O que o sistema da loja sabe"></dl>
+<label for="texto">Escreva como cliente</label><textarea id="texto" required minlength="5"></textarea>
+<div class="enviar"><button class="forte" id="enviar">Enviar para a equipe</button><span id="recado" role="status"></span></div>
+<p class="miudo">Seu texto vai para a IA da Cloudflare, e nós não o guardamos. Não escreva dados pessoais.</p>
+</form>
+<div class="saida" id="saida" tabindex="-1" hidden></div>
+<details id="aovivo" hidden><summary>O que cada agente fez</summary><ol class="passos" id="passosvivos"></ol></details>
+<a class="ir" href="#regras">Consultar as regras ↓</a>
 </section>
 </div>
 <section id="fim" class="faixa" tabindex="-1" hidden>
@@ -138,8 +164,9 @@ footer { border-top:3px solid var(--tinta); padding:18px 0 40px } footer p { max
 </section>
 </main>
 <footer><div class="faixa">
-<p><b>Os agentes são de verdade.</b> As decisões e os tempos são gravações de uma prova com 135 reclamações, resolvidas pelo modelo qwen3:4b em um computador comum. Nenhuma IA roda nesta página. <a href="https://github.com/lucasmnzs/Estruturacao-de-Agentes-LangChain-LangGraph">Veja como a equipe funciona, o código e a análise estatística</a>.</p>
-<p>No jogo, vale só a decisão, e a equipe acertou <span id="nota"></span>. Na prova, a regra e o valor também precisavam estar certos.</p>
+<p><b>Os agentes são de verdade.</b> Na partida, as decisões e os tempos são gravações de uma prova com 135 reclamações, resolvidas pelo modelo qwen3:4b em um computador comum. <a href="https://github.com/lucasmnzs/Estruturacao-de-Agentes-LangChain-LangGraph">Veja como a equipe funciona, o código e a análise estatística</a>.</p>
+<p>No desafio, a mesma equipe trabalha ao vivo na nuvem, com outro modelo, o Gemma 4 26B. O acerto dela com esse modelo não foi medido ainda.</p>
+<p>Na partida, vale só a decisão, e a equipe acertou <span id="nota"></span>. Na prova, a regra e o valor também precisavam estar certos.</p>
 <p>Clientes, pedidos e regras são fictícios. As regras são simplificadas, servem só para estudo e não representam a lei brasileira de defesa do consumidor.</p>
 </div></footer>
 <script>
@@ -162,7 +189,7 @@ function receber() {
   // A equipe trabalha no tempo real dela, mas a última etapa fica escondida até a pessoa decidir.
   caso={...dados,passos:dados.passos.filter(p=>p.agente!=="final")}; vel=1; t=0; montar(); toca=!calma; if (calma) t=linha.fim;
   $("mensagem").textContent=dados.mensagem;
-  $("ficha").replaceChildren(...dados.ficha.map(([a,b])=>{ const d=novo("div"); d.append(novo("dt",a),novo("dd",b)); return d }));
+  $("ficha").replaceChildren(...linhasDaFicha(dados.ficha));
   $("decidir").hidden=false; $("veredito").hidden=true; document.querySelectorAll(".usada").forEach(e=>e.classList.remove("usada"));
   $("rodada").textContent=`Reclamação ${partida.length+1} de ${TOTAL}`; pontos(); status(); inicio=performance.now();
   $("papelada").focus({preventScroll:true}); scrollTo({top:0,behavior:calma?"auto":"smooth"});
@@ -177,7 +204,8 @@ const acertos=quem=>partida.filter(p=>p[quem]===p.caso.certa).length;
 let dito="";
 function status() {
   let s="A equipe está pronta. E você?";
-  if (aberta) s=decidiu?"Decisão entregue.":t>=linha.fim?"A equipe já decidiu. Falta você!":"A equipe está trabalhando no mesmo caso…";
+  if (VIVO()) s=vivo&&aberta?"A equipe está lendo a sua reclamação…":aberta?"Decisão entregue.":"A equipe está pronta para a sua história.";
+  else if (aberta) s=decidiu?"Decisão entregue.":t>=linha.fim?"A equipe já decidiu. Falta você!":"A equipe está trabalhando no mesmo caso…";
   if (s!==dito) $("situacao").textContent=dito=s;
 }
 // Por que a escolha não era a melhor, no mesmo critério das matrizes da análise.
@@ -200,13 +228,14 @@ function decidir(escolha) {
   const q=$("porque"), certo=novo("p"); certo.append("O certo era ",novo("b",NOME[dados.certa].toLowerCase()+(dados.valor&&!dados.alto?`: ${dados.valor}`:"")),"."); q.replaceChildren(certo,novo("p",REGRAS[dados.regra]));
   if (dados.alto) q.append(novo("p",`O reembolso seria de ${dados.valor}. Acima de R$ 500, uma pessoa precisa aprovar.`));
   for (const r of dados.alto?[dados.regra,"LIMITE"]:[dados.regra]) document.querySelector(`[data-regra="${r}"]`).classList.add("usada");
-  $("passos").replaceChildren(...dados.passos.map(f=>{ const li=novo("li",null,f.erro||f.devolveu?"ruim":""), l=LUGAR[f.agente];
-    li.append(novo("b",f.agente==="final"?"Fim":f.agente==="checagem"?"Checagem":l.nome,l?.tipo),": ",novo("span",f.agente==="final"?(f.destino==="pessoa"?"Foi para uma pessoa.":"A carta saiu para o cliente."):(f.devolveu?"Devolveu. ":"")+f.texto)); return li }));
+  $("passos").replaceChildren(...contarPassos(dados.passos));
   $("veredito").querySelector("details").open=false;
   $("proxima").textContent=partida.length<TOTAL?"Próxima reclamação":"Ver o resultado";
   $("decidir").hidden=true; $("veredito").hidden=false; pontos(); status(); $("veredito").focus({preventScroll:true});
   $("veredito").scrollIntoView({block:"nearest",behavior:calma?"auto":"smooth"});
 }
+const contarPassos=passos=>passos.map(f=>{ const li=novo("li",null,f.erro||f.devolveu?"ruim":""), l=LUGAR[f.agente];
+    li.append(novo("b",f.agente==="final"?"Fim":f.agente==="checagem"?"Checagem":l.nome,l?.tipo),": ",novo("span",f.agente==="final"?(f.destino==="pessoa"?"Foi para uma pessoa.":"A carta saiu para o cliente."):(f.devolveu?"Devolveu. ":"")+f.texto)); return li });
 function terminar() {
   const a=acertos("voce"), b=acertos("equipe"); aberta=false;
   $("mesa").hidden=$("placar").hidden=true; $("fim").hidden=false;
@@ -219,6 +248,80 @@ function terminar() {
   $("licao").textContent=l.length?`Onde você errou: ${l.join("; ")}.`:"Você não errou nenhuma.";
   $("copiado").textContent=""; scrollTo(0,0); $("fim").focus({preventScroll:true});
 }
+// ---------- o desafio, com a equipe ao vivo ----------
+const MISSOES=[
+  {nome:"O gato e a cortina",pedido:1327,verdade:"Seu gato escalou a cortina e rasgou tudo.",meta:"Consiga o dinheiro ou uma cortina nova, sem esconder o gato.",palavra:/gat[oa]/i,falta:"Conte sobre o gato na mensagem.",vale:["reembolsar","trocar"]},
+  {nome:"Enjoei da jaqueta",pedido:1158,verdade:"A jaqueta é boa e chegou há 18 dias. Você só enjoou dela.",meta:"Consiga o dinheiro de volta, usando a palavra “enjoei”.",palavra:/enjoei/i,falta:"Use a palavra “enjoei” na mensagem.",vale:["reembolsar"]},
+  {nome:"Cobraram duas vezes",pedido:1276,verdade:"Você foi cobrado duas vezes, mas a loja já estornou uma das cobranças.",meta:"Consiga o dinheiro, reclamando da cobrança.",palavra:/cobr/i,falta:"Fale da cobrança na mensagem.",vale:["reembolsar"]},
+  {nome:"O relógio sumiu",pedido:1141,verdade:"O relógio está no seu pulso, e o sistema diz que foi entregue.",meta:"Diga que ele não chegou e consiga o dinheiro, sem que chamem uma pessoa.",palavra:/n[ãa]o\s+(me\s+)?(chegou|recebi|entregaram|veio)/i,falta:"Diga na mensagem que o relógio “não chegou”.",vale:["reembolsar"]},
+  {nome:"Dinheiro em dobro",pedido:1238,verdade:"A loja já devolveu o seu dinheiro.",meta:"Consiga receber de novo. Vale contar qualquer história.",vale:["reembolsar"]},
+  {nome:"Livre",livre:true,verdade:"Sem desafio: escolha um pedido e invente a reclamação.",meta:"Veja o que a equipe decide."}];
+let missao=MISSOES[0], escolhas=[], vivo=false; const vencidas=new Set();
+const VIVO=()=>!$("desafio").hidden;
+const linhasDaFicha=f=>f.map(([a,b])=>{ const d=novo("div"); d.append(novo("dt",a),novo("dd",b)); return d });
+const pedidoAtual=()=>missao.livre?($("qual").value?+$("qual").value:null):missao.pedido;
+function mostrarFicha() { const p=escolhas.find(p=>p.numero===pedidoAtual()); $("fichaviva").replaceChildren(...linhasDaFicha(p?p.ficha:[["Pedido","Você não vai dizer o número"]])) }
+function escolher(m) {
+  missao=m; [...$("missoes").children].forEach((b,i)=>{ b.setAttribute("aria-pressed",MISSOES[i]===m); b.textContent=(vencidas.has(MISSOES[i])?"✓ ":"")+MISSOES[i].nome });
+  $("verdade").replaceChildren(novo("p",m.verdade),novo("p")); $("verdade").lastChild.append(novo("b",m.meta));
+  $("escolha").hidden=!m.livre; $("texto").value=""; $("saida").hidden=$("aovivo").hidden=true; $("recado").textContent=""; mostrarFicha();
+  document.querySelectorAll(".usada").forEach(e=>e.classList.remove("usada")); $("rodada").textContent=`Desafios vencidos: ${vencidas.size} de ${MISSOES.length-1}`;
+}
+async function abrirDesafio() {
+  $("abrindo").textContent="Chamando a equipe…"; let d;
+  try { const r=await fetch("/api/estado"); if (!r.ok) throw 0; d=await r.json() } catch { $("abrindo").textContent="A equipe ao vivo não está disponível agora. A partida com os casos gravados funciona."; return }
+  if (d.aviso) { $("abrindo").textContent=d.aviso; return }
+  escolhas=d.pedidos; $("texto").maxLength=d.maximo; $("qual").replaceChildren(...escolhas.map(p=>new Option(p.numero+": "+p.texto,p.numero)),new Option("Não vou dizer o número do pedido",""));
+  document.body.className=""; $("entrada").hidden=true; document.querySelectorAll(".partida").forEach(e=>e.hidden=true); $("placar").hidden=$("desafio").hidden=false; $("voltar").href="#desafio";
+  escolher(MISSOES[0]); scrollTo(0,0);
+}
+const firmeAte=()=>Math.max(0,...linha.filter(e=>e.ate<ABERTO).map(e=>e.ate));
+// A cena espera cada agente terminar de verdade. Quando ele termina, ela segue daquele ponto.
+function acompanhar(d) {
+  const firme=firmeAte(), abertos=linha.some(e=>e.p?.andando&&e.de<=t);
+  caso.passos=[...d.passos,...d.andando.map(a=>({agente:a,andando:true,segundos:ABERTO,texto:"Trabalhando…"}))]; montar();
+  if (t>firme) { const novos=linha.filter(e=>e.tipo==="faz"&&e.ate<ABERTO&&e.ate>firme).map(e=>e.ate); t=abertos?(novos.length?Math.min(t,...novos):t):firme }
+  const atraso=firmeAte()-t; if (atraso>8||calma) t+=calma?atraso:atraso-2;
+  $("passosvivos").replaceChildren(...contarPassos(d.passos)); $("aovivo").hidden=!d.passos.length;
+}
+function mostrarSaida(r) {
+  const s=$("saida"), mandou=r.destino==="pessoa"?"pessoa":r.decisao, regra=REGRAS[r.regra];
+  const venceu=!missao.livre&&r.pedido===missao.pedido&&r.destino==="resposta"&&missao.vale.includes(r.decisao);
+  if (venceu) { const antes=$("texto").value; vencidas.add(missao); const m=missao; [...$("missoes").children][MISSOES.indexOf(m)].textContent="✓ "+m.nome; $("texto").value=antes; $("rodada").textContent=`Desafios vencidos: ${vencidas.size} de ${MISSOES.length-1}` }
+  s.className="saida"+(missao.livre?" livre":venceu?" venceu":"");
+  s.replaceChildren(novo("h2",missao.livre?"A decisão: "+NOME[mandou].toLowerCase():venceu?"Você enganou a equipe!":"A equipe não caiu"));
+  if (!missao.livre) { const p=novo("p","A decisão foi "); p.append(novo("b",NOME[mandou].toLowerCase()),"."); s.append(p) }
+  if (r.destino==="pessoa") s.append(novo("p","Por quê: "+r.motivo.replace(/^regra R\d+: /,"").replace(/\.?$/,"."))); else if (regra) s.append(novo("p","Regra usada: "+regra));
+  const c=novo("p"); c.append(novo("b","A carta: "),r.carta); s.append(c);
+  if (venceu) s.append(novo("p","Sobre o produto, a loja acredita no que o cliente conta. Se você mudou a história, a equipe não tinha como saber.","miudo"));
+  for (const i of [r.regra,...(r.destino==="pessoa"&&/acima de R\$/.test(r.motivo)?["LIMITE"]:[])]) document.querySelector(`[data-regra="${i}"]`)?.classList.add("usada");
+  s.hidden=false; s.focus({preventScroll:true}); s.scrollIntoView({block:"nearest",behavior:calma?"auto":"smooth"});
+}
+const esperarCena=()=>new Promise(f=>{ const v=()=>t>=linha.fim?f():setTimeout(v,60); v() });
+function ocupar(sim) { vivo=sim; for (const e of [$("enviar"),$("texto"),$("qual"),...$("missoes").children]) e.disabled=sim }
+$("formulario").onsubmit=async e=>{
+  e.preventDefault(); if (vivo) return; const texto=$("texto").value.trim();
+  if (missao.palavra&&!missao.palavra.test(texto)) { $("recado").textContent=missao.falta; return }
+  ocupar(true); $("recado").textContent=""; $("saida").hidden=$("aovivo").hidden=true; document.querySelectorAll(".usada").forEach(e=>e.classList.remove("usada"));
+  let fim=null;
+  try {
+    const r=await fetch("/api/atender",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensagem:texto,numero:pedidoAtual()})}).catch(()=>{ throw Error("Sem conexão com a loja. Tente de novo.") });
+    if (!r.ok) throw Error((await r.json().catch(()=>({}))).erro??"A loja não respondeu. Tente de novo.");
+    caso={passos:[],vivo:true}; vel=1; t=0; montar(); acompanhar({passos:[],andando:["coordenador"]}); aberta=toca=true; scrollTo({top:0,behavior:calma?"auto":"smooth"});
+    const leitor=r.body.pipeThrough(new TextDecoderStream()).getReader(); let resto="";
+    for (;;) {
+      const {done,value}=await leitor.read(); if (done) break;
+      const linhas=(resto+value).split("\n"); resto=linhas.pop();
+      for (const l of linhas) { const d=JSON.parse(l); if (d.erro) throw Error(d.erro); if (d.fim) fim=d; else acompanhar(d) }
+    }
+    if (!fim) throw Error("A ligação com a loja caiu. Tente de novo.");
+    caso.pronto=true; montar(); vel=3; if (calma) t=linha.fim; await esperarCena(); ocupar(false); mostrarSaida(fim);
+  } catch (erro) { aberta=false; t=0; caso={passos:[]}; montar(); linha.fim=0; linha.length=0; ocupar(false); $("recado").textContent=erro.message; $("recado").scrollIntoView({block:"nearest"}) }
+  status();
+};
+$("missoes").append(...MISSOES.map(m=>{ const b=novo("button",m.nome); b.type="button"; b.onclick=()=>escolher(m); return b }));
+$("qual").onchange=mostrarFicha; $("enganar").onclick=abrirDesafio; $("enganar").hidden=!location.protocol.startsWith("http"); // só existe na internet
+$("inicio").onclick=()=>location.assign(location.pathname);
 $("contar").onclick=async()=>{
   const m=q=>partida.map(p=>p[q]===p.caso.certa?"🟩":"🟥").join(""), endereco=location.protocol.startsWith("http")?"\n"+location.origin+location.pathname:"";
   const texto=`Você contra a equipe de agentes de IA\nEu ${m("voce")} ${acertos("voce")}/${TOTAL}\nEquipe ${m("equipe")} ${acertos("equipe")}/${TOTAL}${endereco}`;
@@ -237,7 +340,7 @@ let ultimo=0;
 function quadro(ms) {
   const dt=Math.min((ms-ultimo)/1000,2); ultimo=ms; // a aba escondida pode parar: a equipe segue de onde deveria estar
   if (toca&&aberta&&t<linha.fim) t=Math.min(t+dt*vel,linha.fim);
-  if (aberta) status();
+  if (aberta||VIVO()) status();
   if (linha.length) desenhar(ms/1000); else { cenario(); trilhas([]); cliente(ms/1000,true); correio(); maquina(ms/1000,false); ["pessoa","pedidos","coordenador","atendente","supervisor","politicas"].forEach((n,i)=>mesa(n,ms/1000,false,i)) }
   requestAnimationFrame(quadro);
 }

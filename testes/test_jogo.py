@@ -48,7 +48,8 @@ def test_a_pagina_publicada_esta_em_dia_e_nao_busca_nada_fora(tmp_path, monkeypa
         assert jogo.SAIDA.read_text(encoding="utf-8") == publicada
     finally:
         jogo.SAIDA.unlink(missing_ok=True)
-    assert not re.search(r"""src=|fetch\(|<link|@import""", publicada)
+    assert not re.search(r"""src=|<link|@import""", publicada)
+    assert set(re.findall(r"""fetch\((.{6})""", publicada)) == {'"/api/'}  # só fala com o próprio endereço
 
 
 def test_o_icone_do_readme_esta_em_dia():

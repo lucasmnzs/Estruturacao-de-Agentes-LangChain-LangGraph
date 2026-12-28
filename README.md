@@ -10,6 +10,8 @@
 
 Decida cinco reclamações antes dos agentes e veja quem acerta mais. Abre no navegador, no computador ou no celular, sem instalar nada.
 
+Depois, **tente enganar a equipe**: você escreve a reclamação, e os agentes respondem ao vivo, [na nuvem](nuvem/README.md).
+
 **[▶ Jogar agora](https://still-rain-f3d1.lucca-menezes.workers.dev/)**
 
 [![O jogo: alguém conta que a gata rasgou a cortina, os agentes trabalham no caso e cinco botões esperam a sua decisão](docs/jogo.jpg)](https://still-rain-f3d1.lucca-menezes.workers.dev/)
@@ -113,6 +115,7 @@ coordenador, há um **desempate às cegas**. Os casos mudam de uma prova para ou
 | **Ollama** | Roda o `qwen3:4b` no computador. Os cinco agentes usam o mesmo modelo, com instruções diferentes | http://127.0.0.1:11434 mostra se está ligado |
 | **Loja animada** | Repete em pixel art o que os agentes fizeram | Arquivo `loja-animada.html`, com dois cliques |
 | **Jogo** | Você contra a equipe, com os casos da prova | [No ar](https://still-rain-f3d1.lucca-menezes.workers.dev/), ou no arquivo [`jogo/index.html`](jogo/index.html), feito por [`tela/jogo.py`](tela/jogo.py) |
+| **Equipe na nuvem** | A mesma equipe em JavaScript, com o modelo Gemma 4 26B, para o desafio do jogo. O acerto com esse modelo não foi medido ainda | Pasta [`nuvem`](nuvem/README.md) |
 | **Loja ao vivo** | A mesma página, com um formulário: os agentes resolvem a reclamação que você escrever | http://127.0.0.1:8765, depois de rodar [`tela/ao_vivo.py`](tela/ao_vivo.py) |
 | **Elasticsearch** (opcional) | Guarda e pesquisa cada passo dos agentes | http://127.0.0.1:9200 |
 | **Kibana** (opcional) | O painel dos gestores: acertos, erros, tempo e quem devolveu casos | http://127.0.0.1:5601/app/dashboards#/view/painel-da-loja |
@@ -129,7 +132,7 @@ O modelo não foi treinado para esta loja. Os acertos vieram da divisão do trab
 ### Quero jogar contra os agentes
 
 [Abra o jogo no navegador](https://still-rain-f3d1.lucca-menezes.workers.dev/). Para jogar sem internet, baixe o projeto como no item abaixo e abra `jogo/index.html`. São cinco reclamações: você decide, e só depois vê o que a equipe decidiu. O jogo usa as respostas gravadas da
-quarta prova. Não precisa instalar nada, e nenhuma IA roda nele.
+quarta prova. Não precisa instalar nada, e nenhuma IA roda na partida. O desafio "Tente enganar a equipe" só funciona pela internet.
 
 No jogo, vale só a decisão: a equipe acerta 118 das 135. Na prova, a regra e o valor também contam, e por isso a nota é 115.
 
@@ -246,6 +249,7 @@ Estes comandos refazem as contas, a loja animada e o jogo, a partir dos resultad
 .venv\Scripts\python estatistica.py
 .venv\Scripts\python -m tela.gerar
 .venv\Scripts\python -m tela.jogo
+.venv\Scripts\python -m nuvem.exportar
 ```
 
 ### Quero ver o painel no Kibana

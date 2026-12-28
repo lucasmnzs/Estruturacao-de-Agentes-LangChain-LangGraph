@@ -1,0 +1,12 @@
+{
+  // O nome precisa ser igual ao do projeto no painel da Cloudflare.
+  "name": "voce-contra-a-equipe",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "../jogo", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  // o contador diário, que garante o limite da cota grátis
+  "durable_objects": { "bindings": [{ "name": "COTA", "class_name": "Cota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cota"] }]
+}
