@@ -27,12 +27,19 @@ O plano grátis da Cloudflare dá 10 mil neurônios (a unidade de uso dela) por 
 
 ## Publicar
 
-O desafio é testado em um projeto separado na Cloudflare, o `voce-contra-a-equipe`, ligado à branch `desafio-ao-vivo`. O jogo que já está no ar não muda. Os nomes dos botões podem mudar um pouco:
+O jogo está em https://estruturacao-de-agentes-langchain-langgraph.lucca-menezes.workers.dev/. O projeto na Cloudflare está ligado à branch `main` deste repositório: **cada `push` na `main` publica de novo, sozinho**.
 
-1. No [painel da Cloudflare](https://dash.cloudflare.com), abra **Workers & Pages** e clique em **Create application**.
-2. Escolha importar um repositório do GitHub e selecione este.
-3. Preencha: nome `voce-contra-a-equipe`, branch `desafio-ao-vivo`, **Root directory** `nuvem`, **Build command** vazio e **Deploy command** `npx wrangler deploy`.
-4. Publique. Depois disso, cada `push` nessa branch publica de novo.
+Para montar do zero, em [Workers & Pages](https://dash.cloudflare.com), importe o repositório do GitHub e preencha:
+
+| Campo | Valor |
+|---|---|
+| Nome | O mesmo `name` do arquivo [`wrangler.jsonc`](wrangler.jsonc) |
+| Branch | `main` |
+| Root directory | `nuvem` |
+| Build command | Vazio |
+| Deploy command | `npx wrangler deploy` |
+
+O aviso "No active routes" no painel não é um erro. Ele fala de domínio próprio, e o jogo usa o endereço grátis `workers.dev`.
 
 ## Testar no computador
 
