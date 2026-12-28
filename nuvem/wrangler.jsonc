@@ -1,6 +1,6 @@
 {
   // O nome precisa ser igual ao do projeto no painel da Cloudflare.
-  "name": "voce-contra-a-equipe",
+  "name": "estruturacao-de-agentes-langchain-langgraph",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
